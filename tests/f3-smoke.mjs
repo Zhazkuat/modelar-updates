@@ -30,7 +30,7 @@ async function awaitReady(page){
    document.getElementById('modelarWelcomeEnter').click();
   }
  });
- await page.waitForFunction(()=>window.ModelarInicio?.isVisible===true,{timeout:12000});
+ await page.waitForFunction(()=>window.ModelarInicio?.isVisible===true,null,{timeout:12000});
 }
 const server=createServer((req,res)=>{
  if(req.url==='/Modelar.html'||req.url==='/'){
@@ -55,7 +55,7 @@ try{
   const context=await browser.newContext();await attachVendor(context);
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:8774/Modelar.html',{waitUntil:'commit'});
-  await page.waitForFunction(()=>!!window.ModelarFolderStore,null,{timeout:15000});
+  await page.waitForFunction(()=>!!window.ModelarFolderStore&&!!window.ModelarGameProjectCore,null,{timeout:15000});
   const testResult=await page.evaluate(async()=>{
    const base=await navigator.storage.getDirectory();
    const folder={name:'prueba-OPFS',getFileHandle:(...args)=>base.getFileHandle(...args),queryPermission:async()=> 'granted'};
