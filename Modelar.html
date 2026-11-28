@@ -2308,7 +2308,7 @@ const grassCount=window.innerWidth<800?14000:26000;
 const windUniform={value:0};
 const grassMaterial=new THREE.ShaderMaterial({
  side:THREE.DoubleSide,depthWrite:true,uniforms:{uTime:windUniform,uWind:{value:1},uFog:{value:new THREE.Color(0xb6e1dd)}},
- vertexShader:`attribute vec3 instanceColor;attribute vec3 color;varying vec3 vGrass;varying float vDistance;varying float vHeight;uniform float uTime;uniform float uWind;void main(){vec3 p=position;vec3 root=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;float phase=uTime*1.65+root.x*.25+root.z*.41;float wave=(sin(phase)+sin(phase*1.73+root.x*.12)*.40)*.065*uWind;float s=smoothstep(0.,.40,p.y);p.x+=wave*s;p.z+=wave*.72*s;vec4 world=modelMatrix*instanceMatrix*vec4(p,1.);gl_Position=projectionMatrix*viewMatrix*world;vDistance=length(world.xyz-cameraPosition);vHeight=p.y;vGrass=instanceColor*color;}`,
+ vertexShader:`attribute vec3 color;varying vec3 vGrass;varying float vDistance;varying float vHeight;uniform float uTime;uniform float uWind;void main(){vec3 p=position;vec3 root=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;float phase=uTime*1.65+root.x*.25+root.z*.41;float wave=(sin(phase)+sin(phase*1.73+root.x*.12)*.40)*.065*uWind;float s=smoothstep(0.,.40,p.y);p.x+=wave*s;p.z+=wave*.72*s;vec4 world=modelMatrix*instanceMatrix*vec4(p,1.);gl_Position=projectionMatrix*viewMatrix*world;vDistance=length(world.xyz-cameraPosition);vHeight=p.y;vGrass=instanceColor*color;}`,
  fragmentShader:`uniform vec3 uFog;varying vec3 vGrass;varying float vDistance;varying float vHeight;void main(){vec3 c=vGrass*(.79+min(vHeight,0.38)*.72);float fog=smoothstep(55.,235.,vDistance)*.84;c=mix(c,uFog,fog);gl_FragColor=vec4(c,1.0);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
