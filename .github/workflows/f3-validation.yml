@@ -24,6 +24,8 @@ jobs:
         run: npm install --no-save playwright three@0.164.1 @dimforge/rapier3d-compat@0.21.0
       - name: Verificar guardado y protecciones del proyecto sin navegador
         run: node tests/f3-core-unit.mjs
+      - name: Probar tarjetas, teclado y fallback desde controlador F3 aislado
+        run: node tests/f3-gallery-controls.mjs
       - name: Verificar archivo físico real en carpeta de pruebas temporal
         run: node tests/f3-disk-unit.mjs
       - name: Compilar shader real de césped con Three.js en WebGL
