@@ -50,7 +50,7 @@ try{
   assert(source.includes('!result.folderSaved'));
  });
  console.log('SOURCE_SHA256='+sha);
- browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
+ browser=await chromium.launch({channel:process.env.MODELAR_BROWSER==='chromium'?undefined:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
  await test('F3-22-UNIDAD',async()=>{
   const context=await browser.newContext();await attachVendor(context);
   const page=await context.newPage();
