@@ -17,7 +17,7 @@ await new Promise(res=>server.listen(8776,'127.0.0.1',res));
 let browser,context,page;
 try{
  console.log('DIAG start',Date.now());
- browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
+ browser=await chromium.launch({channel:process.env.MODELAR_BROWSER==='chromium'?undefined:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
  context=await browser.newContext({serviceWorkers:'block'});
  await attachVendor(context);
  page=await context.newPage();
