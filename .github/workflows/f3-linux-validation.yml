@@ -1,0 +1,33 @@
+name: MODELAR F3 - Chromium Linux
+on:
+  push:
+    branches:
+      - f3-evaluacion-4.0.21.20
+  pull_request:
+    branches:
+      - main
+jobs:
+  smoke-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    env:
+      MODELAR_BROWSER: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Three Rapier Playwright y Chromium
+        run: |
+          npm install --no-save playwright three@0.164.1 @dimforge/rapier3d-compat@0.21.0
+          npx playwright install chromium --with-deps
+      - name: Verificar protecciones sin navegador
+        run: node tests/f3-core-unit.mjs
+      - name: Diagnóstico WebGL y navegación
+        run: node tests/f3-diagnose.mjs
+      - name: F3: galería y errores de guardado
+        run: node tests/f3-smoke.mjs
+      - name: F3: regresión de escenas y persistencia aislada
+        run: node tests/f3-regression.mjs
