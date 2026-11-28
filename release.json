@@ -2,14 +2,15 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.21.16",
-  "sha256HTML": "045d104de0a89274cbbfb7a419f9b736161d4a803c71887fbeed093cafc527a0",
+  "version": "4.0.21.17",
+  "sha256HTML": "a04df9c8d2d694a6a7835eaa3cea23b70add41413fc030e1a9a3a633eff1c54c",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "CANAL-001: la búsqueda de actualizaciones ya no mantiene indefinidamente un estado de espera.",
-    "Detener búsqueda, errores de conexión claros y límite de 15 segundos por descarga.",
-    "Conserva mecánico animado, escenas, Biblioteca, Jugar, Física y tres ventanas iniciales.",
-    "Build de evaluación: pendiente de verificar en Chrome/Edge real del usuario."
+    "ESC-002 P0: corregida la desaparición del visor al pulsar Modelar y perder la selección.",
+    "Editor 3D visible tras abrir o reabrir escenas; corrección responsive en escritorio y móvil.",
+    "Pruebas Chromium de hoja de estilos original: 50/50 transiciones corregidas; regresión heredada sin fallos.",
+    "No modifica escenas guardadas, Biblioteca, Jugar, Física ni el formato de proyecto.",
+    "Build de evaluación: pendiente confirmación en Chrome/Edge Windows con Three.js/Rapier y guardado físico."
   ]
 }
