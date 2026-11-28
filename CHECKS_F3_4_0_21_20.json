@@ -4,9 +4,9 @@
   "version": "4.0.21.20",
   "fecha": "2026-11-28",
   "rama": "f3-evaluacion-4.0.21.20",
-  "estado": "EVALUACION_NO_APROBADA",
+  "estado": "ACEPTADA_POR_USUARIO_VALIDACION_TECNICA_INCOMPLETA",
   "baseOriginal": "4.0.21.19",
-  "entorno": "Auditoría estática mediante analizador JavaScript, búsqueda de invariantes y contraste con GitHub. No se ejecutó Chromium, Windows, File System Access, Three.js ni Rapier.",
+  "entorno": "Pruebas estáticas y cinco pruebas del almacenamiento físico con carpeta simulada superadas. Diagnóstico de inicio real en Windows/Edge aprobado en GitHub Actions 46187124302. El resto de pruebas funcionales, incluida carpeta física elegida por el usuario, permanece pendiente. No declarar aprobación integral.",
   "resumen": {
     "casos": 22,
     "señalesEstaticasPresentes": 22,
@@ -14,7 +14,9 @@
     "idsDuplicados": 0,
     "pruebasAceptacionAprobadas": 0,
     "pruebasAceptacionPendientes": 22,
-    "activacionFeedAutorizada": false
+    "activacionFeedAutorizada": false,
+    "pruebasUnitariasDeGuardadoAprobadas": 5,
+    "diagnosticoArranqueWindowsEdgeAprobado": true
   },
   "baseline": {
     "mainHtmlGitBlob": "314ac9ffb77d01a7e3d7ccd9f005638b05313d1a",
@@ -198,5 +200,26 @@
     "interacción 1440/810/390 y lector de pantalla",
     "actualización y reversión real por actualizador"
   ],
-  "releaseFeedSinCambios": true
+  "releaseFeedSinCambios": true,
+  "correccion20261128": {
+    "usuarioAceptoBuild": true,
+    "pruebasUnitarias": {
+      "entorno": "núcleo real ModelarFolderStore extraído del HTML; directorio simulado en memoria, sin efectos sobre archivos del usuario",
+      "pasaron": 5,
+      "casos": [
+        "lectura de archivo inexistente",
+        "escritura y relectura con saveId",
+        "rechazo de revisión obsoleta sin sobrescritura",
+        "rechazo de permiso denegado",
+        "rechazo de registro inválido"
+      ]
+    },
+    "windowsEdge": {
+      "diagnosticoArranque": "APROBADO",
+      "runId": 46187124302,
+      "pruebasInteraccion": "PENDIENTE_RESULTADO"
+    },
+    "artefactoAnterior": "RETIRADO_POR_HASH_DESACTUALIZADO",
+    "main": "sin cambios; release.json versión 4.0.21.19"
+  }
 }
