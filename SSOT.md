@@ -1,4 +1,4 @@
-# SSOT — MODELAR v4.0.21.20 · F3 EVALUACIÓN
+# SSOT — MODELAR v4.0.21.20 · F3 ACEPTADA · PUBLICACIÓN PENDIENTE
 
 **Ejecutable único:** `Modelar.html`. **Base:** v4.0.21.19. **Modelo de datos:** sin migración. **Autoridad física:** `Modelar_proyecto.modelar.json` dentro de carpeta madre; IndexedDB es recuperación.
 
@@ -23,3 +23,7 @@ No introducir motor nuevo de historial, libro/flechas, ramificación de operacio
 ## Calidad / publicación
 
 **Estado:** candidata no aprobada. Las 22 pruebas F3 siguen pendientes de ejecución observacional real (ver CHECKS). El feed oficial sigue en v4.0.21.19 hasta completar las condiciones críticas. No se incluye ni se sobreescribe ningún proyecto personal.
+
+## Estado de publicación · 28-11-2026
+
+F3 aceptada por el usuario; cambios aún en rama de trabajo, sin fusionar en `main` ni modificar `release.json`. La suite automatizada incluye validación separada de almacenamiento (sin navegador), diagnóstico de arranque Edge y regresiones en navegación/OPFS; ninguna prueba que falle o quede inconclusa se considerará aprobada.
