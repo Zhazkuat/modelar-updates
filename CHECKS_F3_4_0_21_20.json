@@ -9,7 +9,7 @@
   "entorno": "Auditoría estática mediante analizador JavaScript, búsqueda de invariantes y contraste con GitHub. No se ejecutó Chromium, Windows, File System Access, Three.js ni Rapier.",
   "resumen": {
     "casos": 22,
-    "señalesEstaticasPresentes": 21,
+    "señalesEstaticasPresentes": 22,
     "fallosSintaxis": 0,
     "idsDuplicados": 0,
     "pruebasAceptacionAprobadas": 0,
@@ -137,9 +137,10 @@
     {
       "id": "F3-16",
       "escenario": "Fallback WebGL",
-      "estatica": "SEÑAL AUSENTE",
+      "estatica": "SEÑAL PRESENTE",
       "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "detalle": "Código fuente contiene fallback(frame,sc.name,sc.kind), manejo de error de miniatura; ejecución con fallo WebGL pendiente."
     },
     {
       "id": "F3-17",
