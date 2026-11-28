@@ -1,3 +1,43 @@
+# MODELAR — Canal oficial de actualizaciones
+
+**Versión anunciada:** **v4.0.21.20 — F3 Galería de Escenas**. **Estado: evaluación (no estable)**.
+
+El usuario aceptó la versión y solicitó su publicación por Internet. El nuevo HTML y el ZIP están disponibles en la rama principal, y el manifiesto oficial `release.json` se activa únicamente tras verificar sus bytes. La actualización requiere consentimiento y permiso de carpeta: no se instala por sí sola.
+
+**Limitación conocida:** el editor completo superó las pruebas Chromium en Linux, mientras que la ejecución headless integral en Windows aún se bloquea. Las pruebas de ZIP, instalador/reversión, archivo temporal, shader WebGL y controles aislados sí pasaron en Windows. La validación nativa con proyecto real de prueba, permisos File System Access y Rapier/terreno sigue pendiente. No se declara F3 cerrada ni v4.0.22 estable.
+
+## Actualizar desde MODELAR
+
+1. Haz respaldo de `Modelar_proyecto.modelar.json` y conserva la versión anterior de `Modelar.html`.
+2. Abre **Herramientas → Actualizaciones → Buscar nueva versión**. El canal oficial es:
+
+```text
+https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/release.json
+```
+
+3. Verifica que anuncie **4.0.21.20 (evaluación)**, acepta la instalación y autoriza la carpeta que contiene MODELAR.
+4. El actualizador guarda `.modelar-update-rollback.html`, verifica SHA-256 y deja un marcador de instalación pendiente hasta que la versión nueva arranca correctamente. Si no inicia, utiliza **Instalación y reparación → Recuperar versión anterior**, sin reemplazar el proyecto JSON.
+
+## Código y archivos de esta publicación
+
+- [Modelar.html — v4.0.21.20](./Modelar.html)
+- [Paquete ZIP — v4.0.21.20](./paquetes/Modelar_v4_0_21_20_F3.zip)
+- [HTML anterior — v4.0.21.19](./versiones/Modelar_v4_0_21_19.html)
+- [Canal oficial de versiones](./release.json)
+- [Informe de pruebas F3](./PRUEBAS_F3_4_0_21_20.md)
+- [Matriz F3-01 a F3-22](./CHECKS_F3_4_0_21_20.json)
+
+SHA-256 HTML v4.0.21.20: `9fd3c7d15aa35caf9b58483a1d073af8bc8d1eaa58527afa7b9c8bb8ed6db85e`.
+SHA-256 ZIP v4.0.21.20: `00ebca529a7057ed98a7abd979edeec67d90d8d347ac86df9cbd28047aa79fee`.
+
+No descargar ni sustituir `Modelar_proyecto.modelar.json` desde el canal. El ZIP contiene HTML y documentación, no datos personales.
+
+---
+
+## Historial técnico anterior a la publicación
+
+Los apartados siguientes reproducen el registro de desarrollo previo al anuncio oficial, cuando `release.json` todavía ofrecía v4.0.21.19. Las referencias a «pendiente de publicación» son **históricas**. Las limitaciones de validación Windows siguen vigentes.
+
 # MODELAR — F3 Galería de Escenas · v4.0.21.20 (EVALUACIÓN)
 
 **Estado:** v4.0.21.20 aceptada por el usuario. Todavía NO está publicada en Internet; `release.json` del canal oficial continúa en v4.0.21.19. La aceptación de la versión no equivale a afirmar que están superadas las 22 pruebas F3.

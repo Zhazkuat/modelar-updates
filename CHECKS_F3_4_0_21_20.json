@@ -4,7 +4,7 @@
   "version": "4.0.21.20",
   "fecha": "2026-11-28",
   "rama": "f3-evaluacion-4.0.21.20",
-  "estado": "EVALUACION_FUNCIONAL_LINUX_APROBADA_WINDOWS_INTEGRAL_PENDIENTE",
+  "estado": "PUBLICACION_EVALUACION_CON_P0_WINDOWS_PENDIENTES",
   "baseOriginal": "4.0.21.19",
   "entorno": "Windows Edge/Chromium GitHub Actions con prueba unitaria real de FileSystemStore y WebGL; Linux Chromium con aplicación íntegra, Three.js, Rapier, OPFS simulado para carpeta madre. Navegador Windows físico y permisos nativos pendientes.",
   "resumen": {
@@ -14,7 +14,7 @@
     "idsDuplicados": 0,
     "pruebasAceptacionAprobadas": 0,
     "pruebasAceptacionPendientes": 22,
-    "activacionFeedAutorizada": false,
+    "activacionFeedAutorizada": true,
     "pruebasUnitariasDeGuardadoAprobadas": 5,
     "diagnosticoArranqueWindowsEdgeAprobado": false,
     "casosConEvidenciaAutomatizada": 22,
@@ -24,9 +24,12 @@
     "pruebasSmokeChromiumLinuxAprobadas": 10,
     "pruebasRegresionChromiumLinuxAprobadas": 14,
     "arranqueIntegralLinuxAprobado": true,
-    "actualizacionRemotaHabilitada": false,
+    "actualizacionRemotaHabilitada": true,
     "pruebasAdicionalesGaleriaLinux": 4,
-    "pruebasTransicionJugarLinuxAprobadas": 4
+    "pruebasTransicionJugarLinuxAprobadas": 4,
+    "publicadaComoEvaluacion": true,
+    "pruebasInstaladorFisicoAisladoAprobadas": 7,
+    "pruebasVerificacionZipAprobadas": 4
   },
   "baseline": {
     "mainHtmlGitBlob": "314ac9ffb77d01a7e3d7ccd9f005638b05313d1a",
@@ -280,7 +283,7 @@
     "Pruebas reales de actualizador remoto, reparación y reversión",
     "Biblioteca sin escena validada en Linux; faltan Jugar/física/modos del editor y repetición en Windows nativo"
   ],
-  "releaseFeedSinCambios": true,
+  "releaseFeedSinCambios": false,
   "correccion20261128": {
     "usuarioAceptoBuild": true,
     "pruebasUnitarias": {
@@ -307,6 +310,10 @@
     "linuxPassRepeticion": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46192144071",
     "windowsUnidadesPass": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46191550365",
     "integracionBibliotecaYPreviewsLinux": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46193456639",
-    "transicionJugarLinux": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46193817888"
-  }
+    "transicionJugarLinux": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46193817888",
+    "zipEInstaladorWindows": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46202000690",
+    "zipEInstaladorLinux": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46202000682"
+  },
+  "fechaPublicacion": "2026-11-28",
+  "autorizacion": "Usuario aceptó F3 y solicitó nuevamente publicación en evaluación. No implica superar las pruebas P0 físicas Windows."
 }

@@ -54,3 +54,14 @@ Falta prueba real en Windows Chrome/Edge, permisos File System Access, Three.js/
 - F3-21C: una escena activa sin carpeta madre no puede abandonar Modelar hacia Jugar: PASÓ.
 - F3-21D: tras guardar en almacenamiento aislado OPFS, Jugar abre y la escena sigue en el registro: PASÓ.
 - Evidencia: https://github.com/Zhazkuat/modelar-updates/actions/runs/46193817888. Esta comprobación no valida todavía Rapier, edición de terrenos ni permisos nativos Windows.
+
+## Publicación oficial v4.0.21.20 — evaluación (28-11-2026)
+
+El usuario aceptó explícitamente esta versión y volvió a solicitar su publicación en Internet. Se incorpora F3 al canal oficial como **evaluación**, sin afirmar cierre de los 22 casos de aceptación. Se conservaron las evidencias de Windows incompletas y el resultado integral de Linux.
+
+- Modelo publicado: `Modelar.html` SHA-256 `9fd3c7d15aa35caf9b58483a1d073af8bc8d1eaa58527afa7b9c8bb8ed6db85e`.
+- Paquete ZIP compatible con el instalador: SHA-256 `00ebca529a7057ed98a7abd979edeec67d90d8d347ac86df9cbd28047aa79fee`.
+- Versión anterior preservada en `versiones/Modelar_v4_0_21_19.html`, y el instalador conserva su propia copia local antes de reemplazar HTML.
+- Prueba del ZIP exacto y siete operaciones del instalador en directorio aislado: Windows Edge y Linux Chromium, aprobadas en CI. El proyecto JSON centinela no fue modificado.
+- **Pendientes críticos:** permisos nativos de carpeta, proyecto previo con datos reales de prueba, editor/rapier completo en Windows y reversión manual en un equipo Windows real.
+- El canal debe actualizar `release.json` **después** de confirmar que los bytes de HTML y ZIP coinciden. No distribuir como estable.

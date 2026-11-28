@@ -1,3 +1,2 @@
 9fd3c7d15aa35caf9b58483a1d073af8bc8d1eaa58527afa7b9c8bb8ed6db85e  Modelar.html
 00ebca529a7057ed98a7abd979edeec67d90d8d347ac86df9cbd28047aa79fee  paquetes/Modelar_v4_0_21_20_F3.zip
-7b35c1f04ff83558740c2a61a96af970d29eb9244b2942631334cc670a7290d0  README.md
