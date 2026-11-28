@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#10121b" />
-  <title>MODELAR — Taller 3D · v4.0.21.19 · F2 Inicio</title>
-  <meta name="modelar-build" content="4.0.21.19" />
+  <title>MODELAR — Taller 3D · v4.0.21.20 · F3 Galería de Escenas · Evaluación</title>
+  <meta name="modelar-build" content="4.0.21.20" />
   <style>
     :root{--bg:#0d1018;--panel:#161a25;--panel2:#1d2230;--border:#303747;--muted:#96a1b6;--txt:#eff5fa;--accent:#73e0be;--accent2:#b2a3ff;--dark:#0b0d14;--red:#fe888d;--r:14px;--shadow:0 18px 55px #04050b6b}
     *{box-sizing:border-box} html,body{height:100%;margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,input,select,textarea{font:inherit}button{cursor:pointer;transition:background .15s,color .15s,transform .15s} button:active{transform:translateY(1px)} button:disabled{opacity:.4;cursor:not-allowed} button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px} ::selection{background:#387e72}
@@ -799,7 +799,7 @@ body.modelar-intro-open .app{filter:blur(3px);pointer-events:none;user-select:no
       <div class="modelar-subnav"><button class="active" data-leftpage="escenas">▤ Escenas</button><button data-leftpage="biblioteca">Biblioteca</button><button data-leftpage="modificadores">Modificadores</button></div>
       <button class="mode-tab" id="jugarTab"><span class="mode-symbol">▶</span><span>Jugar</span></button>
       <button class="mode-tab toolnav" id="toolsTab"><span class="mode-symbol">✦</span><span>Herramientas</span></button>
-      <div class="rail-bottom">v<span class="currentBuildLabel">4.0.21.19</span></div>
+      <div class="rail-bottom">v<span class="currentBuildLabel">4.0.21.20</span></div>
     </nav>
     <aside class="panel left" id="leftPanel">
       <div class="panel-header"><h2>Modelar · Espacios</h2><p id="modelarLeftCurrent">Escenas</p></div>
@@ -1100,7 +1100,7 @@ body.modelar-intro-open .app{filter:blur(3px);pointer-events:none;user-select:no
   </main>
   <section id="bottomToolPanel" class="bottom-tool-panel context-hidden" aria-label="Barra contextual" role="region" hidden></section>
   <div id="toast" role="status" aria-live="polite"></div>
-  <footer class="footer"><span><strong>MODELAR</strong> · Modelar + Jugar · v<span class="currentBuildLabel">4.0.21.19</span></span><span class="foot-right">Tus archivos se procesan en tu navegador · Sin cuenta</span></footer>
+  <footer class="footer"><span><strong>MODELAR</strong> · Modelar + Jugar · v<span class="currentBuildLabel">4.0.21.20</span></span><span class="foot-right">Tus archivos se procesan en tu navegador · Sin cuenta</span></footer>
 </div>
 <section id="modelarSceneGallery" aria-label="Galería de Escenas" aria-labelledby="f3GalleryTitle" hidden><div class="f3-gallery-inner"><div class="f3-gallery-head"><div><small>MODELAR / MIS ESCENAS</small><h1 id="f3GalleryTitle">Galería de Escenas</h1><p>Selecciona una escena para entrar a editarla o crea una nueva.</p></div><nav class="f3-gallery-nav" aria-label="Navegación de galería"><button type="button" data-f3-action="biblioteca">Biblioteca</button><button type="button" class="f3-home" data-f3-action="inicio">Inicio</button></nav></div><p class="f3-gallery-status" id="f3GalleryStatus" role="status" aria-live="polite"></p><div id="f3GalleryGrid" class="f3-gallery-grid" aria-label="Escenas disponibles"></div></div></section>
 <!-- F2 · Inicio es una ruta auténtica, independiente de Three.js. Las funciones de fases futuras no simulan comportamiento. -->
@@ -1108,7 +1108,7 @@ body.modelar-intro-open .app{filter:blur(3px);pointer-events:none;user-select:no
   <div class="modelar-home-light modelar-home-light-a" aria-hidden="true"></div><div class="modelar-home-light modelar-home-light-b" aria-hidden="true"></div>
   <div class="modelar-home-orbit modelar-home-orbit-a" aria-hidden="true"></div><div class="modelar-home-orbit modelar-home-orbit-b" aria-hidden="true"></div>
   <div class="modelar-home-content">
-    <header class="modelar-home-head"><span class="modelar-home-brand-mark" aria-hidden="true">M</span><span>MODELAR <small>ESTUDIO CREATIVO</small></span><span class="modelar-home-version">v<span class="currentBuildLabel">4.0.21.19</span></span></header>
+    <header class="modelar-home-head"><span class="modelar-home-brand-mark" aria-hidden="true">M</span><span>MODELAR <small>ESTUDIO CREATIVO</small></span><span class="modelar-home-version">v<span class="currentBuildLabel">4.0.21.20</span></span></header>
     <div class="modelar-home-hero"><span class="modelar-home-kicker">TU ESPACIO CREATIVO</span><h1 id="modelarHomeTitle">Imagina. Construye.<br><em>Da vida a tus ideas.</em></h1><p>Elige dónde continuar tu aventura.</p></div>
     <nav class="modelar-home-grid" aria-label="Accesos de Inicio"><button type="button" class="modelar-home-card modelar-home-card-modelar" data-home-action="modelar" aria-label="Modelar">
  <span class="modelar-home-card-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20 30 8l20 12-20 12z"/><path d="M10 20v22l20 12V32z"/><path d="M50 20v22L30 54V32z"/></svg></span>
@@ -4194,7 +4194,7 @@ function setAppMode(mode){
  closeDrawers();if(window.__modelarChromeReady)syncUIAuthority();requestAnimationFrame(resize);
  return true;
 }
-$('#modelarTab').onclick=()=>{if(setAppMode('modelar')===true)window.ModelarF3?.show()};
+$('#modelarTab').onclick=()=>{if(appMode==='modelar'&&activeSceneId){void window.ModelarF3?.requestExit('galeria');return}if(setAppMode('modelar')===true)window.ModelarF3?.show()};
 $('#jugarTab').onclick=()=>setAppMode('jugar');
 $('#gameBiome').onchange=()=>{
  const b=$('#gameBiome').value;
@@ -4850,7 +4850,7 @@ function init(){deselect();sky.position.copy(camera.position);resize();requestAn
 // Al entregar una nueva versión, añadir su entrada a BUILD_HISTORY y actualizar
 // SSOT_SPEC aquí. Expediente personal es contenido REAL creado por el usuario.
 // ---------------------------------------------------------------------------
-const MODELAR_BUILD='4.0.21.19';
+const MODELAR_BUILD='4.0.21.20';
 const BUILD_HISTORY=Object.freeze([
  {version:'1.0',date:'2026-11-27',title:'Primer taller 3D',visual:'primitives',tone:'cyan',changes:['Editor inicial con piezas geométricas y manipuladores para mover, girar y escalar.','Escena 3D y exportación de modelos para seguir trabajando.']},
  {version:'1.1',date:'2026-11-27',title:'Pradera y escenario',visual:'meadow',tone:'blue',changes:['Escenario de 200 × 200 × 1 m con cielo azul, césped animado y flores.','Opciones de visualización del entorno y creación de formas geométricas.']},
@@ -4906,6 +4906,7 @@ const BUILD_HISTORY=Object.freeze([
  {version:'4.0.21.17',date:'2026-11-27',title:'ESC-002 · Visor de escenas recuperado tras pulsar Modelar',visual:'edit',tone:'green',changes:['Corregida la rejilla CSS: ocultar el Inspector al perder la selección no colapsa el visor 3D ni desplaza el editor fuera de pantalla.','Preservada la barra de módulos, la Biblioteca y la lista de Escenas con la escena activa.','Ajuste responsive de escritorio, portátil y móvil; ninguna migración ni cambio de proyecto.']},
  {version:'4.0.21.18',date:'2026-11-27',title:'CANAL-002 · Actualizador independiente del motor 3D',visual:'tracking',tone:'cyan',changes:['Buscar actualización funciona mediante controlador clásico aunque el módulo Three.js no cargue.','Instalación y reparación permite descargar y validar el HTML oficial sin dependencias de WebGL.','La descarga valida origen HTTPS, versión y SHA-256; nunca escribe archivos sin confirmación del usuario.']},
  {version:'4.0.21.19',date:'2026-11-27',title:'Remodelación F2 · Pantalla Inicio y navegación segura',visual:'edit',tone:'green',changes:['Nueva pantalla Inicio con siete accesos y enlaces reales a Modelar, Jugar, escenas recientes, Ayuda y Herramientas.','Estado único de Inicio separado del motor 3D, compatible con bienvenida y arranque sin CDN.','Bloqueo de salida durante tareas críticas y limpieza de gestos, ventanas y acciones pendientes sin modificar proyectos.']},
+ {version:'4.0.21.20',date:'2026-11-28',title:'F3 · Galería de Escenas · Evaluación',visual:'edit',tone:'green',changes:['Galería fullscreen, crear Modelado y Entorno sin diálogo y tarjetas expandibles con previsualización desde snapshots independientes.','Renombrar, duplicar escena por ID y eliminación bloqueada hasta la Papelera segura.','Regresar e Inicio requieren escritura y lectura verificadas de Modelar_proyecto.modelar.json; fallos mantienen abierto el editor.','Pendiente aceptación real de Windows, Three.js, Rapier, permisos de carpeta, móvil y actualizador; feed F2 permanece intacto.']},
 ]);
 const SSOT_SPEC=Object.freeze({
  internalUnit:'1 unidad 3D = 1 metro', terrain:'200 × 200 × 1 m al iniciar',
@@ -4914,8 +4915,8 @@ const SSOT_SPEC=Object.freeze({
  modeling:['Figuras geométricas 3D','Mover, rotar, escalar y dimensionar','Editar caras y vértices','Extruir, subdividir, triangular, crear caras','Sombreado suave y espejo X','Subdivisión de mallas, pinceles de escultura, optimización por agrupación espacial','Biblioteca propia de 31 categorías ilustradas con miniaturas 3D, incluida Geometría','Escenas obligatorias para comenzar a modelar, con retrocesos persistentes por escena','Aristas visibles y triángulos opcionales','Quitar subdivisiones, vértices, caras y disolver aristas','Dimensiones en vivo y selector de unidades local','Física segmentada v1 conservada y contrato v2 con masa en kg, densidad editable, centro de masa calculado para mallas cerradas e inercia aproximada','Vista previa Rapier 3D del paso 2 con gravedad, colisiones, rotación y restablecimiento sin modificar modelos','Paso 3: densidades por material con referencia, volumen de mallas cerradas cuando sean verificables y edición de masa, densidad, fricción y restitución'],
  storage:'Hasta 60 escenas con historial y Biblioteca. Carpeta madre autorizada como destino principal en Modelar_proyecto.modelar.json con escritura verificable; IndexedDB mantiene recuperación de emergencia. Mundos y gameProjects[] en el proyecto central, sin modificar mundos existentes; guardado pendiente visible si falla la carpeta.',
  limitations:['Defecto 002 mitigado con pinceles: aún requiere validación manual y no equivale a una herramienta profesional de escultura.','No hay conexión automática con ChatGPT: el intercambio se hace con archivos.','No incluye rigging automático ni skinning; el pincel de Modelar modifica mallas y el de Jugar modifica la altura del terreno.','El GLB exporta las figuras sin un contrato de física interoperable; las capturas del expediente no modifican las mallas.','La aplicación necesita internet para cargar Three.js. La Física v1 conserva restricciones básicas y segmentos cilíndricos; la vista previa v2 usa Rapier si el módulo externo carga correctamente. Los colisionadores son aproximaciones de caja, no hay fractura exacta ni extensión glTF física exportable. El HTML nuevo se guarda y abre por separado; no se ejecuta código externo desde ZIP ni se sustituye automáticamente el HTML abierto.'],
-  uiAuthority:'v4.0.21.19: actualizador de rescate autónomo; visor 3D conserva su tercera columna sin objeto seleccionado, modo Modelar y panel Escenas; búsqueda HTTPS con estado terminal y cancelación; ESC-001 permite volver al editor al abrir la escena activa y libera paneles temporales al cambiar escena; bienvenida autónoma de tres pasos con reloj de cinco días; taller animado con seis estados de reposo y controlador que pausa al ocultarse; JUGAR_NAV gobierna modos, WORLD_TOOL_AUTHORITY controla edición y PLAY_RUNTIME aísla ejecución de solo lectura, fullscreen y salida.',
-  next:'Remodelación F2: Inicio y navegación implementados en evaluación; falta validación en Windows con escenas y guardado reales. Siguiente F3: tarjetas del selector de escenas. F4–F8 siguen pendientes.'
+  uiAuthority:'v4.0.21.20 F3 evaluación: galería independiente, previews sin mutar activeSceneId y salida con guardia de guardado físico; eliminación de escenas deshabilitada. Hereda v4.0.21.19: actualizador de rescate autónomo; visor 3D conserva su tercera columna sin objeto seleccionado, modo Modelar y panel Escenas; búsqueda HTTPS con estado terminal y cancelación; ESC-001 permite volver al editor al abrir la escena activa y libera paneles temporales al cambiar escena; bienvenida autónoma de tres pasos con reloj de cinco días; taller animado con seis estados de reposo y controlador que pausa al ocultarse; JUGAR_NAV gobierna modos, WORLD_TOOL_AUTHORITY controla edición y PLAY_RUNTIME aísla ejecución de solo lectura, fullscreen y salida.',
+  next:'F3 Galería de Escenas implementada como candidata de evaluación; faltan pruebas críticas físicas Windows y motor 3D real. F4–F8, historial universal, clonado de piezas y Papelera segura permanecen reservados.'
 });
 const TRACKING_STORAGE='modelar.expediente.figuras.v1';
 let activeToolsView='exchange', activeTrackingView='development';
