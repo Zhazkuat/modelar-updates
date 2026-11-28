@@ -1,8 +1,8 @@
 # CAMBIOS — MODELAR v4.0.21.20 · F3 Galería de Escenas
 
-**Tipo:** ACTUALIZACIÓN DE EVALUACIÓN, candidata; no versión estable.
+**Tipo:** ACTUALIZACIÓN F3 aceptada por el usuario; publicación retenida hasta validación funcional, no versión estable.
 **Origen:** v4.0.21.19, Git commit `def52e2da44fbbd75c8687e8131f20191dd555cc`.
-**Fecha:** 2026-11-28. **Feed remoto:** no activado para F3.
+**Fecha:** 2026-11-28. **Feed remoto:** no activado para F3; canal oficial v4.0.21.19.
 
 ## Incluido exclusivamente en F3
 
@@ -22,3 +22,11 @@ Historial y ramas, clonar/duplicar piezas, agrupación avanzada, restauración d
 ## Riesgos y salida
 
 Falta prueba real en Windows Chrome/Edge, permisos File System Access, Three.js/Rapier, reinicio, móvil y regresiones. Los casos F3-01 a F3-22 no se consideran aprobados por sintaxis o revisión estática. Mantener `release.json` de v4.0.21.19 sin cambios. No introducir un archivo de proyecto JSON en ningún ZIP de actualización.
+
+## Correcciones verificadas y pruebas añadidas
+
+- Controlador de bienvenida sincronizado con build 4.0.21.20.
+- La ruta Inicio → Modelar no oculta Inicio si la galería no puede abrirse.
+- El bucle de renderizado 3D se inicia tras completar la recuperación de escenas.
+- Cinco pruebas directas de lectura/escritura y bloqueo de sobrescritura del núcleo de carpeta superadas con almacenamiento simulado.
+- Diagnóstico real de arranque Windows/Edge aprobado. Pruebas de interacción y permisos de carpeta Windows pendientes de aceptación; no se activa `release.json`.
