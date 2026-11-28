@@ -25,7 +25,8 @@
     "pruebasRegresionChromiumLinuxAprobadas": 14,
     "arranqueIntegralLinuxAprobado": true,
     "actualizacionRemotaHabilitada": false,
-    "pruebasAdicionalesGaleriaLinux": 4
+    "pruebasAdicionalesGaleriaLinux": 4,
+    "pruebasTransicionJugarLinuxAprobadas": 4
   },
   "baseline": {
     "mainHtmlGitBlob": "314ac9ffb77d01a7e3d7ccd9f005638b05313d1a",
@@ -254,11 +255,12 @@
       "id": "F3-21",
       "escenario": "Jugar, física y editor original",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "aceptacion": "CI LINUX PARCIAL SUPERADA; REGRESIÓN WINDOWS Y FÍSICA PENDIENTES",
       "metodo": "inspección estática de código fuente; no es prueba funcional",
-      "observacionAutomatizada": "Parcial",
-      "evidenciaDeEjecucion": "Arranque Linux real; shader Three.js y WebGL compilados; sin excepciones JS en smoke",
-      "pendiente": "Rapier, visor y modos Objeto/Caras/Vértices en Windows pendientes"
+      "observacionAutomatizada": "Navegación Jugar real aprobada en Chromium Linux; física completa Windows pendiente",
+      "evidenciaDeEjecucion": "Inicio→Jugar sin escena artificial; Jugar→Inicio→Galería; bloqueo de salida sin guardado; cambio tras OPFS y escena preservada",
+      "pendiente": "Prueba física Rapier/terreno y modos del editor en Windows real, con permisos nativos",
+      "evidenciaURL": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46193817888"
     },
     {
       "id": "F3-22",
@@ -304,6 +306,7 @@
     "linuxPass": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46191550358",
     "linuxPassRepeticion": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46192144071",
     "windowsUnidadesPass": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46191550365",
-    "integracionBibliotecaYPreviewsLinux": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46193456639"
+    "integracionBibliotecaYPreviewsLinux": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46193456639",
+    "transicionJugarLinux": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46193817888"
   }
 }

@@ -31,16 +31,16 @@ GitHub Actions, Windows:
 | F3-09 | Parcial | Recarga de HTML con escenas e IDs OPFS conservados | Reinicio con datos reales de proyecto anterior en Windows pendiente |
 | F3-10 | Ejecutada Linux | Renombrar y duplicar preserva ID original | Revisión Windows con modelos complejos |
 | F3-11 | Ejecutada Linux y unidad | Eliminación deshabilitada en menú y panel | Auditoría integral de accesos fuera del flujo |
-| F3-12 | No ejecutada funcionalmente | Señal estática de Biblioteca de solo lectura | Comprobar Biblioteca sin escena abierta |
+| F3-12 | Linux Chromium integrado | Biblioteca real, aviso de consulta e inserción bloqueada | Repetir con permisos y biblioteca previa en Windows |
 | F3-13 | Ejecutada Linux y unidad | Una única tarjeta seleccionada | Verificar animación visual manual |
-| F3-14 | No ejecutada visualmente | Código de snapshots 3D aislados presente | Comparar previsualización real con escena e IDs |
-| F3-15 | Parcial | Ocultar galería desconecta controlador en unidad | Observar pausa efectiva de WebGL y recursos |
+| F3-14 | Linux Chromium integrado | Miniatura y rotación WebGL, snapshot físico OPFS y escena activa intactos | Confirmar GPU/terreno en Windows |
+| F3-15 | Linux Chromium integrado | Canvas WebGL retirado al entrar al editor y regreso sin error | Medir consumo y pausa GPU en Windows |
 | F3-16 | Ejecutada unidad navegador | Fallback sin Three.js y botón Entrar funciona | Fallo real de GPU en editor íntegro pendiente |
 | F3-17 | Parcial | Escape cierra menú; botones operables en Chromium | Tab Enter y lector de pantalla |
 | F3-18 | Parcial | 390px sin desbordamiento Chromium | Dispositivo móvil físico pendiente |
 | F3-19 | Parcial | MatchMedia reduced-motion reconocido | Confirmar ausencia de giro en 3D real |
 | F3-20 | Parcial | Siete accesos Inicio verificados | Triple bienvenida y reloj 120 horas pendientes |
-| F3-21 | Parcial | Arranque Linux real; shader Three.js y WebGL compilados; sin excepciones JS en smoke | Rapier, visor y modos Objeto/Caras/Vértices en Windows pendientes |
+| F3-21 | Linux Chromium integrado parcial | Modelar↔Jugar, bloqueo sin guardar, cambio protegido tras OPFS, shader WebGL | Rapier, mundo, Objeto/Caras/Vértices en Windows pendientes |
 | F3-22 | Parcial | HTML 4.0.21.20 verificado; SHA; feed 4.0.21.19 protegido | Instalación HTTP real + reversión desde app pendientes |
 
 ## Correcciones de código verificadas
@@ -61,3 +61,11 @@ No activar release.json hasta completar pruebas críticas de permisos nativos de
 - F3-15: al entrar al editor se libera el canvas de vista previa; la galería vuelve sin excepciones: **superada en Chromium Linux**.
 - Evidencia: https://github.com/Zhazkuat/modelar-updates/actions/runs/46193456639 (subpruebas F3-12A/B, F3-14 y F3-15).
 - La prueba usa carpeta OPFS aislada por el navegador; no equivale a una prueba nativa de carpeta Windows. Los P0 pendientes bloquean la publicación remota.
+
+## F3 · Regresión real de autoridad entre Modelar y Jugar
+
+- F3-21A: Inicio → Jugar muestra la galería sin crear escenas: PASÓ.
+- F3-21B: Jugar → Inicio → Galería conserva autoridad contextual: PASÓ.
+- F3-21C: una escena activa sin carpeta madre no puede abandonar Modelar hacia Jugar: PASÓ.
+- F3-21D: tras guardar en almacenamiento aislado OPFS, Jugar abre y la escena sigue en el registro: PASÓ.
+- Evidencia: https://github.com/Zhazkuat/modelar-updates/actions/runs/46193817888. Esta comprobación no valida todavía Rapier, edición de terrenos ni permisos nativos Windows.

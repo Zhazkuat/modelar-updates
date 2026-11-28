@@ -76,3 +76,11 @@ Publicar el HTML primero; comprobar el blob remoto byte a byte; actualizar al fi
 - F3-15: al entrar al editor se libera el canvas de vista previa; la galería vuelve sin excepciones: **superada en Chromium Linux**.
 - Evidencia: https://github.com/Zhazkuat/modelar-updates/actions/runs/46193456639 (subpruebas F3-12A/B, F3-14 y F3-15).
 - La prueba usa carpeta OPFS aislada por el navegador; no equivale a una prueba nativa de carpeta Windows. Los P0 pendientes bloquean la publicación remota.
+
+## F3 · Regresión real de autoridad entre Modelar y Jugar
+
+- F3-21A: Inicio → Jugar muestra la galería sin crear escenas: PASÓ.
+- F3-21B: Jugar → Inicio → Galería conserva autoridad contextual: PASÓ.
+- F3-21C: una escena activa sin carpeta madre no puede abandonar Modelar hacia Jugar: PASÓ.
+- F3-21D: tras guardar en almacenamiento aislado OPFS, Jugar abre y la escena sigue en el registro: PASÓ.
+- Evidencia: https://github.com/Zhazkuat/modelar-updates/actions/runs/46193817888. Esta comprobación no valida todavía Rapier, edición de terrenos ni permisos nativos Windows.
