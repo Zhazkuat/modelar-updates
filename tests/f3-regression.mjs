@@ -16,13 +16,13 @@ function ok(id,detail){states.push({id,detail});console.log('PASS '+id+': '+deta
 async function wait(page,expr){await page.waitForFunction(expr,null,{timeout:20000})}
 async function launchPage(context){
  const page=await context.newPage();
- await page.goto('http://127.0.0.1:8775/Modelar.html',{waitUntil:'domcontentloaded',timeout:60000});
+ await page.goto('http://127.0.0.1:8775/Modelar.html',{waitUntil:'commit',timeout:30000});
  await wait(page,()=>window.__modelarBootComplete===true);
  await wait(page,()=>window.ModelarInicio?.isVisible===true);
  return page;
 }
 try{
- browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--disable-gpu-sandbox']});
+ browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
  const context=await browser.newContext({viewport:{width:1440,height:900}});await attachVendor(context);
  await context.addInitScript(()=>{
   const p=FileSystemDirectoryHandle.prototype;
@@ -77,7 +77,7 @@ try{
  assert(stored.scenes.some(s=>s.kind==='entorno'&&s.terrain),'Entorno o terreno ausente');
  assert(stored.scenes.some(s=>s.id===id0),'Se borró escena original');
  ok('F3-03','Entorno y terreno incluidos en JSON persistido');
- await page.reload({waitUntil:'domcontentloaded'});
+ await page.reload({waitUntil:'commit'});
  await wait(page,()=>window.__modelarBootComplete===true);
  await wait(page,()=>window.ModelarInicio?.isVisible===true);
  await page.locator('[data-home-action="modelar"]').click();
