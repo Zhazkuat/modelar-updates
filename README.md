@@ -1,6 +1,8 @@
 # MODELAR — F3 Galería de Escenas · v4.0.21.20 (EVALUACIÓN)
 
-**Estado de esta rama:** candidata no aprobada. **El canal oficial y su `release.json` continúan en v4.0.21.19**, sin ofrecer esta candidata desde el actualizador remoto. La entrega se probó solo en validaciones estáticas: quedan pendientes Chromium/Edge con motor real, permisos de carpeta Windows, persistencia tras reinicio, móvil, actualización local y pruebas F3-01 a F3-22 con evidencias. No instalar sobre un proyecto sin respaldo y aceptación.
+**Estado:** v4.0.21.20 aceptada por el usuario. Todavía NO está publicada en Internet; `release.json` del canal oficial continúa en v4.0.21.19. La aceptación de la versión no equivale a afirmar que están superadas las 22 pruebas F3.
+
+**Trabajo correctivo:** se corrigió la versión de bienvenida y la ruta Inicio → Galería; se aplazó el renderizado 3D hasta la recuperación de escenas; se añadieron pruebas unitarias de persistencia y suites de Windows Edge / Chromium. El diagnóstico de arranque de Edge terminó correctamente en el run 46187124302. Las pruebas funcionales de navegación y permisos físicos siguen pendientes de cierre, por lo que no se activa el feed. La huella del paquete anterior a estas correcciones ya no corresponde al HTML actual y no debe instalarse como versión oficial.
 
 **Base:** [MODELAR v4.0.21.19 verificada](https://github.com/Zhazkuat/modelar-updates/blob/def52e2da44fbbd75c8687e8131f20191dd555cc/Modelar.html), cuya huella SHA-256 `3430462d40613fe9e754239a005667e640e275d958fdcb0c5c111749ccf777d2` coincide con el manifiesto oficial vigente.
 
@@ -18,7 +20,7 @@ Consulta [CAMBIOS.md](CAMBIOS.md), [SSOT.md](SSOT.md), [EXPEDIENTE.md](EXPEDIENT
 
 ## Actualización y reversión
 
-La candidata no está disponible desde el feed oficial. Cuando se complete la validación, habrá que publicar primero HTML/ZIP y comprobar sus hashes; solo después se podrá activar `release.json`. Para evaluar en copia independiente, conservar `Modelar.html` v4.0.21.19 y proyecto físico; nunca colocar un JSON personal dentro del paquete de actualización. Si la candidata falla, utilizar la opción **Instalación y reparación → Recuperar versión anterior** si existe instalación pendiente o restituir el HTML v4.0.21.19 respaldado sin sustituir el proyecto.
+La v4.0.21.20 no está disponible aún desde el feed oficial. Cuando se complete la validación, habrá que publicar primero HTML/ZIP y comprobar sus hashes; solo después se podrá activar `release.json`. Para evaluar en copia independiente, conservar `Modelar.html` v4.0.21.19 y proyecto físico; nunca colocar un JSON personal dentro del paquete de actualización. Si la versión evaluada falla, utilizar la opción **Instalación y reparación → Recuperar versión anterior** si existe instalación pendiente o restituir el HTML v4.0.21.19 respaldado sin sustituir el proyecto.
 
 ---
 
