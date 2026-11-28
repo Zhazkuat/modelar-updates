@@ -12,7 +12,7 @@
 
 ## Hallazgos de seguridad
 
-El método heredado `saveSceneLocal(true)` puede devolver éxito tras persistir solamente en IndexedDB. El controlador heredado de borrar escena creaba una copia de protección pero aún permitía eliminación definitiva. F3 bloquea la eliminación y crea guardia de salida con validación del guardado físico y relectura.
+El método heredado `saveSceneLocal(true)` puede devolver éxito tras persistir solamente en IndexedDB. El controlador heredado de borrar escena creaba una copia de protección pero aún permitía eliminación definitiva. F3 bloquea la eliminación y crea guardia de salida con validación del guardado físico y relectura. La salida directa a Jugar también pasa por la guardia. El autoguardado que solo llega a IndexedDB conserva estado pendiente y advierte al cerrar.
 
 ## Auditoría estática de candidata
 
