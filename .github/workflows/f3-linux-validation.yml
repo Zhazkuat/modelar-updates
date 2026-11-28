@@ -30,6 +30,8 @@ jobs:
         run: node tests/f3-core-unit.mjs
       - name: Probar tarjetas, teclado y fallback desde controlador F3 aislado
         run: node tests/f3-gallery-controls.mjs
+      - name: Comprobar ZIP real y hashes antes de publicación
+        run: node tests/f3-package-check.mjs
       - name: Verificar instalador y reversión con archivo físico aislado
         run: node tests/f3-updater-physical.mjs
       - name: Verificar archivo físico real en carpeta de pruebas temporal
