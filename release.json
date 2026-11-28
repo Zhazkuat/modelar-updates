@@ -2,16 +2,18 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.21.19",
-  "sha256HTML": "3430462d40613fe9e754239a005667e640e275d958fdcb0c5c111749ccf777d2",
+  "version": "4.0.21.20",
+  "sha256HTML": "9fd3c7d15aa35caf9b58483a1d073af8bc8d1eaa58527afa7b9c8bb8ed6db85e",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "Publicación oficial de MODELAR 4.0.21.19 — Remodelación F2: Inicio y autoridad de navegación.",
-    "Nueva pantalla de Inicio con siete accesos y retorno desde Modelar y Herramientas.",
-    "Conserva las tres bienvenidas, el editor, Escenas, Biblioteca, Jugar, Física y el actualizador animado.",
-    "Ajustes, Guardar y Salir animado, noticias y clima reales aún no están implementados.",
-    "Evaluación: comprobada en pruebas automatizadas y pendiente de validación integral en Windows con Three.js/Rapier reales."
+    "MODELAR v4.0.21.20 — F3 Galería de Escenas. Publicación de evaluación aceptada por el usuario.",
+    "Crear Modelado o Entorno, tarjetas 3D, selección exclusiva, renombrar y duplicar. Eliminación insegura deshabilitada.",
+    "Regresar/Inicio/Jugar conservan el bloqueo de salida hasta verificar escritura y relectura física del archivo de proyecto.",
+    "Se corrigió el shader de césped y se pausa el renderizado 3D principal detrás de Inicio, bienvenida o galería.",
+    "Verificados: aplicación completa en Chromium Linux, ZIP y siete pruebas de instalación/reversión en Windows/Linux aislados.",
+    "Pendiente: aceptación integral en Windows con permisos reales de carpeta, proyectos anteriores y Rapier. No es versión estable.",
+    "El instalador exige confirmación y conserva el HTML anterior para recuperar; no se distribuye Modelar_proyecto.modelar.json."
   ],
   "channel": "oficial"
 }
