@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '22'
       - name: Instalar Playwright
-        run: npm install --no-save playwright
+        run: npm install --no-save playwright three@0.164.1 @dimforge/rapier3d-compat@0.21.0
       - name: Probar Edge, escenas y bloqueo de datos
         run: node tests/f3-smoke.mjs
       - name: Probar persistencia y regresiones con OPFS aislado
