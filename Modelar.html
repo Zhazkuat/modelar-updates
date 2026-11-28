@@ -4384,9 +4384,12 @@ window.ModelarInicioBridge={
  enter(key){
   if(isLaunching||isPlaying||isWorldEditing||dataProtectionBusy||PENDING_OPERATION_AUTHORITY.importCommitBusy||updateExperience.running)return false;
   if(key==='modelar'){
+   if(!scenesReady){toast('Espera a que termine la recuperación del proyecto antes de abrir la galería.',true);return false;}
    if(setAppMode('modelar')!==true)return false;
    sceneChooserRequested=true;setLeftPage('escenas');syncUIAuthority();
-   window.ModelarF3?.show();requestAnimationFrame(resize);return true;
+   const galleryOpened=window.ModelarF3?.show()===true;
+   if(galleryOpened)requestAnimationFrame(resize);
+   return galleryOpened;
   }
   if(key==='jugar')return setAppMode('jugar')===true;
   if(key==='continuar'){
