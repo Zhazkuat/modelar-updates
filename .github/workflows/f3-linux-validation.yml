@@ -40,5 +40,7 @@ jobs:
         run: node tests/f3-smoke.mjs
       - name: 'F3: Biblioteca sin escena y previsualizaciones 3D reales'
         run: node tests/f3-p0-galeria-biblioteca.mjs
+      - name: 'F3: cambio Modelar/Jugar y protección de guardado'
+        run: node tests/f3-jugar-regresion.mjs
       - name: 'F3: regresión de escenas y persistencia aislada'
         run: node tests/f3-regression.mjs
