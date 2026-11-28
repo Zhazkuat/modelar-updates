@@ -4845,7 +4845,7 @@ function updateEditorButtons(){
 }
 updateUnitVisuals();setModelingArea(200);setEditorMode('object');
 
-function init(){deselect();sky.position.copy(camera.position);resize();requestAnimationFrame(animate);$('#loading').classList.add('hide');if(activeSceneId)toast('Tu pradera está lista · Elige una figura para empezar');}
+function init(){deselect();sky.position.copy(camera.position);resize();sceneInitializationPromise.then(()=>requestAnimationFrame(animate)).catch(()=>{});$('#loading').classList.add('hide');if(activeSceneId)toast('Tu pradera está lista · Elige una figura para empezar');}
 // init() se ejecuta cuando termina la inicialización léxica del módulo.
 // No llamar antes: deselect() utiliza selectedTerrain, escenas y barra contextual.
 
