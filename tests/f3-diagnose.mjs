@@ -1,3 +1,6 @@
+// F3_CI_HARD_LIMIT: acotar esperas de navegador y conservar salida diagnostica.
+const hardDeadline=setTimeout(()=>{console.error('F3_CI_HARD_LIMIT: proceso bloqueado tras 100000 ms');process.exit(72)},100000);
+hardDeadline.unref();
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
