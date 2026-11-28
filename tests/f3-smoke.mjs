@@ -16,9 +16,9 @@ async function test(id,task){
  catch(e){failures.push({id,message:String(e.stack||e)});console.error('FAIL '+id+': '+String(e.stack||e))}
 }
 async function awaitReady(page){
- await page.goto('http://127.0.0.1:8774/Modelar.html',{waitUntil:'domcontentloaded',timeout:60000});
- await page.waitForFunction(()=>!!window.__modelarBootComplete||!!window.__modelarBootError,{timeout:90000}).catch(()=>{});
- const status=await page.evaluate(()=>({ready:!!window.__modelarBootComplete,error:window.__modelarBootError||'',welcome:!!window.ModelarWelcome?.isOpen,bridge:!!window.ModelarInicioBridge,scenes:!!window.__modelarScenesInitialized}));
+ await page.goto('http://127.0.0.1:8774/Modelar.html',{waitUntil:'commit',timeout:60000});
+ await page.waitForFunction(()=>!!window.__modelarBootComplete||!!window.__modelarBootError,null,{timeout:45000}).catch(()=>{});
+ const status=await page.evaluate(()=>({ready:!!window.__modelarBootComplete,error:window.__modelarBootError||'',welcome:!!window.ModelarWelcome?.isOpen,bridge:!!window.ModelarInicioBridge,scenes:!!window.__modelarScenesInitialized,readyState:document.readyState,bodyExists:!!document.body,scriptCount:document.scripts.length,resources:performance.getEntriesByType('resource').filter(x=>/\.js|three|rapier/.test(x.name)).slice(0,15).map(x=>({name:x.name,status:x.responseStatus,duration:Math.round(x.duration)}))}));
  assert(status.ready,'El editor no arrancó con motores reales: '+JSON.stringify(status));
  await page.evaluate(()=>{
   if(window.ModelarWelcome?.isOpen){
@@ -47,11 +47,12 @@ try{
   assert(source.includes('!result.folderSaved'));
  });
  console.log('SOURCE_SHA256='+sha);
- browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--disable-gpu-sandbox']});
+ browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
  await test('F3-22-UNIDAD',async()=>{
   const context=await browser.newContext();await attachVendor(context);
   const page=await context.newPage();
-  await page.goto('http://127.0.0.1:8774/Modelar.html',{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:8774/Modelar.html',{waitUntil:'commit'});
+  await page.waitForFunction(()=>!!window.ModelarFolderStore,null,{timeout:15000});
   const testResult=await page.evaluate(async()=>{
    const base=await navigator.storage.getDirectory();
    const folder={name:'prueba-OPFS',getFileHandle:(...args)=>base.getFileHandle(...args),queryPermission:async()=> 'granted'};
