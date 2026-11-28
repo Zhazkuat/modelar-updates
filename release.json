@@ -1,0 +1,15 @@
+{
+  "schema": "modelar-release-feed-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.21.15",
+  "sha256HTML": "44609db5840d33c954fe75e820e905af7d9d1ae0bf9aab2d6a8670f44b770dc1",
+  "htmlUrl": "Modelar.html",
+  "status": "evaluacion",
+  "notes": [
+    "ESC-001: corregida la reapertura de la escena activa desde Escenas.",
+    "Al abrir o crear una escena se cierran paneles temporales que tapan el visor.",
+    "Conservados Biblioteca, Jugar, Física, bienvenidas y taller animado.",
+    "Build de evaluación: validar apertura, guardado físico y motor 3D real antes de considerarla estable."
+  ]
+}
