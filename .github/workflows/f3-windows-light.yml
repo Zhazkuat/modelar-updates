@@ -1,0 +1,26 @@
+name: MODELAR F3 - Windows entorno gráfico reducido
+on:
+  push:
+    branches:
+      - f3-evaluacion-4.0.21.20
+jobs:
+  light-env:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      MODELAR_CI_LIGHT_SCENE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar Three Rapier y Playwright
+        run: npm install --no-save playwright three@0.164.1 @dimforge/rapier3d-compat@0.21.0
+      - name: Diagnosticar HTML con carga gráfica reducida solo en memoria
+        run: node tests/f3-diagnose.mjs
+      - name: Probar escenas, guardado y retorno con gráficos reducidos
+        run: node tests/f3-smoke.mjs
+      - name: Probar reinicio y duplicación con gráficos reducidos
+        run: node tests/f3-regression.mjs
