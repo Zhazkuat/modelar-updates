@@ -9,19 +9,19 @@
   "branch": "f3-evaluacion-4.0.21.20",
   "html": "Modelar.html",
   "zip": "candidatos/Modelar_v4_0_21_20_F3_Actualizacion_EVALUACION.zip",
-  "sha256HTML": "229757bbf321028232575b378c9a2904db0bedc0655ea4cf33ac9614b0d7feea",
-  "sha256ZIP": "a6cfdd84c9dee20ae5aae0d33f8faba6b87fb787d177e12113661ab9d4225a16",
-  "sha256README": "2c0937d92f216dc4461b7c0940a11420a6fbbf7b051a5bcc8cadbbb787aa4389",
-  "gitBlobZIP": "32eaa6b1740ba14e01e835d91ebffeb3c38658df",
+  "sha256HTML": "015c2c03444260727f54df0d752784c17c4aa2bb3819a6496d48e4f54d46aeaf",
+  "sha256ZIP": "1581b5f0465dd5730a0cacec403a0cea8d410c5de0992a8f1f0ff1fac04faf9e",
+  "sha256README": "3dab2699416cab7780c96c5982faf065c8e73a9d74d21de16f4fbbe12e6e41da",
+  "gitBlobZIP": "abf09d01e12ac9cc68e528b63908b428cd32d178",
   "gitBlobVerified": true,
-  "zipSizeBytes": 1053377,
+  "zipSizeBytes": 1054425,
   "acceptanceTestsPassed": 0,
   "acceptanceTestsPending": 22,
   "originalGitCommit": "def52e2da44fbbd75c8687e8131f20191dd555cc",
   "originalSHA256": "3430462d40613fe9e754239a005667e640e275d958fdcb0c5c111749ccf777d2",
   "notes": [
-    "Huella ZIP calculada sobre bytes serializados y verificada frente a SHA-1 del blob Git publicado.",
-    "release.json de main se conserva en v4.0.21.19.",
-    "No contiene proyecto personal ni reemplaza datos."
+    "SHA-256 ZIP calculado sobre los bytes exactos del paquete; su Git blob SHA-1 se comprobó antes de incorporarlo a la rama.",
+    "HTML con guardia física de salida a galería, Inicio y Jugar; sin cambios de esquema del proyecto.",
+    "release.json de main se conserva en v4.0.21.19."
   ]
 }
