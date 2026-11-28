@@ -1,4 +1,4 @@
-# EXPEDIENTE DE EVALUACIÓN — F3 v4.0.21.20
+# EXPEDIENTE DE CORRECCIÓN Y VALIDACIÓN — F3 v4.0.21.20
 
 **2026-11-28 · Contrato:** ROADMAP_MODELAR_F3_PARCHE_GALERIA_ESCENAS.pdf, 9 páginas. Se leyó el README actual del repositorio y se examinaron `ModelarInicioBridge`, `initializeScenes`, `renderScenes`, `switchModelarScene`, `createNewModelarScene`, `finishModelarSceneOpening`, `updateSceneAccess`, `syncUIAuthority`, `saveSceneLocal`, `queueProjectCommit`, `ModelarFolderStore` y actualizador independiente.
 
@@ -30,3 +30,7 @@ Consultar `CHECKS_F3_4_0_21_20.json`. Todos los casos F3 permanecen como **pendi
 ## Política de cambio remoto
 
 Publicar artefactos únicamente en rama de evaluación. No mover `main`, no cambiar feed ni anunciar disponibilidad desde actualizador. No distribuir `Modelar_proyecto.modelar.json`. Revertir el HTML en la carpeta local usando respaldo, sin reemplazar los datos del usuario.
+
+## Continuación correctiva · 28-11-2026
+
+El usuario aceptó expresamente la v4.0.21.20 y solicitó ejecutar pruebas antes de publicar por Internet. Se corrigió el `BUILD` del controlador de bienvenida, la ruta que abría Inicio aun cuando fallase la galería y el inicio prematuro del render 3D. Se incorporaron `tests/f3-core-unit.mjs`, `tests/f3-diagnose.mjs`, `tests/f3-smoke.mjs`, `tests/f3-regression.mjs`, `tests/vendor.mjs` y workflows en Windows Edge y Chromium. Cinco pruebas directas del núcleo de guardado pasaron en carpeta simulada. El diagnóstico del arranque real de Edge pasó en GitHub Actions run 46187124302; la suite de interacciones aún debe cerrar satisfactoriamente. El ZIP previo corresponde a HTML anterior a estos parches: no debe promoverse como paquete oficial. Se mantiene el bloqueo sobre `release.json` mientras falten pruebas críticas.
