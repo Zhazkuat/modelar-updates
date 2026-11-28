@@ -28,6 +28,8 @@ jobs:
           npx playwright install chromium --with-deps
       - name: Verificar protecciones sin navegador
         run: node tests/f3-core-unit.mjs
+      - name: Probar tarjetas, teclado y fallback desde controlador F3 aislado
+        run: node tests/f3-gallery-controls.mjs
       - name: Verificar archivo físico real en carpeta de pruebas temporal
         run: node tests/f3-disk-unit.mjs
       - name: Compilar shader real de césped con Three.js en WebGL
