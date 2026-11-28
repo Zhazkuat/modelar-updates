@@ -8,7 +8,7 @@ Inicio → Modelar → Galería de Escenas → Editor. Desde el editor, Regresar
 
 ## Persistencia y seguridad
 
-Antes de salir del editor se exige referencia a carpeta madre, permiso readwrite, archivo existente coherente con la revisión esperada, escritura mediante `queueProjectCommit`, resultado `folderSaved` y relectura desde `ModelarFolderStore.read` con `saveId` coincidente. Si no se confirma, la salida se cancela y permanece el editor. Si no existe permiso de carpeta, solo hay recuperación de navegador, no guardado físico.
+Antes de salir del editor, incluso desde el acceso directo a Jugar, se exige referencia a carpeta madre, permiso readwrite, archivo existente coherente con la revisión esperada, escritura mediante `queueProjectCommit`, resultado `folderSaved` y relectura desde `ModelarFolderStore.read` con `saveId` coincidente. Si no se confirma, la salida se cancela y permanece el editor. Si no existe permiso de carpeta, solo hay recuperación de navegador, no guardado físico.
 
 La eliminación definitiva de escenas se mantiene deshabilitada incluso en el panel heredado. La copia de seguridad preexistente no sustituye la Papelera segura. Biblioteca accesible sin escena en modo consulta, inserción bloqueada cuando no hay escena.
 
