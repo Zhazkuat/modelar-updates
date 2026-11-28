@@ -1,31 +1,22 @@
-# MODELAR — Canal público de actualizaciones
+# MODELAR — Canal oficial de actualizaciones
 
-La aplicación y su actualizador animado viven dentro del único archivo `Modelar.html`.
+MODELAR utiliza un único archivo ejecutable `Modelar.html` con actualizador animado dentro de Herramientas.
 
-**Build disponible:** v4.0.21.16 · **Evaluación** · Corrección CANAL-001 (búsqueda que queda esperando).
+**Versión disponible: v4.0.21.17 (EVALUACIÓN)**. Esta build corrige el defecto crítico ESC-002: el editor 3D desaparecía después de pulsar Modelar y perder la selección. La hoja de estilos reservaba solo dos columnas para una interfaz de tres columnas. No se borraron escenas en las pruebas.
 
-## Archivos publicados
+- [Descargar la aplicación HTML completa](./Modelar.html)
+- [Consultar el manifiesto de actualización](./release.json)
 
-- [Aplicación completa HTML](./Modelar.html)
-- [Manifiesto vigente](./release.json)
+## Configuración en la v4.0.21.16
 
-**Dirección para configurar en Herramientas → Actualizaciones:**
+Si aún no guardaste el canal, pega esta URL en Herramientas → Actualizaciones:
 
 ```text
 https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/release.json
 ```
 
-La build v4.0.21.16 informa errores de red, termina la búsqueda y permite cancelarla sin modificar archivos. La descarga remota se valida mediante SHA-256 y requiere confirmación antes de escribir en la carpeta madre.
+Pulsa **Buscar actualización**. Debe ofrecer la **4.0.21.17** y el mecánico del actualizador debe solicitar confirmación para instalar. Si no funciona, utiliza la opción **Elegir archivo local** con el ZIP correctivo facilitado por el chat; no reemplaces el JSON de proyecto.
 
-**Publicación no equivale a certificación:** faltan pruebas desde Chrome/Edge en el equipo Windows del usuario, con permisos de la carpeta madre y Three.js/Rapier reales. MODELAR v4.0.22 estable aún no está publicada.
+**Reglas de seguridad:** hacer respaldo del HTML y de `Modelar_proyecto.modelar.json`; publicar primero el nuevo HTML, verificar hash del archivo remoto y por último actualizar `release.json`; cada instalación requiere autorización antes de escribir. El HTML publicado está verificado byte a byte contra el paquete suministrado.
 
-## Recuperación si la build anterior se queda buscando
-
-En la build anterior, entra en Herramientas → Actualizaciones → **Elegir archivo local** y usa el ZIP de actualización de la v4.0.21.16 facilitado en el chat. No borres el archivo `Modelar_proyecto.modelar.json`. Conserva el HTML anterior para reversión. No es un segundo actualizador: esta transición local cambia el mismo `Modelar.html`.
-
-## Política de futuras publicaciones
-
-1. Preparar y probar el HTML.
-2. Publicar el HTML y comprobar SHA/hash remoto.
-3. Solo después publicar `release.json` actualizado.
-4. Mantener historial/README, distinguir actualización de instalación completa, no anunciar versiones sin comprobar.
+**Limitaciones:** v4.0.21.17 sigue en evaluación. La hoja CSS y los controladores simulados pasaron las regresiones automatizadas, pero falta certificar escenas y persistencia en Windows con Three.js/Rapier reales. MODELAR v4.0.22 estable no se ha publicado.
