@@ -6,10 +6,13 @@ on:
   pull_request:
     branches:
       - main
+concurrency:
+  group: modelar-f3-windows-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   smoke-windows:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 12
     permissions:
       contents: read
     steps:
