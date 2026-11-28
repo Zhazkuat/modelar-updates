@@ -24,6 +24,8 @@ jobs:
         run: npm install --no-save playwright three@0.164.1 @dimforge/rapier3d-compat@0.21.0
       - name: Verificar guardado y protecciones del proyecto sin navegador
         run: node tests/f3-core-unit.mjs
+      - name: Compilar shader real de césped con Three.js en WebGL
+        run: node tests/f3-webgl-unit.mjs
       - name: Diagnosticar inicio del editor Edge antes de pruebas
         run: node tests/f3-diagnose.mjs
       - name: Probar Edge, escenas y bloqueo de datos
