@@ -1,3 +1,29 @@
+# MODELAR — F3 Galería de Escenas · v4.0.21.20 (EVALUACIÓN)
+
+**Estado de esta rama:** candidata no aprobada. **El canal oficial y su `release.json` continúan en v4.0.21.19**, sin ofrecer esta candidata desde el actualizador remoto. La entrega se probó solo en validaciones estáticas: quedan pendientes Chromium/Edge con motor real, permisos de carpeta Windows, persistencia tras reinicio, móvil, actualización local y pruebas F3-01 a F3-22 con evidencias. No instalar sobre un proyecto sin respaldo y aceptación.
+
+**Base:** [MODELAR v4.0.21.19 verificada](https://github.com/Zhazkuat/modelar-updates/blob/def52e2da44fbbd75c8687e8131f20191dd555cc/Modelar.html), cuya huella SHA-256 `3430462d40613fe9e754239a005667e640e275d958fdcb0c5c111749ccf777d2` coincide con el manifiesto oficial vigente.
+
+## Cambios F3 propuestos
+
+- Inicio → Modelar abre una galería fullscreen de escenas; creación en un clic de Modelado o Entorno con ID y nombre únicos, y entrada directa al editor.
+- Tarjetas de expansión exclusiva con vista previa de snapshots reales (terreno incluido), rotación pausada al salir de pantalla, movimiento reducido y fallback.
+- Renombrar y duplicar escena conservando la original; la eliminación queda bloqueada hasta disponer de Papelera segura de 30 días.
+- Regresar guarda físicamente y abre galería. Inicio verifica escritura y lectura del JSON físico antes de salir; fallar permanece en editor. IndexedDB no se presenta como confirmación de guardado en carpeta madre.
+- Conserva sin migración el formato de `Modelar_proyecto.modelar.json`, Biblioteca, Jugar, física, editor y actualizador heredados.
+
+## Documentación y aceptación
+
+Consulta [CAMBIOS.md](CAMBIOS.md), [SSOT.md](SSOT.md), [EXPEDIENTE.md](EXPEDIENTE.md) y [CHECKS_F3_4_0_21_20.json](CHECKS_F3_4_0_21_20.json). Estas comprobaciones estáticas no constituyen aceptación de las 22 pruebas de usuario.
+
+## Actualización y reversión
+
+La candidata no está disponible desde el feed oficial. Cuando se complete la validación, habrá que publicar primero HTML/ZIP y comprobar sus hashes; solo después se podrá activar `release.json`. Para evaluar en copia independiente, conservar `Modelar.html` v4.0.21.19 y proyecto físico; nunca colocar un JSON personal dentro del paquete de actualización. Si la candidata falla, utilizar la opción **Instalación y reparación → Recuperar versión anterior** si existe instalación pendiente o restituir el HTML v4.0.21.19 respaldado sin sustituir el proyecto.
+
+---
+
+## README del canal oficial vigente (v4.0.21.19, conservado)
+
 # MODELAR — Canal oficial de actualizaciones
 
 **Versión publicada oficialmente:** **v4.0.21.19 · F2 Inicio y navegación**.
