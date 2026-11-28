@@ -1,0 +1,50 @@
+name: MODELAR F3 - Chromium Linux
+on:
+  push:
+    branches:
+      - f3-evaluacion-4.0.21.20
+  pull_request:
+    branches:
+      - main
+concurrency:
+  group: modelar-f3-linux-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    env:
+      MODELAR_BROWSER: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Three Rapier Playwright y Chromium
+        run: |
+          npm install --no-save playwright three@0.164.1 @dimforge/rapier3d-compat@0.21.0
+          npx playwright install chromium --with-deps
+      - name: Verificar protecciones sin navegador
+        run: node tests/f3-core-unit.mjs
+      - name: Probar tarjetas, teclado y fallback desde controlador F3 aislado
+        run: node tests/f3-gallery-controls.mjs
+      - name: Comprobar ZIP real y hashes antes de publicación
+        run: node tests/f3-package-check.mjs
+      - name: Verificar instalador y reversión con archivo físico aislado
+        run: node tests/f3-updater-physical.mjs
+      - name: Verificar archivo físico real en carpeta de pruebas temporal
+        run: node tests/f3-disk-unit.mjs
+      - name: Compilar shader real de césped con Three.js en WebGL
+        run: node tests/f3-webgl-unit.mjs
+      - name: Diagnóstico WebGL y navegación
+        run: node tests/f3-diagnose.mjs
+      - name: 'F3: galería y errores de guardado'
+        run: node tests/f3-smoke.mjs
+      - name: 'F3: Biblioteca sin escena y previsualizaciones 3D reales'
+        run: node tests/f3-p0-galeria-biblioteca.mjs
+      - name: 'F3: cambio Modelar/Jugar y protección de guardado'
+        run: node tests/f3-jugar-regresion.mjs
+      - name: 'F3: regresión de escenas y persistencia aislada'
+        run: node tests/f3-regression.mjs
