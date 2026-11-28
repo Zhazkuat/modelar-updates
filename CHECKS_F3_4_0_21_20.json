@@ -26,7 +26,13 @@
     "parseados": 13,
     "errores": [],
     "htmlIds": 470,
-    "idsDuplicados": []
+    "idsDuplicados": [],
+    "proteccionExtra": {
+      "directJugarProtected": true,
+      "jugarClickGuarded": true,
+      "noBrowserSaveMarkedPhysical": true,
+      "noFolderKeepsPending": true
+    }
   },
   "casos": [
     {
