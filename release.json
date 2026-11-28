@@ -2,15 +2,15 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.21.17",
-  "sha256HTML": "a04df9c8d2d694a6a7835eaa3cea23b70add41413fc030e1a9a3a633eff1c54c",
+  "version": "4.0.21.18",
+  "sha256HTML": "2397ed486b585e2d9fea545f666f383a25308a1d2f9257eabd21e67102897082",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "ESC-002 P0: corregida la desaparición del visor al pulsar Modelar y perder la selección.",
-    "Editor 3D visible tras abrir o reabrir escenas; corrección responsive en escritorio y móvil.",
-    "Pruebas Chromium de hoja de estilos original: 50/50 transiciones corregidas; regresión heredada sin fallos.",
-    "No modifica escenas guardadas, Biblioteca, Jugar, Física ni el formato de proyecto.",
-    "Build de evaluación: pendiente confirmación en Chrome/Edge Windows con Three.js/Rapier y guardado físico."
+    "CANAL-002 P0: el botón Buscar actualización funciona incluso cuando el motor Three.js no carga.",
+    "Instalación y reparación incorpora Buscar versión oficial en GitHub como vía de rescate autónoma.",
+    "Se conserva la verificación HTTPS, versión, SHA-256, confirmación explícita y respaldo del instalador.",
+    "ESC-001/ESC-002 conservados: apertura de escenas y visor 3D al perder selección.",
+    "Build de evaluación: requiere confirmación en Windows con red y permisos reales."
   ]
 }
