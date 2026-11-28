@@ -9,7 +9,7 @@
 - Inicio → Modelar abre una galería fullscreen de escenas; creación en un clic de Modelado o Entorno con ID y nombre únicos, y entrada directa al editor.
 - Tarjetas de expansión exclusiva con vista previa de snapshots reales (terreno incluido), rotación pausada al salir de pantalla, movimiento reducido y fallback.
 - Renombrar y duplicar escena conservando la original; la eliminación queda bloqueada hasta disponer de Papelera segura de 30 días.
-- Regresar guarda físicamente y abre galería. Inicio verifica escritura y lectura del JSON físico antes de salir; fallar permanece en editor. IndexedDB no se presenta como confirmación de guardado en carpeta madre.
+- Regresar guarda físicamente y abre galería. Inicio y la salida directa hacia Jugar verifican escritura y lectura del JSON físico antes de salir; un fallo mantiene el editor abierto. IndexedDB no confirma el archivo físico: si solo existe copia en navegador, persiste el estado pendiente y la protección al cerrar.
 - Conserva sin migración el formato de `Modelar_proyecto.modelar.json`, Biblioteca, Jugar, física, editor y actualizador heredados.
 
 ## Documentación y aceptación
