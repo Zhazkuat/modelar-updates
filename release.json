@@ -2,15 +2,16 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.21.18",
-  "sha256HTML": "2397ed486b585e2d9fea545f666f383a25308a1d2f9257eabd21e67102897082",
+  "version": "4.0.21.19",
+  "sha256HTML": "3430462d40613fe9e754239a005667e640e275d958fdcb0c5c111749ccf777d2",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "CANAL-002 P0: el botón Buscar actualización funciona incluso cuando el motor Three.js no carga.",
-    "Instalación y reparación incorpora Buscar versión oficial en GitHub como vía de rescate autónoma.",
-    "Se conserva la verificación HTTPS, versión, SHA-256, confirmación explícita y respaldo del instalador.",
-    "ESC-001/ESC-002 conservados: apertura de escenas y visor 3D al perder selección.",
-    "Build de evaluación: requiere confirmación en Windows con red y permisos reales."
-  ]
+    "Publicación oficial de MODELAR 4.0.21.19 — Remodelación F2: Inicio y autoridad de navegación.",
+    "Nueva pantalla de Inicio con siete accesos y retorno desde Modelar y Herramientas.",
+    "Conserva las tres bienvenidas, el editor, Escenas, Biblioteca, Jugar, Física y el actualizador animado.",
+    "Ajustes, Guardar y Salir animado, noticias y clima reales aún no están implementados.",
+    "Evaluación: comprobada en pruebas automatizadas y pendiente de validación integral en Windows con Three.js/Rapier reales."
+  ],
+  "channel": "oficial"
 }
