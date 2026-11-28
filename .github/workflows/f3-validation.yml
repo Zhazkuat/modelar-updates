@@ -1,0 +1,23 @@
+name: MODELAR F3 - Windows Edge real
+on:
+  push:
+    branches:
+      - f3-evaluacion-4.0.21.20
+  pull_request:
+    branches:
+      - main
+jobs:
+  smoke-windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Playwright
+        run: npm install --no-save playwright
+      - name: Probar Edge, escenas y bloqueo de datos
+        run: node tests/f3-smoke.mjs
