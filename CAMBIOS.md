@@ -30,3 +30,11 @@ Falta prueba real en Windows Chrome/Edge, permisos File System Access, Three.js/
 - El bucle de renderizado 3D se inicia tras completar la recuperación de escenas.
 - Cinco pruebas directas de lectura/escritura y bloqueo de sobrescritura del núcleo de carpeta superadas con almacenamiento simulado.
 - Diagnóstico real de arranque Windows/Edge aprobado. Pruebas de interacción y permisos de carpeta Windows pendientes de aceptación; no se activa `release.json`.
+
+## F3 · Pruebas automatizadas y corrección gráfica (28-11-2026)
+
+- Se eliminó el atributo GLSL duplicado instanceColor en césped; prueba Three.js/WebGL real aprobada en Linux y Windows.
+- El renderer principal se pausa mientras Inicio, bienvenida o galería ocultan el editor.
+- Chromium Linux, aplicación íntegra, pasó smoke (10) y regresión (14), más comprobaciones de almacenamiento, tarjetas, archivo temporal y shader.
+- Windows Edge y Chromium aprobaron unidades, archivo temporal y shader, pero el arranque completo no cerró en el ejecutor headless. Falta Windows físico y autorización nativa de carpeta.
+- Evidencia y matriz: PRUEBAS_F3_4_0_21_20.md y CHECKS_F3_4_0_21_20.json. No activar release.json sin los P0.

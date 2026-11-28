@@ -4,9 +4,9 @@
   "version": "4.0.21.20",
   "fecha": "2026-11-28",
   "rama": "f3-evaluacion-4.0.21.20",
-  "estado": "ACEPTADA_POR_USUARIO_VALIDACION_TECNICA_INCOMPLETA",
+  "estado": "EVALUACION_FUNCIONAL_LINUX_APROBADA_WINDOWS_INTEGRAL_PENDIENTE",
   "baseOriginal": "4.0.21.19",
-  "entorno": "Pruebas estáticas y cinco pruebas del almacenamiento físico con carpeta simulada superadas. Diagnóstico de inicio real en Windows/Edge aprobado en GitHub Actions 46187124302. El resto de pruebas funcionales, incluida carpeta física elegida por el usuario, permanece pendiente. No declarar aprobación integral.",
+  "entorno": "Windows Edge/Chromium GitHub Actions con prueba unitaria real de FileSystemStore y WebGL; Linux Chromium con aplicación íntegra, Three.js, Rapier, OPFS simulado para carpeta madre. Navegador Windows físico y permisos nativos pendientes.",
   "resumen": {
     "casos": 22,
     "señalesEstaticasPresentes": 22,
@@ -16,7 +16,15 @@
     "pruebasAceptacionPendientes": 22,
     "activacionFeedAutorizada": false,
     "pruebasUnitariasDeGuardadoAprobadas": 5,
-    "diagnosticoArranqueWindowsEdgeAprobado": true
+    "diagnosticoArranqueWindowsEdgeAprobado": false,
+    "casosConEvidenciaAutomatizada": 20,
+    "pruebasDiscoTemporalAprobadas": 8,
+    "pruebasControladorNavegadorAprobadas": 8,
+    "pruebasShaderWebGLAprobadas": 2,
+    "pruebasSmokeChromiumLinuxAprobadas": 10,
+    "pruebasRegresionChromiumLinuxAprobadas": 14,
+    "arranqueIntegralLinuxAprobado": true,
+    "actualizacionRemotaHabilitada": false
   },
   "baseline": {
     "mainHtmlGitBlob": "314ac9ffb77d01a7e3d7ccd9f005638b05313d1a",
@@ -41,164 +49,230 @@
       "id": "F3-01",
       "escenario": "Inicio → Modelar fullscreen",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Ejecutada Linux",
+      "evidenciaDeEjecucion": "Galería real 390/810/1440 px sin desbordamiento",
+      "pendiente": "Windows UI real pendiente"
     },
     {
       "id": "F3-02",
       "escenario": "Crear Modelado",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Ejecutada Linux",
+      "evidenciaDeEjecucion": "Crear Modelado abre el editor",
+      "pendiente": "Repetir en Windows físico"
     },
     {
       "id": "F3-03",
       "escenario": "Crear Entorno",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Ejecutada Linux",
+      "evidenciaDeEjecucion": "Entorno con terreno persistido en OPFS",
+      "pendiente": "Carpeta madre Windows pendiente"
     },
     {
       "id": "F3-04",
       "escenario": "Abrir existente/activa",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Abrir escena existente verificado",
+      "pendiente": "Reabrir la ya activa con geometría compleja"
     },
     {
       "id": "F3-05",
       "escenario": "Regresar guarda y vuelve",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Regresar con guardado OPFS y 8 comprobaciones de disco temporal Windows/Linux",
+      "pendiente": "Selector nativo de carpeta Windows no probado"
     },
     {
       "id": "F3-06",
       "escenario": "Inicio desde editor",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Inicio desde editor con OPFS",
+      "pendiente": "Salida nativa Windows pendiente"
     },
     {
       "id": "F3-07",
       "escenario": "Fallo escritura, editor intacto",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Sin carpeta no permite salir; fallo físico simulado preserva archivo",
+      "pendiente": "Fallo de escritura en carpeta de usuario Windows pendiente"
     },
     {
       "id": "F3-08",
       "escenario": "Permiso vencido",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Permisos denegados en unidad y disco temporal",
+      "pendiente": "Renovación de permiso nativo mediante diálogo pendiente"
     },
     {
       "id": "F3-09",
       "escenario": "Persistencia tras reinicio",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Recarga de HTML con escenas e IDs OPFS conservados",
+      "pendiente": "Reinicio con datos reales de proyecto anterior en Windows pendiente"
     },
     {
       "id": "F3-10",
       "escenario": "Renombrar y duplicar",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Ejecutada Linux",
+      "evidenciaDeEjecucion": "Renombrar y duplicar preserva ID original",
+      "pendiente": "Revisión Windows con modelos complejos"
     },
     {
       "id": "F3-11",
       "escenario": "Eliminar inseguro",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Ejecutada Linux y unidad",
+      "evidenciaDeEjecucion": "Eliminación deshabilitada en menú y panel",
+      "pendiente": "Auditoría integral de accesos fuera del flujo"
     },
     {
       "id": "F3-12",
       "escenario": "Biblioteca sin escena",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "No ejecutada funcionalmente",
+      "evidenciaDeEjecucion": "Señal estática de Biblioteca de solo lectura",
+      "pendiente": "Comprobar Biblioteca sin escena abierta"
     },
     {
       "id": "F3-13",
       "escenario": "Tarjeta seleccionada exclusiva",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Ejecutada Linux y unidad",
+      "evidenciaDeEjecucion": "Una única tarjeta seleccionada",
+      "pendiente": "Verificar animación visual manual"
     },
     {
       "id": "F3-14",
       "escenario": "Previsualización desde modelo real",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "No ejecutada visualmente",
+      "evidenciaDeEjecucion": "Código de snapshots 3D aislados presente",
+      "pendiente": "Comparar previsualización real con escena e IDs"
     },
     {
       "id": "F3-15",
       "escenario": "Pausa y visibilidad",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Ocultar galería desconecta controlador en unidad",
+      "pendiente": "Observar pausa efectiva de WebGL y recursos"
     },
     {
       "id": "F3-16",
       "escenario": "Fallback WebGL",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
       "metodo": "inspección estática de código fuente; no es prueba funcional",
-      "detalle": "Código fuente contiene fallback(frame,sc.name,sc.kind), manejo de error de miniatura; ejecución con fallo WebGL pendiente."
+      "detalle": "Código fuente contiene fallback(frame,sc.name,sc.kind), manejo de error de miniatura; ejecución con fallo WebGL pendiente.",
+      "observacionAutomatizada": "Ejecutada unidad navegador",
+      "evidenciaDeEjecucion": "Fallback sin Three.js y botón Entrar funciona",
+      "pendiente": "Fallo real de GPU en editor íntegro pendiente"
     },
     {
       "id": "F3-17",
       "escenario": "Accesibilidad / teclado",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Escape cierra menú; botones operables en Chromium",
+      "pendiente": "Tab Enter y lector de pantalla"
     },
     {
       "id": "F3-18",
       "escenario": "Móvil",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "390px sin desbordamiento Chromium",
+      "pendiente": "Dispositivo móvil físico pendiente"
     },
     {
       "id": "F3-19",
       "escenario": "Movimiento reducido",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "MatchMedia reduced-motion reconocido",
+      "pendiente": "Confirmar ausencia de giro en 3D real"
     },
     {
       "id": "F3-20",
       "escenario": "F2 Inicio y bienvenida",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Siete accesos Inicio verificados",
+      "pendiente": "Triple bienvenida y reloj 120 horas pendientes"
     },
     {
       "id": "F3-21",
       "escenario": "Jugar, física y editor original",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "Arranque Linux real; shader Three.js y WebGL compilados; sin excepciones JS en smoke",
+      "pendiente": "Rapier, visor y modos Objeto/Caras/Vértices en Windows pendientes"
     },
     {
       "id": "F3-22",
       "escenario": "Actualizador y feed actual",
       "estatica": "SEÑAL PRESENTE",
-      "aceptacion": "PENDIENTE — requiere ejecución y evidencia en navegador real",
-      "metodo": "inspección estática de código fuente; no es prueba funcional"
+      "aceptacion": "PENDIENTE CIERRE INTEGRAL — no confundir prueba automatizada parcial con validación física Windows",
+      "metodo": "inspección estática de código fuente; no es prueba funcional",
+      "observacionAutomatizada": "Parcial",
+      "evidenciaDeEjecucion": "HTML 4.0.21.20 verificado; SHA; feed 4.0.21.19 protegido",
+      "pendiente": "Instalación HTTP real + reversión desde app pendientes"
     }
   ],
   "pendientesCriticos": [
-    "Windows Chrome/Edge con Three.js y Rapier reales",
-    "permiso carpeta madre y lectura/escritura/reinicio",
-    "escenas v4.0.21.19 existentes, Biblioteca y Jugar",
-    "interacción 1440/810/390 y lector de pantalla",
-    "actualización y reversión real por actualizador"
+    "Permisos nativos File System Access y carpeta madre real Windows",
+    "Proyecto existente 4.0.21.19 real con geometría y Biblioteca",
+    "Previews GPU y Rapier reales en Windows",
+    "Pruebas reales de actualizador remoto, reparación y reversión",
+    "Biblioteca sin escena y regresiones Jugar / física / modo editor"
   ],
   "releaseFeedSinCambios": true,
   "correccion20261128": {
@@ -221,5 +295,10 @@
     },
     "artefactoAnterior": "RETIRADO_POR_HASH_DESACTUALIZADO",
     "main": "sin cambios; release.json versión 4.0.21.19"
+  },
+  "evidencias": {
+    "linuxPass": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46191550358",
+    "linuxPassRepeticion": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46192144071",
+    "windowsUnidadesPass": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46191550365"
   }
 }

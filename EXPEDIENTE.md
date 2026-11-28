@@ -34,3 +34,11 @@ Publicar artefactos únicamente en rama de evaluación. No mover `main`, no camb
 ## Continuación correctiva · 28-11-2026
 
 El usuario aceptó expresamente la v4.0.21.20 y solicitó ejecutar pruebas antes de publicar por Internet. Se corrigió el `BUILD` del controlador de bienvenida, la ruta que abría Inicio aun cuando fallase la galería y el inicio prematuro del render 3D. Se incorporaron `tests/f3-core-unit.mjs`, `tests/f3-diagnose.mjs`, `tests/f3-smoke.mjs`, `tests/f3-regression.mjs`, `tests/vendor.mjs` y workflows en Windows Edge y Chromium. Cinco pruebas directas del núcleo de guardado pasaron en carpeta simulada. El diagnóstico del arranque real de Edge pasó en GitHub Actions run 46187124302; la suite de interacciones aún debe cerrar satisfactoriamente. El ZIP previo corresponde a HTML anterior a estos parches: no debe promoverse como paquete oficial. Se mantiene el bloqueo sobre `release.json` mientras falten pruebas críticas.
+
+## F3 · Pruebas automatizadas y corrección gráfica (28-11-2026)
+
+- Se eliminó el atributo GLSL duplicado instanceColor en césped; prueba Three.js/WebGL real aprobada en Linux y Windows.
+- El renderer principal se pausa mientras Inicio, bienvenida o galería ocultan el editor.
+- Chromium Linux, aplicación íntegra, pasó smoke (10) y regresión (14), más comprobaciones de almacenamiento, tarjetas, archivo temporal y shader.
+- Windows Edge y Chromium aprobaron unidades, archivo temporal y shader, pero el arranque completo no cerró en el ejecutor headless. Falta Windows físico y autorización nativa de carpeta.
+- Evidencia y matriz: PRUEBAS_F3_4_0_21_20.md y CHECKS_F3_4_0_21_20.json. No activar release.json sin los P0.

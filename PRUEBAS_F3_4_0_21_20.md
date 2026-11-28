@@ -1,0 +1,55 @@
+# MODELAR v4.0.21.20 — INFORME DE PRUEBAS F3
+
+Fecha: 28 de noviembre de 2026. Estado: F3 aceptada en diseño, prueba automatizada parcial; publicación oficial no habilitada.
+
+## Resultados observados
+
+GitHub Actions, aplicación íntegra con Three.js y Rapier en Chromium Linux:
+- Ejecución correcta: https://github.com/Zhazkuat/modelar-updates/actions/runs/46191550358
+- Repetición correcta con la misma versión del HTML: https://github.com/Zhazkuat/modelar-updates/actions/runs/46192144071
+- Núcleo de archivo: cinco comprobaciones; controlador de galería: ocho comprobaciones; disco físico temporal con adaptador: ocho; shader WebGL: dos; smoke de interfaz: diez; regresión con reinicio: catorce.
+- Estas comprobaciones no equivalen a 47 pruebas independientes de aceptación F3. Algunas verifican el mismo escenario desde métodos diferentes.
+
+GitHub Actions, Windows:
+- Unidades de archivo y controlador, disco temporal y compilación WebGL en Edge: aprobadas. Registro: https://github.com/Zhazkuat/modelar-updates/actions/runs/46191550365
+- Arranque completo Edge headless: tiempo límite de CI. Chromium headless Windows: mismo bloqueo. No se ha demostrado fallo en una instalación física de Windows.
+- Prueba adicional con césped reducido SOLO EN MEMORIA del servidor CI: no permitió cerrar el arranque. No se modificó la densidad visual de producción.
+- Permisos reales y selector nativo de carpeta en Windows no probados. No se deben dar por aprobados.
+
+## Matriz F3-01 a F3-22
+
+| Caso | Resultado | Evidencia observada | Límite pendiente |
+|---|---|---|---|
+| F3-01 | Ejecutada Linux | Galería real 390/810/1440 px sin desbordamiento | Windows UI real pendiente |
+| F3-02 | Ejecutada Linux | Crear Modelado abre el editor | Repetir en Windows físico |
+| F3-03 | Ejecutada Linux | Entorno con terreno persistido en OPFS | Carpeta madre Windows pendiente |
+| F3-04 | Parcial | Abrir escena existente verificado | Reabrir la ya activa con geometría compleja |
+| F3-05 | Parcial | Regresar con guardado OPFS y 8 comprobaciones de disco temporal Windows/Linux | Selector nativo de carpeta Windows no probado |
+| F3-06 | Parcial | Inicio desde editor con OPFS | Salida nativa Windows pendiente |
+| F3-07 | Parcial | Sin carpeta no permite salir; fallo físico simulado preserva archivo | Fallo de escritura en carpeta de usuario Windows pendiente |
+| F3-08 | Parcial | Permisos denegados en unidad y disco temporal | Renovación de permiso nativo mediante diálogo pendiente |
+| F3-09 | Parcial | Recarga de HTML con escenas e IDs OPFS conservados | Reinicio con datos reales de proyecto anterior en Windows pendiente |
+| F3-10 | Ejecutada Linux | Renombrar y duplicar preserva ID original | Revisión Windows con modelos complejos |
+| F3-11 | Ejecutada Linux y unidad | Eliminación deshabilitada en menú y panel | Auditoría integral de accesos fuera del flujo |
+| F3-12 | No ejecutada funcionalmente | Señal estática de Biblioteca de solo lectura | Comprobar Biblioteca sin escena abierta |
+| F3-13 | Ejecutada Linux y unidad | Una única tarjeta seleccionada | Verificar animación visual manual |
+| F3-14 | No ejecutada visualmente | Código de snapshots 3D aislados presente | Comparar previsualización real con escena e IDs |
+| F3-15 | Parcial | Ocultar galería desconecta controlador en unidad | Observar pausa efectiva de WebGL y recursos |
+| F3-16 | Ejecutada unidad navegador | Fallback sin Three.js y botón Entrar funciona | Fallo real de GPU en editor íntegro pendiente |
+| F3-17 | Parcial | Escape cierra menú; botones operables en Chromium | Tab Enter y lector de pantalla |
+| F3-18 | Parcial | 390px sin desbordamiento Chromium | Dispositivo móvil físico pendiente |
+| F3-19 | Parcial | MatchMedia reduced-motion reconocido | Confirmar ausencia de giro en 3D real |
+| F3-20 | Parcial | Siete accesos Inicio verificados | Triple bienvenida y reloj 120 horas pendientes |
+| F3-21 | Parcial | Arranque Linux real; shader Three.js y WebGL compilados; sin excepciones JS en smoke | Rapier, visor y modos Objeto/Caras/Vértices en Windows pendientes |
+| F3-22 | Parcial | HTML 4.0.21.20 verificado; SHA; feed 4.0.21.19 protegido | Instalación HTTP real + reversión desde app pendientes |
+
+## Correcciones de código verificadas
+
+- El shader original del césped declaraba el atributo instanceColor ya inyectado por Three.js. Se eliminó la declaración duplicada; shader compilado por un navegador real en Linux y Windows.
+- El render principal se detiene mientras Inicio, bienvenida o galería ocupan la pantalla; evita trabajo 3D innecesario detrás de dichas vistas.
+- Se mantuvieron la guardia del archivo de proyecto físico y el bloqueo de eliminación destructiva.
+- No se cambió el formato de Modelar_proyecto.modelar.json. No se proporcionaron archivos personales.
+
+## Publicación
+
+No activar release.json hasta completar pruebas críticas de permisos nativos de Windows, proyectos previos, modos 3D/Jugar y actualizador/reversión. El canal main mantiene v4.0.21.19.

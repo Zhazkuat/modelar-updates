@@ -1,0 +1,22 @@
+{
+  "schema": "modelar-f3-staged-v1",
+  "app": "Modelar",
+  "version": "4.0.21.20",
+  "sourceVersion": "4.0.21.19",
+  "status": "evaluacion",
+  "releaseFeedActivated": false,
+  "html": "Modelar.html",
+  "zip": "paquetes/Modelar_v4_0_21_20_F3.zip",
+  "sha256HTML": "9fd3c7d15aa35caf9b58483a1d073af8bc8d1eaa58527afa7b9c8bb8ed6db85e",
+  "sha256ZIP": "00ebca529a7057ed98a7abd979edeec67d90d8d347ac86df9cbd28047aa79fee",
+  "sha256README": "7b35c1f04ff83558740c2a61a96af970d29eb9244b2942631334cc670a7290d0",
+  "gitBlobZIP": "6d02507bdb331aaa88e62c53147443b1119215bd",
+  "bytesZIP": 1072077,
+  "evidenceLinux": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46191550358",
+  "evidenceWindowsUnit": "https://github.com/Zhazkuat/modelar-updates/actions/runs/46191550365",
+  "nativeWindowsAccepted": false,
+  "notes": [
+    "No publicar en el actualizador hasta cerrar P0 nativos.",
+    "No contiene Modelar_proyecto.modelar.json ni instala archivos de datos."
+  ]
+}

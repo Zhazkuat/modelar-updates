@@ -27,3 +27,11 @@ No introducir motor nuevo de historial, libro/flechas, ramificación de operacio
 ## Estado de publicación · 28-11-2026
 
 F3 aceptada por el usuario; cambios aún en rama de trabajo, sin fusionar en `main` ni modificar `release.json`. La suite automatizada incluye validación separada de almacenamiento (sin navegador), diagnóstico de arranque Edge y regresiones en navegación/OPFS; ninguna prueba que falle o quede inconclusa se considerará aprobada.
+
+## F3 · Pruebas automatizadas y corrección gráfica (28-11-2026)
+
+- Se eliminó el atributo GLSL duplicado instanceColor en césped; prueba Three.js/WebGL real aprobada en Linux y Windows.
+- El renderer principal se pausa mientras Inicio, bienvenida o galería ocultan el editor.
+- Chromium Linux, aplicación íntegra, pasó smoke (10) y regresión (14), más comprobaciones de almacenamiento, tarjetas, archivo temporal y shader.
+- Windows Edge y Chromium aprobaron unidades, archivo temporal y shader, pero el arranque completo no cerró en el ejecutor headless. Falta Windows físico y autorización nativa de carpeta.
+- Evidencia y matriz: PRUEBAS_F3_4_0_21_20.md y CHECKS_F3_4_0_21_20.json. No activar release.json sin los P0.
