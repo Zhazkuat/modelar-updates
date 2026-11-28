@@ -23,7 +23,7 @@ async function launchPage(context){
 }
 try{
  browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
- const context=await browser.newContext({viewport:{width:1440,height:900}});await attachVendor(context);
+ const context=await browser.newContext({viewport:{width:390,height:900}});await attachVendor(context);
  await context.addInitScript(()=>{
   const p=FileSystemDirectoryHandle.prototype;
   p.queryPermission=async()=> 'granted';
@@ -32,6 +32,7 @@ try{
   localStorage.setItem('modelar.welcome.clock.v1',JSON.stringify({build:'4.0.21.20',last:Date.now()}));
  });
  const page=await launchPage(context);
+ await page.setViewportSize({width:1440,height:900});
  assert.equal(await page.locator('[data-home-action]').count(),7,'F2 debe conservar siete accesos');
  ok('F3-20','Siete accesos Inicio');
  await page.locator('[data-home-action="modelar"]').click();
