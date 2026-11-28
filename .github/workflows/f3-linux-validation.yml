@@ -30,7 +30,7 @@ jobs:
         run: node tests/f3-core-unit.mjs
       - name: Diagnóstico WebGL y navegación
         run: node tests/f3-diagnose.mjs
-      - name: F3: galería y errores de guardado
+      - name: 'F3: galería y errores de guardado'
         run: node tests/f3-smoke.mjs
-      - name: F3: regresión de escenas y persistencia aislada
+      - name: 'F3: regresión de escenas y persistencia aislada'
         run: node tests/f3-regression.mjs
