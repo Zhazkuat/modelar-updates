@@ -1634,7 +1634,7 @@ body.modelar-intro-open .app{filter:blur(3px);pointer-events:none;user-select:no
   if(success)hide();else if(status.textContent.indexOf('No se pudo')===-1)note('No se pudo cambiar de pantalla. Termina la operación activa o revisa el estado del editor.');
  }
  home.addEventListener('click',e=>{const button=e.target.closest('[data-home-action]');if(button&&!button.disabled)route(button.dataset.homeAction)});
- for(const id of ['modelarHomeHeaderBtn','modelarHomeRailBtn','toolsHomeBtn'])$(id)?.addEventListener('click',()=>show({source:id}));
+ for(const id of ['modelarHomeHeaderBtn','modelarHomeRailBtn','toolsHomeBtn'])$(id)?.addEventListener('click',()=>{if(window.ModelarF3?.requiresSafeExit?.())void window.ModelarF3.requestExit('inicio');else show({source:id});});
  const clock=$('modelarHomeClock');const tick=()=>{if(!clock)return;try{clock.textContent=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit'}).format(new Date())}catch{clock.textContent='--:--'}};tick();setInterval(()=>{if(visible)tick()},60000);
  window.ModelarInicio={show,hide,refresh,get isVisible(){return visible}};
  // Same-script boot; the welcome controller queues its microtask first.
@@ -4194,7 +4194,7 @@ function setAppMode(mode){
  closeDrawers();if(window.__modelarChromeReady)syncUIAuthority();requestAnimationFrame(resize);
  return true;
 }
-$('#modelarTab').onclick=()=>setAppMode('modelar');
+$('#modelarTab').onclick=()=>{if(setAppMode('modelar')===true)window.ModelarF3?.show()};
 $('#jugarTab').onclick=()=>setAppMode('jugar');
 $('#gameBiome').onchange=()=>{
  const b=$('#gameBiome').value;
@@ -4368,6 +4368,7 @@ window.ModelarInicioBridge={
  get state(){return window.ModelarInicio?.isVisible?'inicio':$('#toolsDialog').open?'herramientas':appMode==='jugar'?'jugar':activeSceneId?'modelar-editor':'modelar-seleccion'},
  hasRecentScene(){return !!(scenesReady&&modelarScenes?.length)},
  leaveForHome(source){
+  if(window.ModelarF3?.requiresSafeExit?.()&&!window.ModelarF3?.homeAuthorized?.()){toast('Antes de ir a Inicio, confirma el guardado físico con el botón Inicio.',true);return false;}
   if(isLaunching||isPlaying||isWorldEditing||dataProtectionBusy||worldCreateBusy||worldCommitBusy||gameProjectCommitBusy||gameGalleryBusy()||PENDING_OPERATION_AUTHORITY.importCommitBusy||updateExperience.running||WORLD_AUDIO.busy){
    toast('No puedes ir a Inicio mientras hay una edición, un mundo o un guardado activo. Termina primero esa operación.',true);return false;
   }
@@ -4384,8 +4385,7 @@ window.ModelarInicioBridge={
   if(key==='modelar'){
    if(setAppMode('modelar')!==true)return false;
    sceneChooserRequested=true;setLeftPage('escenas');syncUIAuthority();
-   if(window.innerWidth<811)$('#leftPanel').classList.add('open');
-   requestAnimationFrame(resize);return true;
+   window.ModelarF3?.show();requestAnimationFrame(resize);return true;
   }
   if(key==='jugar')return setAppMode('jugar')===true;
   if(key==='continuar'){
@@ -5667,7 +5667,7 @@ function activateSelectionTools(){
 $$('.modelar-subnav button').forEach(b=>b.addEventListener('click',()=>{
  if(appMode!=='modelar'&&setAppMode('modelar')!==true)return;
  if(appMode!=='modelar')return;
- if(b.dataset.leftpage==='escenas'&&!activeSceneId)sceneChooserRequested=true;
+ if(b.dataset.leftpage==='escenas'){if(activeSceneId)void window.ModelarF3?.requestExit('galeria');else window.ModelarF3?.show();return;}
  setLeftPage(b.dataset.leftpage);
  if(b.dataset.leftpage==='biblioteca')resetLibraryCategory();
 }));
@@ -6869,12 +6869,13 @@ function initializeScenes(record=null){
  window.__modelarScenesInitialized=true;const notice=$('#sceneStartDiagnostic');if(notice)notice.style.display='none';
 }
 
-function updateSceneAccess(){const open=!!activeSceneId;if(open)sceneChooserRequested=false;const overlay=$('#sceneGateOverlay');if(overlay)overlay.hidden=open||appMode!=='modelar';syncEnvironmentEditorPanel();syncContextBar();const status=$('#sceneStatusNotice');if(status){status.classList.toggle('ready',open);status.textContent=open?'Escena abierta: '+(modelarScenes.find(s=>s.id===activeSceneId)?.name||'Escena'):'Para crear o editar, abre una escena. Puedes consultar Biblioteca sin hacerlo.'}workspace.visible=open;if(window.__modelarChromeReady)syncUIAuthority();}
+function updateSceneAccess(){const open=!!activeSceneId;const back=$('#f3BackToGallery');if(back)back.hidden=!open||appMode!=='modelar';if(open)sceneChooserRequested=false;const overlay=$('#sceneGateOverlay');if(overlay)overlay.hidden=open||appMode!=='modelar';syncEnvironmentEditorPanel();syncContextBar();const status=$('#sceneStatusNotice');if(status){status.classList.toggle('ready',open);status.textContent=open?'Escena abierta: '+(modelarScenes.find(s=>s.id===activeSceneId)?.name||'Escena'):'Para crear o editar, abre una escena. Puedes consultar Biblioteca sin hacerlo.'}workspace.visible=open;if(window.__modelarChromeReady)syncUIAuthority();}
 $('#gateCreateSceneBtn').onclick=()=>$('#sceneNewBtn').click();
-$('#gateOpenScenesBtn').onclick=()=>{sceneChooserRequested=true;setLeftPage('escenas');$('#leftPanel').classList.add('open');syncUIAuthority()};
+$('#gateOpenScenesBtn').onclick=()=>{if(window.ModelarF3)window.ModelarF3.show();else{sceneChooserRequested=true;setLeftPage('escenas');$('#leftPanel').classList.add('open');syncUIAuthority()}};
 
 function renderScenes(){
  const list=$('#scenesList');list.replaceChildren();
+ if(window.ModelarF3)window.ModelarF3.render();
  for(const sc of modelarScenes){const b=document.createElement('button');b.type='button';b.className='scene-entry'+(sc.id===activeSceneId?' active':'');
   b.setAttribute('aria-label','Abrir escena: '+sc.name);
   const a=document.createElement('span');a.textContent=sc.name;const c=document.createElement('small');c.textContent='Abrir escena';b.append(a,c);b.onclick=()=>switchModelarScene(sc.id);const pill=document.createElement('span');pill.className='scene-type-pill';pill.textContent=sc.kind==='entorno'?'Entorno':'Modelado';b.append(pill);list.append(b)}
@@ -6883,6 +6884,7 @@ function renderScenes(){
 // No reserializar ni recargar mallas en ese caso: solo restituir el espacio de trabajo.
 function finishModelarSceneOpening(target){
  sceneChooserRequested=false;
+ window.ModelarF3?.hide();
  updateSceneAccess();
  setLeftPage(target.kind==='entorno'?'escenas':'biblioteca');
  closeDrawers(); // En móvil, el panel abierto no debe tapar el visor.
@@ -6950,7 +6952,7 @@ async function createNewModelarScene(kind='modelado'){
   syncCurrentScene();
   const previousId=activeSceneId;
   const previousKind=activeSceneKind;
-  const name=uniqueSceneName('Escena '+(modelarScenes.length+1));
+  const name=uniqueSceneName((kind==='entorno'?'Entorno ':'Modelado ')+(modelarScenes.length+1));
   const env=transferEnvironment();
   const snapshot={model:emptyModel(),environment:env,camera:{position:camera.position.toArray(),target:orbit.target.toArray()}};
   const next={id:uid(),name,kind:kind==='entorno'?'entorno':'modelado',terrain:kind==='entorno'?emptyTerrainData():null,createdAt:new Date().toISOString(),snapshot,undo:[],redo:[]};
@@ -7005,33 +7007,10 @@ $('#sceneRenameBtn').onclick=()=>{
 renderScenes();refreshWorldSceneChoices();markSceneDirty();
  };
  let deletingModelarScene=false;
-$('#sceneDeleteBtn').onclick=async()=>{
- if(deletingModelarScene||dataProtectionBusy)return;
- if(modelarScenes.length<=1){toast('Debe existir al menos una escena.',true);return}
- const sc=modelarScenes.find(s=>s.id===activeSceneId);
- if(!sc||!confirm('¿Eliminar «'+sc.name+'» con sus objetos e historial? Se creará una copia de recuperación antes de continuar.'))return;
- deletingModelarScene=true;dataProtectionBusy=true;
- const button=$('#sceneDeleteBtn');button.disabled=true;
- let checkpoint=null;
- try{
-  const initialScene=activeSceneId;
-  checkpoint=await createProtectedCheckpoint('eliminar-escena');
-  if(activeSceneId!==initialScene)throw Error('Cambió la escena durante la creación del respaldo; operación cancelada.');
-  const next=modelarScenes.find(s=>s.id!==sc.id);
-  if(!next||switchModelarScene(next.id,{protectedTransition:true})!==true||activeSceneId!==next.id)throw Error('No fue posible abrir otra escena. No se eliminó ninguna.');
-  modelarScenes=modelarScenes.filter(s=>s.id!==sc.id);
-  renderScenes();refreshWorldSceneChoices();markSceneDirty();
-  if(!await saveSceneLocal(true))throw Error('No se pudo confirmar el guardado de la eliminación.');
-  toast('Escena eliminada y guardada. Existe una copia de protección de la versión anterior.');
- }catch(err){
-  console.error('Eliminación protegida:',err);
-  if(checkpoint){
-   try{await restoreProtectedCheckpoint(checkpoint,{persist:true})}
-   catch(rollbackError){toast('No se pudo confirmar la recuperación: '+rollbackError.message+'. Conserva tu respaldo.',true);return}
-  }
-  toast('No se eliminó la escena: '+err.message,true);
- }finally{deletingModelarScene=false;dataProtectionBusy=false;button.disabled=false}
-};
+$('#sceneDeleteBtn').disabled=true;
+$('#sceneDeleteBtn').title='Eliminar deshabilitado: pendiente de Papelera segura de 30 días';
+$('#sceneDeleteBtn').onclick=()=>toast('Eliminar escenas deshabilitado hasta implementar la Papelera segura de 30 días.',true);
+
 $('#historyLimitSelect').onchange=e=>{
  historyLimit=[12,24,48].includes(Number(e.target.value))?Number(e.target.value):24;
  undoStack=undoStack.slice(-historyLimit);redoStack=redoStack.slice(-historyLimit);
