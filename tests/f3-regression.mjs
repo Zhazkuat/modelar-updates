@@ -1,3 +1,4 @@
+import {attachVendor} from './vendor.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createServer} from 'node:http';
@@ -22,7 +23,7 @@ async function launchPage(context){
 }
 try{
  browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--disable-gpu-sandbox']});
- const context=await browser.newContext({viewport:{width:1440,height:900}});
+ const context=await browser.newContext({viewport:{width:1440,height:900}});await attachVendor(context);
  await context.addInitScript(()=>{
   const p=FileSystemDirectoryHandle.prototype;
   p.queryPermission=async()=> 'granted';
@@ -107,7 +108,7 @@ try{
  assert.equal(await page.locator('.f3-card.selected details[open]').count(),0);
  ok('F3-17','Escape cierra menú contextual');
  await context.close();
- const reducedContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ const reducedContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});await attachVendor(reducedContext);
  await reducedContext.addInitScript(()=>{
   const p=FileSystemDirectoryHandle.prototype;p.queryPermission=async()=> 'granted';p.requestPermission=async()=> 'granted';
   window.showDirectoryPicker=async()=>navigator.storage.getDirectory();
