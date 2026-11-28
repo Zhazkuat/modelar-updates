@@ -25,7 +25,7 @@ async function launchPage(context){
  return page;
 }
 try{
- browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
+ browser=await chromium.launch({channel:process.env.MODELAR_BROWSER==='chromium'?undefined:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
  const context=await browser.newContext({viewport:{width:390,height:900}});await attachVendor(context);
  await context.addInitScript(()=>{
   const p=FileSystemDirectoryHandle.prototype;
