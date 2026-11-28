@@ -7018,6 +7018,253 @@ $('#historyLimitSelect').onchange=e=>{
  markSceneDirty();updateButtons();
 };
 
+
+// MODELAR F3 · Un controlador de galería. Solo muestra snapshots independientes.
+const MODELAR_F3_GALLERY=(()=>{
+ const root=document.getElementById('modelarSceneGallery'),grid=document.getElementById('f3GalleryGrid'),status=document.getElementById('f3GalleryStatus');
+ const app=document.querySelector('.app');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let shown=false,selectedId=null,observer=null,staticRenderer=null,live=null,raf=0,busy=false,homePermit=false;
+ const images=new Map();
+ const fallback=(frame,name,kind)=>{
+  frame.replaceChildren();
+  const label=document.createElement('div');label.className='f3-preview-fallback';
+  const glyph=document.createElement('strong');glyph.textContent=kind==='entorno'?'▱':'◈';
+  const text=document.createElement('span');text.textContent='Vista 3D no disponible · '+name;
+  label.append(glyph,text);frame.append(label);
+ };
+ function cleanupView(view){
+  if(!view)return;
+  view.group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){for(const m of (Array.isArray(o.material)?o.material:[o.material]))m?.dispose?.();}});
+ }
+ function buildScenePreview(sc){
+  // Parse JSON as a NEW Three.js object. Never replace workspace or activeSceneId.
+  const preview=new THREE.Scene();preview.background=new THREE.Color('#173139');
+  preview.add(new THREE.HemisphereLight(0xe8fff7,0x53716d,2.2));
+  const light=new THREE.DirectionalLight(0xfff6db,2.5);light.position.set(7,11,9);preview.add(light);
+  const group=new THREE.Group();preview.add(group);
+  const model=new THREE.ObjectLoader().parse(sc.snapshot.model);group.add(model);
+  const terrain=sc.terrain||sc.snapshot?.terrain;
+  if(sc.kind==='entorno'&&terrain&&Array.isArray(terrain.heights)){
+   const size=Math.max(20,Math.min(2000,Number(sc.snapshot?.environment?.largo)||200));
+   const n=Number(terrain.resolution)||Math.round(Math.sqrt(terrain.heights.length)-1);
+   if(n>=2&&n<=128&&terrain.heights.length===(n+1)*(n+1)){
+    const geo=new THREE.PlaneGeometry(size,size,n,n);geo.rotateX(-Math.PI/2);
+    const positions=geo.getAttribute('position');
+    const palette=['#6dba7e','#a48e6b','#989aa2','#dbc08b','#6f725b','#daeaf1'];
+    const colors=new Float32Array(positions.count*3);
+    for(let i=0;i<positions.count;i++){
+     positions.setY(i,Math.max(-50,Math.min(150,Number(terrain.heights[i])||0)));
+     const materialIndex=Math.max(0,Math.min(5,Number(terrain.surface?.[i])||0));
+     const color=new THREE.Color(palette[materialIndex]);
+     colors[i*3]=color.r;colors[i*3+1]=color.g;colors[i*3+2]=color.b;
+    }
+    geo.computeVertexNormals();geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+    const floor=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,side:THREE.DoubleSide}));
+    group.add(floor);
+    if(terrain.waterLevel!==null&&terrain.waterLevel!==undefined){
+     const waterGeo=new THREE.PlaneGeometry(size,size);waterGeo.rotateX(-Math.PI/2);
+     const water=new THREE.Mesh(waterGeo,new THREE.MeshBasicMaterial({color:0x4daccd,transparent:true,opacity:.50,depthWrite:false,side:THREE.DoubleSide}));
+     water.position.y=Number(terrain.waterLevel)||0;group.add(water);
+    }
+   }
+  }
+  const bounds=new THREE.Box3().setFromObject(group),center=new THREE.Vector3(),size=new THREE.Vector3();
+  if(bounds.isEmpty()){center.set(0,0,0);size.set(4,4,4)}
+  else{bounds.getCenter(center);bounds.getSize(size)}
+  const extent=Math.max(2,size.x,size.y,size.z);
+  const camera=new THREE.PerspectiveCamera(42,1.6,.05,Math.max(6000,extent*9));
+  camera.position.set(center.x+extent*1.25,center.y+extent*.85,center.z+extent*1.5);camera.lookAt(center);
+  // Rotating the holder about its visual center keeps each scene in view.
+  group.position.sub(center);
+  const pivot=new THREE.Group();preview.add(pivot);preview.remove(group);pivot.add(group);
+  return {scene:preview,camera,group:pivot};
+ }
+ function ensureStaticRenderer(){
+  if(staticRenderer)return staticRenderer;
+  staticRenderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'low-power'});
+  staticRenderer.setPixelRatio(1);staticRenderer.setSize(480,300,false);
+  staticRenderer.outputColorSpace=THREE.SRGBColorSpace;
+  return staticRenderer;
+ }
+ function staticPreview(frame,sc){
+  if(!shown||!frame.isConnected||frame.dataset.loaded==='yes')return;
+  frame.dataset.loaded='yes';
+  const key=sc.id+'|'+(sc.updatedAt||'');
+  const cached=images.get(key);
+  try{
+   let uri=cached;
+   if(!uri){
+    const view=buildScenePreview(sc);
+    try{const renderer=ensureStaticRenderer();view.camera.aspect=1.6;view.camera.updateProjectionMatrix();renderer.render(view.scene,view.camera);uri=renderer.domElement.toDataURL('image/webp',.75);images.set(key,uri)}
+    finally{cleanupView(view)}
+   }
+   const img=document.createElement('img');img.alt='Vista de '+sc.name;img.loading='lazy';img.src=uri;
+   frame.replaceChildren(img);
+  }catch(error){console.warn('F3: fallback de previsualización',error);fallback(frame,sc.name,sc.kind)}
+ }
+ function stopLive(){
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  if(!live)return;
+  live.renderer.dispose();live.renderer.forceContextLoss?.();
+  cleanupView(live.view);live.canvas.remove();live=null;
+ }
+ function inViewport(node){
+  if(!node?.isConnected)return false;
+  const r=node.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
+ }
+ function tick(){
+  raf=0;
+  if(!shown||!live||document.hidden||reduced.matches||!inViewport(live.frame))return;
+  live.view.group.rotation.y+=.0025;
+  live.renderer.render(live.view.scene,live.view.camera);
+  raf=requestAnimationFrame(tick);
+ }
+ function startLive(frame,sc){
+  if(!shown||selectedId!==sc.id||reduced.matches||document.hidden||!inViewport(frame))return;
+  if(live?.id===sc.id&&live.frame===frame){if(!raf)tick();return}
+  stopLive();
+  try{
+   const canvas=document.createElement('canvas');
+   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
+   renderer.setPixelRatio(1);renderer.setSize(480,300,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+   const view=buildScenePreview(sc);view.camera.aspect=1.6;view.camera.updateProjectionMatrix();
+   frame.append(canvas);
+   live={id:sc.id,frame,canvas,renderer,view};tick();
+  }catch(error){console.warn('F3: vista giratoria no disponible',error);stopLive();staticPreview(frame,sc)}
+ }
+ function disconnectPreviews(){
+  stopLive();
+  if(observer){observer.disconnect();observer=null}
+  if(staticRenderer){staticRenderer.dispose();staticRenderer.forceContextLoss?.();staticRenderer=null}
+ }
+ function makeCreate(kind){
+  const card=document.createElement('article');card.className='f3-card f3-create';
+  const button=document.createElement('button');button.type='button';button.className='f3-card-select';button.dataset.f3Action='crear';button.dataset.kind=kind;
+  const art=document.createElement('div');art.className='f3-create-art';art.setAttribute('aria-hidden','true');art.textContent=kind==='entorno'?'▱':'＋';
+  const caption=document.createElement('div');caption.className='f3-card-desc';
+  const name=document.createElement('strong');name.textContent=kind==='entorno'?'Crear Entorno':'Crear Modelado';
+  const descr=document.createElement('span');descr.textContent='Un clic · nombre automático';
+  const wrap=document.createElement('div');wrap.append(name,descr);caption.append(wrap);button.append(art,caption);card.append(button);return card;
+ }
+ function makeCard(sc){
+  const card=document.createElement('article');card.className='f3-card'+(sc.id===selectedId?' selected':'');card.dataset.sceneId=sc.id;
+  const button=document.createElement('button');button.type='button';button.className='f3-card-select';button.dataset.f3Action='seleccionar';
+  button.setAttribute('aria-label','Seleccionar '+sc.name);button.setAttribute('aria-expanded',String(sc.id===selectedId));
+  const frame=document.createElement('div');frame.className='f3-preview';frame.dataset.previewId=sc.id;frame.setAttribute('role','img');frame.setAttribute('aria-label','Vista tridimensional de '+sc.name);
+  fallback(frame,sc.name,sc.kind);
+  const caption=document.createElement('div');caption.className='f3-card-desc';
+  const titleWrap=document.createElement('div'),name=document.createElement('strong'),detail=document.createElement('span');
+  name.textContent=sc.name;detail.textContent=(sc.kind==='entorno'?'Terreno y objetos':'Geometría y modelos');
+  titleWrap.append(name,detail);const kind=document.createElement('span');kind.className='f3-card-kind';kind.textContent=sc.kind==='entorno'?'Entorno':'Modelado';
+  caption.append(titleWrap,kind);button.append(frame,caption);
+  const actions=document.createElement('div');actions.className='f3-card-actions';actions.innerHTML='<div class="f3-action-inner"><div class="f3-action-row"><button type="button" class="f3-enter" data-f3-action="entrar">Entrar a editar</button><details><summary aria-label="Más opciones para esta escena" title="Más opciones">···</summary><div class="f3-card-menu"><button type="button" data-f3-action="renombrar">Renombrar</button><button type="button" data-f3-action="duplicar">Duplicar</button><button type="button" disabled title="Pendiente de Papelera segura de 30 días">Eliminar (no disponible)</button></div></details></div></div>';
+  card.append(button,actions);return card;
+ }
+ function render(){
+  if(!shown||!root||!grid)return;
+  disconnectPreviews();
+  if(selectedId&&!modelarScenes.some(s=>s.id===selectedId))selectedId=null;
+  grid.replaceChildren(makeCreate('modelado'),makeCreate('entorno'),...modelarScenes.map(makeCard));
+  status.textContent=modelarScenes.length===0?'No hay escenas todavía. Elige qué quieres crear.':modelarScenes.length+' escena(s) en este proyecto.';
+  if(typeof IntersectionObserver==='function'){
+   observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+     const frame=entry.target,sc=modelarScenes.find(s=>s.id===frame.dataset.previewId);if(!sc)continue;
+     if(entry.isIntersecting){
+      staticPreview(frame,sc);
+      if(sc.id===selectedId)startLive(frame,sc);
+     }else if(live?.frame===frame)stopLive();
+    }
+   },{root,rootMargin:'70px',threshold:.03});
+   grid.querySelectorAll('[data-preview-id]').forEach(f=>observer.observe(f));
+  }else for(const frame of grid.querySelectorAll('[data-preview-id]')){
+   const sc=modelarScenes.find(s=>s.id===frame.dataset.previewId);if(sc){staticPreview(frame,sc);if(sc.id===selectedId)startLive(frame,sc)}
+  }
+ }
+ function hide(){
+  if(!shown)return;
+  shown=false;disconnectPreviews();root.hidden=true;app.classList.remove('f3-gallery-open');
+ }
+ function show(){
+  if(!root||!scenesReady||appMode!=='modelar'||isWorldEditing||isPlaying||dataProtectionBusy)return false;
+  if(activeSceneId&&!shown&&!window.ModelarInicio?.isVisible&&!homePermit){
+   toast('Utiliza Regresar para guardar en la carpeta madre antes de salir del editor.',true);return false;
+  }
+  if(window.__modelarContextAuthority)CONTEXT_AUTHORITY.leave('galeria-escenas');
+  syncCurrentScene();closeDrawers();
+  shown=true;root.hidden=false;app.classList.add('f3-gallery-open');render();
+  root.querySelector('#f3GalleryTitle')?.setAttribute('tabindex','-1');
+  root.querySelector('#f3GalleryTitle')?.focus({preventScroll:true});
+  return true;
+ }
+ async function physicalSave(){
+  if(!workDirectory)throw Error('No hay carpeta madre conectada. Usa «Carpeta madre» para autorizarla y vuelve a intentarlo.');
+  if(!folderRevisionKnown)throw Error('La carpeta madre requiere reconexión antes de guardar. No se abandonó el editor.');
+  let permission=await workDirectory.queryPermission({mode:'readwrite'});
+  if(permission!=='granted')permission=await workDirectory.requestPermission({mode:'readwrite'});
+  if(permission!=='granted')throw Error('Se necesita permiso de escritura. El editor conserva todos los cambios.');
+  if(window.__modelarContextAuthority)CONTEXT_AUTHORITY.leave('guardar-antes-de-salir');
+  await projectCommitQueue;
+  syncCurrentScene();
+  const revision=dirtyRevision,record=makeEditorRecord();
+  const result=await queueProjectCommit(record);
+  if(!result.folderSaved)throw Error('Solo hay copia en el navegador: '+(result.folderError?.message||'carpeta no confirmada'));
+  const disk=await window.ModelarFolderStore.read(workDirectory);
+  if(!disk||disk.record.saveId!==record.saveId)throw Error('No se verificó el último archivo físico de proyecto.');
+  if(dirtyRevision!==revision)throw Error('Se produjeron nuevos cambios durante el guardado. Reintenta la salida.');
+  folderExpectedSaveId=record.saveId;folderRevisionKnown=true;folderSyncPending=false;folderSaveError=null;dirtyEditor=false;
+  updateMotherFolderUI();$('#saveStateLabel').textContent='Guardado verificado en carpeta madre';
+  return true;
+ }
+ function requiresSafeExit(){
+  return appMode==='modelar'&&!shown&&!window.ModelarInicio?.isVisible&&!window.ModelarWelcome?.isOpen&&!!activeSceneId;
+ }
+ async function requestExit(destination){
+  if(busy||dataProtectionBusy||isWorldEditing||isPlaying||appMode!=='modelar')return false;
+  if(destination!=='galeria'&&destination!=='inicio')return false;
+  const needsSave=(!shown&&!!activeSceneId)||dirtyEditor||folderSyncPending;
+  busy=true;dataProtectionBusy=true;
+  const back=$('#f3BackToGallery');if(back)back.disabled=true;
+  try{
+   if(needsSave)await physicalSave();
+   if(destination==='galeria'){
+    homePermit=true;
+    try{hide();return show()}finally{homePermit=false}
+   }
+   hide();homePermit=true;
+   try{
+    const success=window.ModelarInicio?.show({source:'f3-salida-verificada'})===true;
+    if(!success)throw Error('No pudo abrirse Inicio después del guardado; tus datos siguen conservados.');
+    return true;
+   }finally{homePermit=false}
+  }catch(error){console.error('F3: transición bloqueada',error);toast('No se abandonó el editor: '+error.message,true);status.textContent='Salida detenida: '+error.message;return false}
+  finally{dataProtectionBusy=false;busy=false;if(back)back.disabled=false}
+ }
+ root.addEventListener('click',event=>{
+  const action=event.target.closest('[data-f3-action]');if(!action||busy)return;
+  const type=action.dataset.f3Action,card=action.closest('[data-scene-id]'),id=card?.dataset.sceneId;
+  if(type==='crear'){void createNewModelarScene(action.dataset.kind);return}
+  if(type==='inicio'){void requestExit('inicio');return}
+  if(type==='biblioteca'){hide();setLeftPage('biblioteca');resetLibraryCategory();return}
+  if(!id)return;
+  if(type==='seleccionar'){
+   selectedId=id;render();const button=[...grid.querySelectorAll('[data-scene-id]')].find(c=>c.dataset.sceneId===id)?.querySelector('.f3-card-select');button?.focus({preventScroll:true});
+  }else if(type==='entrar'){switchModelarScene(id)}
+  else if(type==='renombrar'){f3RenameSceneById(id)}
+  else if(type==='duplicar'){const copy=f3DuplicateSceneById(id,false);if(copy){selectedId=copy.id;render()}}
+ });
+ root.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){const open=root.querySelector('details[open]');if(open){open.open=false;event.preventDefault()}}
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLive();else if(shown)render()});
+ reduced.addEventListener?.('change',()=>{if(shown)render()});
+ window.addEventListener('resize',()=>{if(shown&&live){live.view.camera.aspect=1.6;live.view.camera.updateProjectionMatrix();}});
+ $('#f3BackToGallery').onclick=()=>{void requestExit('galeria')};
+ return Object.freeze({show,hide,render,requestExit,requiresSafeExit,homeAuthorized:()=>homePermit,get visible(){return shown}});
+})();
+window.ModelarF3=MODELAR_F3_GALLERY;
+
 // Almacenamiento persistente. Carpeta madre autoritativa, navegador como recuperación.
 function updateMotherFolderUI(message=''){
  const node=$('#folderName'),button=$('#folderMasterBtn'),label=$('#saveStateLabel');
