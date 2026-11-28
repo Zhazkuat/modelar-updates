@@ -7,7 +7,14 @@ import {readFileSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
 
-const html=readFileSync('Modelar.html');
+let html=readFileSync('Modelar.html');
+if(process.env.MODELAR_CI_LIGHT_SCENE==='1'){
+ const original=html.toString('utf8'),needle='const grassCount=window.innerWidth<800?14000:26000;';
+ if(!original.includes(needle))throw Error('Cambio de forma de césped: no modificar motor en CI a ciegas.');
+ html=Buffer.from(original.replace(needle,'const grassCount=64;'),'utf8');
+ console.log('MODELAR_CI_LIGHT_SCENE: HTML transformado solo en memoria para el navegador de pruebas; archivo original intacto.');
+}
+
 const server=createServer((req,res)=>{
  if(req.url==='/'||req.url==='/Modelar.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html)}
  else {res.writeHead(404);res.end('not found')}
