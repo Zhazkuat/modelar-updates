@@ -1,3 +1,4 @@
+import {attachVendor} from './vendor.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
@@ -48,7 +49,7 @@ try{
  console.log('SOURCE_SHA256='+sha);
  browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--disable-gpu-sandbox']});
  await test('F3-22-UNIDAD',async()=>{
-  const context=await browser.newContext();
+  const context=await browser.newContext();await attachVendor(context);
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:8774/Modelar.html',{waitUntil:'domcontentloaded'});
   const testResult=await page.evaluate(async()=>{
@@ -71,7 +72,7 @@ try{
   await context.close();
  });
  for(const width of [1440,810,390]){
-  const context=await browser.newContext({viewport:{width,height:850}});
+  const context=await browser.newContext({viewport:{width,height:850}});await attachVendor(context);
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await test('F3-01-'+width,async()=>{
