@@ -4172,6 +4172,7 @@ function renderWorldList(){
  }
 }
 function setAppMode(mode){
+ if(mode==='jugar'&&appMode==='modelar'&&activeSceneId&&!window.ModelarInicio?.isVisible&&!window.ModelarF3?.visible){toast('La escena debe guardarse en carpeta antes de salir del editor. Usa Regresar o Inicio.',true);return false;}
  if(isLaunching||PENDING_OPERATION_AUTHORITY.importCommitBusy||updateExperience.running){toast('Hay una carga o actualización en curso. Termínala antes de cambiar de módulo.',true);return false;}
  if(dataProtectionBusy||worldCreateBusy||worldCommitBusy||gameProjectCommitBusy){toast('Termina el guardado en curso antes de cambiar de módulo.',true);return false;}
  if(!['modelar','jugar'].includes(mode))return false;
@@ -4195,7 +4196,7 @@ function setAppMode(mode){
  return true;
 }
 $('#modelarTab').onclick=()=>{if(appMode==='modelar'&&activeSceneId){void window.ModelarF3?.requestExit('galeria');return}if(setAppMode('modelar')===true)window.ModelarF3?.show()};
-$('#jugarTab').onclick=()=>setAppMode('jugar');
+$('#jugarTab').onclick=()=>{if(appMode==='modelar'&&activeSceneId){void(async()=>{if(await window.ModelarF3.requestExit('inicio')){if(window.ModelarInicioBridge.enter('jugar'))window.ModelarInicio.hide()}})();return;}setAppMode('jugar')};
 $('#gameBiome').onchange=()=>{
  const b=$('#gameBiome').value;
  if(b!=='pradera'){$('#gameGrass').checked=false;$('#gameFlowers').checked=false}
@@ -7343,7 +7344,8 @@ function markSceneDirty(){dirtyEditor=true;dirtyRevision++;const label=$('#saveS
   currentSceneSave=(async()=>{
    try{
     const result=await queueProjectCommit(record);
-    dirtyEditor=dirtyRevision!==startRevision||folderSyncPending;
+    dirtyEditor=dirtyRevision!==startRevision||folderSyncPending||!result.folderSaved;
+     if(!result.folderSaved)folderSyncPending=true;
      const label=$('#saveStateLabel');if(label)label.textContent=dirtyRevision!==startRevision?'Cambios pendientes':result.folderSaved?'Guardado en carpeta madre':result.folderError?'SOLO navegador · carpeta pendiente':'SOLO navegador · elige carpeta madre';
      updateMotherFolderUI();
     if(manual)toast(result.folderSaved?'Proyecto guardado y verificado en la carpeta madre':result.folderError?'Solo hay copia en el navegador: '+result.folderError.message:'Guardado solo en navegador. Conecta la carpeta madre.',!!result.folderError);
