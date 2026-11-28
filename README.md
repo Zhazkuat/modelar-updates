@@ -1,22 +1,28 @@
 # MODELAR — Canal oficial de actualizaciones
 
-MODELAR utiliza un único archivo ejecutable `Modelar.html` con actualizador animado dentro de Herramientas.
+**Última build:** v4.0.21.18 · **Evaluación** (CANAL-002). La aplicación y el actualizador se distribuyen en el único archivo `Modelar.html`.
 
-**Versión disponible: v4.0.21.17 (EVALUACIÓN)**. Esta build corrige el defecto crítico ESC-002: el editor 3D desaparecía después de pulsar Modelar y perder la selección. La hoja de estilos reservaba solo dos columnas para una interfaz de tres columnas. No se borraron escenas en las pruebas.
+- [Aplicación completa HTML](./Modelar.html)
+- [Manifiesto del canal](./release.json)
 
-- [Descargar la aplicación HTML completa](./Modelar.html)
-- [Consultar el manifiesto de actualización](./release.json)
+## Corrección de esta build
 
-## Configuración en la v4.0.21.16
+El botón «Buscar actualización» de las builds 21.16/21.17 depende del módulo Three.js. Si la CDN del motor no carga, el taller animado sigue visible, pero el botón no inicia la búsqueda. Esta build incorpora un controlador clásico independiente del motor gráfico y añade «Buscar versión oficial en GitHub» dentro de **Instalación y reparación**, accesible incluso cuando el editor no arranca.
 
-Si aún no guardaste el canal, pega esta URL en Herramientas → Actualizaciones:
+En ambos recorridos se valida el manifiesto HTTPS, el HTML del mismo origen, la versión y SHA-256. Nada se escribe hasta la confirmación explícita de instalación y el permiso para la carpeta madre.
+
+## Para pasar desde la v4.0.21.16
+
+**Recomendación:** no intentes actualizar mediante su botón inerte. Descarga el ZIP de instalación completa de la 21.18 entregado en el chat, respalda la carpeta `Modelados`, extrae únicamente el nuevo `Modelar.html` y sustituye el anterior con la aplicación cerrada. **Nunca borres ni sobrescribas `Modelar_proyecto.modelar.json`.**
+
+Una vez instalada la 21.18, puedes comprobar el funcionamiento con **Herramientas → Actualizaciones → Buscar actualización**; si el editor 3D falla, utiliza **Instalación y reparación → Buscar versión oficial en GitHub**.
+
+URL del canal para configurar, si es necesario:
 
 ```text
 https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/release.json
 ```
 
-Pulsa **Buscar actualización**. Debe ofrecer la **4.0.21.17** y el mecánico del actualizador debe solicitar confirmación para instalar. Si no funciona, utiliza la opción **Elegir archivo local** con el ZIP correctivo facilitado por el chat; no reemplaces el JSON de proyecto.
+El manifiesto se actualiza **después** de verificar el HTML remoto byte a byte, nunca antes.
 
-**Reglas de seguridad:** hacer respaldo del HTML y de `Modelar_proyecto.modelar.json`; publicar primero el nuevo HTML, verificar hash del archivo remoto y por último actualizar `release.json`; cada instalación requiere autorización antes de escribir. El HTML publicado está verificado byte a byte contra el paquete suministrado.
-
-**Limitaciones:** v4.0.21.17 sigue en evaluación. La hoja CSS y los controladores simulados pasaron las regresiones automatizadas, pero falta certificar escenas y persistencia en Windows con Three.js/Rapier reales. MODELAR v4.0.22 estable no se ha publicado.
+**Estado:** versión de evaluación. Se probaron controladores con Chromium y fallos de CDN simulados, pero falta certificar ejecución completa en Windows con Three.js/Rapier, permisos de carpeta y proyectos reales. No es v4.0.22 estable.
