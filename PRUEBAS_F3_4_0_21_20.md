@@ -53,3 +53,11 @@ GitHub Actions, Windows:
 ## Publicación
 
 No activar release.json hasta completar pruebas críticas de permisos nativos de Windows, proyectos previos, modos 3D/Jugar y actualizador/reversión. El canal main mantiene v4.0.21.19.
+
+## F3 · Siguiente paso del roadmap: integración real de Biblioteca y previews (28-11-2026)
+
+- F3-12: Biblioteca accesible sin escena, aviso de consulta y prohibición efectiva de insertar: **superada en Chromium Linux** con el HTML completo.
+- F3-14: preview WebGL estática y giratoria desde escena con geometría; identidad de escena y bytes JSON OPFS conservados: **superada en Chromium Linux**.
+- F3-15: al entrar al editor se libera el canvas de vista previa; la galería vuelve sin excepciones: **superada en Chromium Linux**.
+- Evidencia: https://github.com/Zhazkuat/modelar-updates/actions/runs/46193456639 (subpruebas F3-12A/B, F3-14 y F3-15).
+- La prueba usa carpeta OPFS aislada por el navegador; no equivale a una prueba nativa de carpeta Windows. Los P0 pendientes bloquean la publicación remota.
