@@ -6,6 +6,9 @@ on:
   pull_request:
     branches:
       - main
+concurrency:
+  group: modelar-f3-linux-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   smoke-linux:
     runs-on: ubuntu-latest
