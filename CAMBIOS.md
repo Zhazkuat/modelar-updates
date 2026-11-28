@@ -11,7 +11,7 @@
 - Tarjetas que se expanden y resaltan de forma exclusiva, `Entrar a editar` y menú discreto con Renombrar, Duplicar y Eliminar deshabilitado.
 - Vistas de escena desde `snapshot.model` y `terrain` clonados de solo lectura, miniaturas bajo demanda, giro lento de selección visible y fallback si falla render WebGL.
 - Renombrar conserva ID, geometría e historial; duplicar produce ID nuevo, snapshots e historial independientes.
-- Regresar e Inicio: se obliga un guardado físico verificado de `Modelar_proyecto.modelar.json` y bloqueo de salida ante errores.
+- Regresar, Inicio y salida directa a Jugar: se obliga un guardado físico verificado de `Modelar_proyecto.modelar.json` y bloqueo de salida ante errores. El respaldo solo en navegador mantiene estado pendiente.
 - Deshabilitado el controlador de borrado definitivo existente mientras no haya Papelera de 30 días.
 - README embebido, Desarrollo y SSOT actualizados a 4.0.21.20; versión heredada y archivos de usuario sin migrar.
 
