@@ -1,0 +1,25 @@
+# SSOT — MODELAR v4.0.21.20 · F3 EVALUACIÓN
+
+**Ejecutable único:** `Modelar.html`. **Base:** v4.0.21.19. **Modelo de datos:** sin migración. **Autoridad física:** `Modelar_proyecto.modelar.json` dentro de carpeta madre; IndexedDB es recuperación.
+
+## Estados de navegación
+
+Inicio → Modelar → Galería de Escenas → Editor. Desde el editor, Regresar → Galería, Inicio → pantalla principal. La galería usa un único estado `selectedId`; el editor sigue usando `activeSceneId`. Las previsualizaciones no cambian `activeSceneId`. `ModelarInicioBridge`, `syncUIAuthority`, `CONTEXT_AUTHORITY` y controladores existentes siguen gobernando las transiciones.
+
+## Persistencia y seguridad
+
+Antes de salir del editor se exige referencia a carpeta madre, permiso readwrite, archivo existente coherente con la revisión esperada, escritura mediante `queueProjectCommit`, resultado `folderSaved` y relectura desde `ModelarFolderStore.read` con `saveId` coincidente. Si no se confirma, la salida se cancela y permanece el editor. Si no existe permiso de carpeta, solo hay recuperación de navegador, no guardado físico.
+
+La eliminación definitiva de escenas se mantiene deshabilitada incluso en el panel heredado. La copia de seguridad preexistente no sustituye la Papelera segura. Biblioteca accesible sin escena en modo consulta, inserción bloqueada cuando no hay escena.
+
+## Galería y rendimiento
+
+Dos tarjetas de creación; las escenas existentes se generan desde `modelarScenes[]` y snapshots del propio modelo. Three.js ObjectLoader parsea un grupo independiente; se agrega relieve/materiales de terreno si están serializados. IntersectionObserver crea vistas cuando están visibles, un único visor seleccionado gira, se libera en salida o visibilidad perdida. Se respeta `prefers-reduced-motion`. Fallback accesible si falla la miniatura.
+
+## Módulos excluidos y decisiones futuras
+
+No introducir motor nuevo de historial, libro/flechas, ramificación de operaciones, Duplicar/Clonar piezas, agrupación nueva, IDs/restauración de Biblioteca, Papelera de 30 días o F4–F8. Estas decisiones siguen aprobadas para posteriores fases.
+
+## Calidad / publicación
+
+**Estado:** candidata no aprobada. Las 22 pruebas F3 siguen pendientes de ejecución observacional real (ver CHECKS). El feed oficial sigue en v4.0.21.19 hasta completar las condiciones críticas. No se incluye ni se sobreescribe ningún proyecto personal.
