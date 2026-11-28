@@ -6993,19 +6993,41 @@ async function createNewModelarScene(kind='modelado'){
  }
 }
 $('#sceneNewBtn').onclick=()=>createNewModelarScene(nextSceneKind);
-$('#sceneCopyBtn').onclick=()=>{
- if(modelarScenes.length>=60){toast('Máximo de 60 escenas.',true);return}
- syncCurrentScene();const original=modelarScenes.find(s=>s.id===activeSceneId);if(!original)return;
- const copy={id:uid(),name:uniqueSceneName(original.name+' copia'),kind:original.kind||'modelado',terrain:original.terrain?structuredClone(original.terrain):null,createdAt:new Date().toISOString(),snapshot:structuredClone(original.snapshot),undo:[],redo:[]};
- modelarScenes.push(copy);switchModelarScene(copy.id);
-};
-$('#sceneRenameBtn').onclick=()=>{
- const sc=modelarScenes.find(s=>s.id===activeSceneId);if(!sc)return;
- const asked=prompt('Nombre de la escena:',sc.name);if(asked===null)return;
- const name=asked.trim().slice(0,70);if(!name)return;
- sc.name=modelarScenes.some(s=>s.id!==sc.id&&s.name.toLocaleLowerCase()===name.toLocaleLowerCase())?uniqueSceneName(name):name;
-renderScenes();refreshWorldSceneChoices();markSceneDirty();
- };
+
+function f3RenameSceneById(id){
+ if(dataProtectionBusy||creatingScene)return false;
+ const sc=modelarScenes.find(s=>s.id===id);if(!sc)return false;
+ const asked=prompt('Nombre de la escena:',sc.name);if(asked===null)return false;
+ const value=asked.trim().slice(0,70);if(!value)return false;
+ const name=modelarScenes.some(s=>s.id!==id&&s.name.toLocaleLowerCase()===value.toLocaleLowerCase())?uniqueSceneName(value):value;
+ if(name===sc.name)return true;
+ sc.name=name;sc.updatedAt=new Date().toISOString();
+ markSceneDirty();renderScenes();refreshWorldSceneChoices();
+ return true;
+}
+function f3DuplicateSceneById(id,open=true){
+ if(dataProtectionBusy||creatingScene||modelarScenes.length>=60){toast('No se puede duplicar ahora o ya hay 60 escenas.',true);return null}
+ if(activeSceneId===id)syncCurrentScene();
+ const original=modelarScenes.find(s=>s.id===id);if(!original)return null;
+ let copy;
+ try{
+  copy={id:uid(),name:uniqueSceneName(original.name+' copia'),kind:original.kind||'modelado',
+   terrain:original.terrain?structuredClone(original.terrain):null,
+   createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),
+   snapshot:structuredClone(original.snapshot),
+   undo:structuredClone(original.undo||[]),redo:structuredClone(original.redo||[])};
+  if(modelarScenes.some(s=>s.id===copy.id))throw Error('Colisión de identificadores. Vuelve a intentarlo.');
+  modelarScenes.push(copy);markSceneDirty();renderScenes();refreshWorldSceneChoices();
+  if(open&&!switchModelarScene(copy.id)){
+   modelarScenes=modelarScenes.filter(s=>s!==copy);renderScenes();refreshWorldSceneChoices();
+   throw Error('No se pudo abrir la copia. Se conservó la escena original.');
+  }
+  return copy;
+ }catch(error){toast('Duplicación cancelada: '+error.message,true);return null}
+}
+$('#sceneCopyBtn').onclick=()=>{if(activeSceneId)f3DuplicateSceneById(activeSceneId,true)};
+$('#sceneRenameBtn').onclick=()=>{if(activeSceneId)f3RenameSceneById(activeSceneId)};
+
  let deletingModelarScene=false;
 $('#sceneDeleteBtn').disabled=true;
 $('#sceneDeleteBtn').title='Eliminar deshabilitado: pendiente de Papelera segura de 30 días';
@@ -7159,6 +7181,7 @@ const MODELAR_F3_GALLERY=(()=>{
   titleWrap.append(name,detail);const kind=document.createElement('span');kind.className='f3-card-kind';kind.textContent=sc.kind==='entorno'?'Entorno':'Modelado';
   caption.append(titleWrap,kind);button.append(frame,caption);
   const actions=document.createElement('div');actions.className='f3-card-actions';actions.innerHTML='<div class="f3-action-inner"><div class="f3-action-row"><button type="button" class="f3-enter" data-f3-action="entrar">Entrar a editar</button><details><summary aria-label="Más opciones para esta escena" title="Más opciones">···</summary><div class="f3-card-menu"><button type="button" data-f3-action="renombrar">Renombrar</button><button type="button" data-f3-action="duplicar">Duplicar</button><button type="button" disabled title="Pendiente de Papelera segura de 30 días">Eliminar (no disponible)</button></div></details></div></div>';
+  actions.inert=sc.id!==selectedId;actions.setAttribute('aria-hidden',String(sc.id!==selectedId));
   card.append(button,actions);return card;
  }
  function render(){
@@ -7228,6 +7251,8 @@ const MODELAR_F3_GALLERY=(()=>{
   const back=$('#f3BackToGallery');if(back)back.disabled=true;
   try{
    if(needsSave)await physicalSave();
+   // Solo liberar el bloqueo de datos después de verificar el archivo físico.
+   dataProtectionBusy=false;
    if(destination==='galeria'){
     homePermit=true;
     try{hide();return show()}finally{homePermit=false}
