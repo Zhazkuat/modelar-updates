@@ -21,3 +21,5 @@ jobs:
         run: npm install --no-save playwright
       - name: Probar Edge, escenas y bloqueo de datos
         run: node tests/f3-smoke.mjs
+      - name: Probar persistencia y regresiones con OPFS aislado
+        run: node tests/f3-regression.mjs
