@@ -72,47 +72,70 @@ try{
   assert(testResult);
   await context.close();
  });
- for(const width of [1440,810,390]){
-  const context=await browser.newContext({viewport:{width,height:850}});await attachVendor(context);
-  const page=await context.newPage();
-  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  await test('F3-01-'+width,async()=>{
-   await awaitReady(page);
-   assert.equal(await page.locator('[data-home-action="modelar"]').count(),1);
-   await page.locator('[data-home-action="modelar"]').click();
-   await page.waitForFunction(()=>window.ModelarF3?.visible===true,{timeout:10000});
-   assert.equal(await page.locator('#modelarSceneGallery').isVisible(),true);
-   assert.equal(await page.locator('#f3GalleryGrid [data-f3-action="crear"]').count(),2);
-   const metric=await page.evaluate(()=>({width:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,card:document.querySelector('.f3-card').getBoundingClientRect().width}));
-   assert(metric.card>150,'Tarjeta demasiado estrecha '+JSON.stringify(metric));
-   assert(metric.width<=metric.client+4,'Desbordamiento horizontal '+JSON.stringify(metric));
-   assert.equal(errors.length,0,'Errores JS: '+errors.join('; '));
+ const context=await browser.newContext({viewport:{width:390,height:850}});await attachVendor(context);
+ const page=await context.newPage();
+ const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await test('F3-01-390',async()=>{
+  await awaitReady(page);
+  await page.locator('[data-home-action="modelar"]').click();
+  await page.waitForFunction(()=>window.ModelarF3?.visible===true,null,{timeout:12000});
+  assert.equal(await page.locator('#modelarSceneGallery').isVisible(),true);
+  assert.equal(await page.locator('#f3GalleryGrid [data-f3-action="crear"]').count(),2);
+  const metric=await page.evaluate(()=>({width:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,card:document.querySelector('.f3-card').getBoundingClientRect().width}));
+  assert(metric.card>150,'Tarjeta angosta');
+  assert(metric.width<=metric.client+4,'Desbordamiento movil '+JSON.stringify(metric));
+ });
+ await test('F3-01-1440',async()=>{
+  await page.setViewportSize({width:1440,height:850});
+  assert.equal(await page.locator('#modelarSceneGallery').isVisible(),true);
+  assert.equal(await page.locator('#f3GalleryGrid [data-f3-action="crear"]').count(),2);
+  const metric=await page.evaluate(()=>({width:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+  assert(metric.width<=metric.client+4,'Desbordamiento desktop '+JSON.stringify(metric));
+ });
+ await test('F3-02',async()=>{
+  await page.locator('[data-f3-action="crear"][data-kind="modelado"]').click();
+  await page.waitForFunction(()=>window.ModelarF3?.visible===false&&document.getElementById('f3BackToGallery')?.hidden===false,null,{timeout:20000});
+  assert.equal(await page.locator('#f3BackToGallery').isVisible(),true);
+  assert.match(await page.locator('#sceneStatusNotice').textContent(),/Escena abierta:/);
+ });
+ await test('F3-07',async()=>{
+  await page.locator('#f3BackToGallery').click();
+  await page.waitForTimeout(600);
+  assert.equal(await page.locator('#f3BackToGallery').isVisible(),true,'Sin carpeta abandonó el editor');
+  assert.equal(await page.evaluate(()=>window.ModelarF3.visible),false);
+ });
+ await test('F3-05',async()=>{
+  await page.evaluate(()=>{
+   const p=FileSystemDirectoryHandle.prototype;
+   p.queryPermission=async()=> 'granted';
+   p.requestPermission=async()=> 'granted';
+   window.showDirectoryPicker=async()=>navigator.storage.getDirectory();
   });
-  if(width===1440){
-   await test('F3-02',async()=>{
-    await page.locator('[data-f3-action="crear"][data-kind="modelado"]').click();
-    await page.waitForFunction(()=>window.ModelarF3?.visible===false&&document.querySelector('#f3BackToGallery')?.hidden===false,{timeout:20000});
-    assert.equal(await page.locator('#f3BackToGallery').isVisible(),true);
-    const scene=await page.locator('#sceneStatusNotice').textContent();
-    assert.match(scene,/Escena abierta:/);
-   });
-   await test('F3-07',async()=>{
-    await page.locator('#f3BackToGallery').click();
-    await page.waitForTimeout(800);
-    assert.equal(await page.locator('#f3BackToGallery').isVisible(),true,'Fallo de guardado sacó del editor');
-    assert.equal(await page.evaluate(()=>window.ModelarF3.visible),false);
-   });
-  }
-  if(width===810){
-   await test('F3-03',async()=>{
-    await page.locator('[data-f3-action="crear"][data-kind="entorno"]').click();
-    await page.waitForFunction(()=>document.querySelector('#f3BackToGallery')?.hidden===false,{timeout:20000});
-    const scene=await page.locator('#sceneStatusNotice').textContent();
-    assert.match(scene,/Escena abierta:/);
-   });
-  }
-  await context.close();
- }
+  await page.locator('#folderMasterBtn').click();
+  await page.waitForFunction(()=>document.getElementById('folderName')?.textContent.includes('vinculada'),null,{timeout:20000});
+  await page.locator('#f3BackToGallery').click();
+  await page.waitForFunction(()=>window.ModelarF3?.visible===true,null,{timeout:20000});
+  const disk=await page.evaluate(async()=>(await window.ModelarFolderStore.read(await navigator.storage.getDirectory())).record);
+  assert(disk.scenes?.length===1,'No hay escena escrita en OPFS');
+ });
+ await test('F3-01-810',async()=>{
+  await page.setViewportSize({width:810,height:850});
+  assert.equal(await page.locator('#modelarSceneGallery').isVisible(),true);
+  const metric=await page.evaluate(()=>({width:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+  assert(metric.width<=metric.client+4,'Desbordamiento tablet '+JSON.stringify(metric));
+ });
+ await test('F3-03',async()=>{
+  await page.locator('[data-f3-action="crear"][data-kind="entorno"]').click();
+  await page.waitForFunction(()=>document.getElementById('f3BackToGallery')?.hidden===false,null,{timeout:20000});
+  assert.match(await page.locator('#sceneStatusNotice').textContent(),/Escena abierta:/);
+  await page.locator('#f3BackToGallery').click();
+  await page.waitForFunction(()=>window.ModelarF3?.visible===true,null,{timeout:20000});
+  const disk=await page.evaluate(async()=>(await window.ModelarFolderStore.read(await navigator.storage.getDirectory())).record);
+  assert.equal(disk.scenes.length,2);
+  assert(disk.scenes.some(sc=>sc.kind==='entorno'));
+ });
+ await test('F3-21-ERRORES',async()=>assert.equal(errors.length,0,errors.join('; ')));
+ await context.close();
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
 console.log('CHECKS='+JSON.stringify(results));
 if(failures.length){console.error('BLOCKERS='+JSON.stringify(failures));process.exitCode=1}
