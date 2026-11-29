@@ -81,13 +81,15 @@ jobs:
           retention-days: 30
 
   paquete-publicable:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/f4-visuales-4.0.22-evaluacion'
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'f4-visuales-4.0.22-evaluacion'
     runs-on: ubuntu-24.04
     needs: [contrato, navegador]
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: f4-visuales-4.0.22-evaluacion
       - name: Generar ZIP compatible con Instalación y reparación
         run: |
           python3 - <<'PY'
