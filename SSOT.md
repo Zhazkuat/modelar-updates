@@ -1,3 +1,9 @@
+# SSOT v4.0.25 — F6 Bloque 1 en evaluación
+
+**Producto:** F0–F5 y F6 Bloque 1 aprobados por el usuario. **Validación:** H8 parcial, pruebas nativas no certificadas. Único HTML, esquema de proyectos y autoridad F4/F5 protegidos. Nueva autoridad F6 para Biblioteca/inmersión/sesión; operaciones de colocación solo se confirman mediante palomita. Editor avanzado Jugar, Inspector y panel inferior pendientes. Reversión a v4.0.24.
+
+---
+
 # SSOT — MODELAR v4.0.24 · Fases aprobadas
 
 La aprobación del usuario de las fases **F0, F1, F2, F3, F4 y F5** es definitiva respecto a las entregas actuales. No hay fases implementadas esperando autorización.

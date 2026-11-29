@@ -1,3 +1,14 @@
+# Cambios MODELAR v4.0.25 — F6 Bloque 1 (evaluación)
+
+- Usuario aprobó Bloque 1 F6; Biblioteca contextual y galería inteligente, búsqueda, favoritos, recientes y caché.
+- Ojo inmersivo; protección de cámara/contexto; colocación provisional 3D y duplicación en lote.
+- Borrado de sesión, Pasado/Futuro, retorno exacto desde Jugar.
+- Corrección: no restaurar cámara antigua sobre escena/módulo nuevo.
+- H8 parcial: pruebas físicas Windows, WebGL, Rapier, archivos y permisos pendientes.
+- Compatibilidad: no cambiar esquema de datos; v4.0.24 se conserva para reversión.
+
+---
+
 # CAMBIOS — v4.0.24 · Aprobación de fases
 
 - Estado formal F0–F5: **APROBADO por el usuario**.

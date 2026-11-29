@@ -1,3 +1,9 @@
+# Expediente de entrega — MODELAR v4.0.25 · F6/Bloque 1
+
+Aprobación de usuario registrada 2026-11-29. Candidata técnica publicada como **evaluación**, pendiente pruebas P0 Windows/Three.js/Rapier/guardado. H2/H3/H4/H5/H6/H7 implementados; H0/H1 documentados; H8 parcial; no se considera estable. Contratos y matriz en F6/B1.
+
+---
+
 # EXPEDIENTE — Aprobación final de fases F0–F5
 
 Aprobación explícita del usuario registrada el 29 de noviembre de 2026. Se corrigen únicamente las etiquetas de seguimiento y la documentación, con nuevo identificador v4.0.24. No se altera funcionalidad del motor ni se declara una prueba no ejecutada como superada.

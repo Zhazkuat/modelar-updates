@@ -1,0 +1,83 @@
+name: MODELAR F6 B1 — v4.0.25 evaluación
+on:
+  push:
+    branches:
+      - f6/v4.0.25-bloque1-evaluacion
+    paths-ignore:
+      - 'paquetes/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  empaquetar-evaluacion:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar versión, integridad HTML y scripts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,re,subprocess
+          html=Path('Modelar.html').read_bytes()
+          assert hashlib.sha256(html).hexdigest()=='6010cdf44a4f74789ee54ec87d950530159a55841e36da8fd3622c96a6f10aeb'
+          s=html.decode('utf-8')
+          assert 'const MODELAR_BUILD=\'4.0.25\';' in s
+          assert '<meta name="modelar-build" content="4.0.25"' in s
+          assert "title:'F6 Bloque 1" in s
+          ids=re.findall(r'\bid="([^"]+)"',s)
+          assert len(ids)==len(set(ids)), 'IDs DOM duplicados'
+          count=0
+          for m in re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script\s*>',s,re.I):
+            attrs,code=m.groups()
+            if 'type="importmap"' in attrs or not code.strip(): continue
+            cmd=['node','--check']
+            if 'type="module"' in attrs:cmd=['node','--input-type=module','--check']
+            r=subprocess.run(cmd,input=code,text=True,capture_output=True)
+            assert r.returncode==0,(count,r.stderr)
+            count+=1
+          assert count==20,count
+          print('OK: SHA256 HTML, build, IDs DOM y 20 scripts',len(ids))
+          PY
+      - name: Generar ZIP instalable de evaluación
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,hashlib
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from pathlib import Path
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          files={}
+          for fn in ['Modelar.html','README.md','SSOT.md','CAMBIOS.md','EXPEDIENTE.md']:
+            files[fn]=Path(fn).read_bytes()
+          docs=['ROADMAP.md','DECISIONES.md','CONTRATOS.md','MATRIZ_H8.md','GUIA_WINDOWS.md','AUDITORIA.md']
+          for n in docs: files['F6/B1/'+n]=Path('F6/B1',n).read_bytes()
+          files['Modelar_50_Paletas_6_Colores.json']=Path('F4/Modelar_50_Paletas_6_Colores.json').read_bytes()
+          files['README_F4.md']=Path('F4/README_F4.md').read_bytes()
+          manifest={'schema':'modelar-update-v1','app':'Modelar','type':'actualizacion','version':'4.0.25','entrypoint':'Modelar.html','sha256HTML':sha(files['Modelar.html']),'sha256Readme':sha(files['README.md']),'status':'evaluacion','sourceVersion':'4.0.24'}
+          files['manifest.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()
+          dest=Path('paquetes/Modelar_v4_0_25_F6_BLOQUE1_EVALUACION.zip')
+          dest.parent.mkdir(exist_ok=True)
+          with ZipFile(dest,'w',ZIP_DEFLATED,compresslevel=9) as z:
+            for n,b in sorted(files.items()):z.writestr(n,b)
+          with ZipFile(dest) as z:
+            assert z.testzip() is None
+            assert z.read('Modelar.html')==files['Modelar.html']
+            assert z.read('manifest.json')==files['manifest.json']
+            assert not any('Modelar_proyecto.modelar.json' in x for x in z.namelist())
+          assert (Path('versiones/Modelar_v4_0_24.html').read_bytes()==Path('Modelar.html').read_bytes()) is False
+          print('VERSION',manifest['version'],'STATUS',manifest['status'],'HTML_SHA256',manifest['sha256HTML'],'ZIP_SHA256',sha(dest.read_bytes()))
+          PY
+      - name: Guardar ZIP verificado en rama F6
+        shell: bash
+        run: |
+          git config user.name "MODELAR CI"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paquetes/Modelar_v4_0_25_F6_BLOQUE1_EVALUACION.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "F6/B1: agregar ZIP verificable de evaluación v4.0.25"
+            git push origin HEAD:refs/heads/f6/v4.0.25-bloque1-evaluacion
+          fi
