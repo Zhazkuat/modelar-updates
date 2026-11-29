@@ -1,3 +1,25 @@
+# CAMBIOS — MODELAR v4.0.22 · F4 Visuales
+
+**Tipo:** ACTUALIZACIÓN DE EVALUACIÓN autorizada. **Base:** v4.0.21.20 F3, ejecutable monolítico `Modelar.html`. **Fecha:** 2026-11-28.
+
+## Novedades F4
+
+- Galería de 50 paletas en Ajustes → Visuales, 10 familias con miniaturas y sus patrones exclusivos.
+- Cada tema conserva sus seis códigos originales; se genera variante complementaria Día/Noche con identidad estética coherente.
+- Vista previa colorea inmediatamente la interfaz; Aplicar confirma y guarda, Cancelar restaura.
+- Personalización de seis roles cromáticos con contraste mínimo antes de aplicar.
+- Brillos y sombras temáticos sin cambiar materiales, mallas o archivos de proyecto.
+- Configuración de apariencia separada en navegador y `Modelar_apariencia.json` mediante autorización de carpeta; no altera `Modelar_proyecto.modelar.json`.
+- Actualizador existente, respaldo y reversión preservados. Paquete oficial incluye manifiesto verificable por SHA-256 y documentación; no incluye datos personales.
+
+## Calidad
+
+Los ensayos de F4 en Chromium y de catálogo se completaron. Persisten pruebas pendientes de Windows con permisos reales, WebGL/Rapier y proyectos previos. Estado: **evaluación**. El canal solo se activa después de comprobar bytes del HTML/ZIP publicados.
+
+---
+
+## Historial previo F3 (sin alterar)
+
 # CAMBIOS — MODELAR v4.0.21.20 · F3 Galería de Escenas
 
 **Tipo:** ACTUALIZACIÓN F3 aceptada por el usuario; publicación retenida hasta validación funcional, no versión estable.
