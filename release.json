@@ -2,18 +2,18 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.22",
-  "sha256HTML": "756e022380ed11d329d0cd39297285afcc269d704167cae92010edb4cfee0d89",
+  "version": "4.0.23",
+  "sha256HTML": "c6c23925f97ba99b26a11d794cd0eec4c35a468bfcc79a5b5d6c8546b608a158",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.22 — F4 Visuales. Publicación oficial de evaluación autorizada por el usuario el 28 de noviembre de 2026.",
-    "50 paletas originales (300 colores), 10 familias y patrones, variantes Día/Noche con estética y brillos contextuales.",
-    "Inicio → Ajustes → Visuales: galería de temas, vista previa inmediata, botón Aplicar y personalización de seis colores.",
-    "La apariencia se guarda aparte en el navegador y, con permiso, en Modelar_apariencia.json; no cambia materiales ni proyectos 3D.",
-    "HTML y ZIP oficial con manifest.json y SHA-256 verificados; respaldo anterior en versiones/Modelar_v4_0_21_20.html.",
-    "Pruebas F4 de contrato y Chromium superadas; pendientes Windows con carpeta física, proyectos anteriores, Rapier y regresión visual completa.",
-    "Requiere consentimiento para instalar. No es una versión estable. Se preserva la recuperación y nunca se distribuye Modelar_proyecto.modelar.json."
+    "MODELAR v4.0.23 — F5 Identidad visual y motor orbital (8/8). Publicación oficial en evaluación autorizada por el usuario el 29 de noviembre de 2026.",
+    "Símbolos SVG originales, expansión contextual, dependencias orbitales jerárquicas y estados universales de interacción gobernados por la autoridad funcional existente.",
+    "Adaptación a los 50 temas Día/Noche de F4 y motor visual adaptativo con perfiles Automático, Económico, Equilibrado y Ultra.",
+    "ZIP de actualización compatible: paquetes/Modelar_v4_0_23_F5_EVALUACION.zip; respaldo de reversión: versiones/Modelar_v4_0_22.html.",
+    "Verificación de paquete y sintaxis aprobada; pruebas F5.8: 62/62 estáticas, 36/36 DOM real sin motor 3D y 33/33 Chromium aislado.",
+    "Pendientes Windows físico, permisos de carpeta, Three.js/Rapier íntegros, proyectos reales, rendimiento y reversión nativa. Ninguno de los 20 criterios F5 está certificado extremo a extremo.",
+    "Requiere consentimiento para instalar. No es versión estable. Los archivos personales y el proyecto JSON no se distribuyen ni se sustituyen."
   ],
   "channel": "oficial"
 }
