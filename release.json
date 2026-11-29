@@ -2,18 +2,18 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.21.20",
-  "sha256HTML": "9fd3c7d15aa35caf9b58483a1d073af8bc8d1eaa58527afa7b9c8bb8ed6db85e",
+  "version": "4.0.22",
+  "sha256HTML": "756e022380ed11d329d0cd39297285afcc269d704167cae92010edb4cfee0d89",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.21.20 — F3 Galería de Escenas. Publicación de evaluación aceptada por el usuario.",
-    "Crear Modelado o Entorno, tarjetas 3D, selección exclusiva, renombrar y duplicar. Eliminación insegura deshabilitada.",
-    "Regresar/Inicio/Jugar conservan el bloqueo de salida hasta verificar escritura y relectura física del archivo de proyecto.",
-    "Se corrigió el shader de césped y se pausa el renderizado 3D principal detrás de Inicio, bienvenida o galería.",
-    "Verificados: aplicación completa en Chromium Linux, ZIP y siete pruebas de instalación/reversión en Windows/Linux aislados.",
-    "Pendiente: aceptación integral en Windows con permisos reales de carpeta, proyectos anteriores y Rapier. No es versión estable.",
-    "El instalador exige confirmación y conserva el HTML anterior para recuperar; no se distribuye Modelar_proyecto.modelar.json."
+    "MODELAR v4.0.22 — F4 Visuales. Publicación oficial de evaluación autorizada por el usuario el 28 de noviembre de 2026.",
+    "50 paletas originales (300 colores), 10 familias y patrones, variantes Día/Noche con estética y brillos contextuales.",
+    "Inicio → Ajustes → Visuales: galería de temas, vista previa inmediata, botón Aplicar y personalización de seis colores.",
+    "La apariencia se guarda aparte en el navegador y, con permiso, en Modelar_apariencia.json; no cambia materiales ni proyectos 3D.",
+    "HTML y ZIP oficial con manifest.json y SHA-256 verificados; respaldo anterior en versiones/Modelar_v4_0_21_20.html.",
+    "Pruebas F4 de contrato y Chromium superadas; pendientes Windows con carpeta física, proyectos anteriores, Rapier y regresión visual completa.",
+    "Requiere consentimiento para instalar. No es una versión estable. Se preserva la recuperación y nunca se distribuye Modelar_proyecto.modelar.json."
   ],
   "channel": "oficial"
 }
