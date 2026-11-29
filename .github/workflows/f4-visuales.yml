@@ -83,7 +83,7 @@ jobs:
   paquete-publicable:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'f4-visuales-4.0.22-evaluacion'
     runs-on: ubuntu-24.04
-    needs: [contrato, navegador]
+    needs: contrato
     permissions:
       contents: write
     steps:
