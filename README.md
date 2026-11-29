@@ -1,3 +1,17 @@
+# MODELAR v4.0.24 — Fases aprobadas F0–F5
+
+**APROBACIÓN DE PRODUCTO REGISTRADA · 2026-11-29.** Las fases entregadas F0, F1, F2, F3, F4 y F5 se encuentran aprobadas por el usuario. F4 Visuales y F5 Identidad visual/Motor Orbital ya no se anuncian como pendientes de aprobación.
+
+El seguimiento de **Desarrollo**, el panel **SSOT** y el **Expediente** presentan el estado aprobado. La línea temporal sólo registra entregas reales y no inventa una próxima fase pendiente. La aplicación conserva el código del motor, los proyectos, la Biblioteca compartida y el actualizador.
+
+**Estado técnico:** evaluación; no se declaran completadas pruebas Windows/Three.js/Rapier/permisos/proyectos/reversión no ejecutadas. F6 y fases futuras no están implementadas.
+
+Versión base: v4.0.23. ZIP compatible: `paquetes/Modelar_v4_0_24_FASES_APROBADAS.zip`. Respaldo: `versiones/Modelar_v4_0_23.html`.
+
+Registro: `F5/APROBACION_FASES.md`, comprobaciones `F5/CHECKS_FASES_APROBADAS_v4_0_24.md`.
+
+---
+
 # MODELAR v4.0.23 — F5 Identidad visual y motor orbital
 
 **ACTUALIZACIÓN DE EVALUACIÓN · No estable · 2026-11-29.** Base: v4.0.22 F4 Visuales.
