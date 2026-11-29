@@ -5,7 +5,7 @@ const catalog=JSON.parse(fs.readFileSync('F4/Modelar_50_Paletas_6_Colores.json',
 const m=html.match(/<script id="modelarF4Controller">\s*([\s\S]*?)\s*<\/script>/);
 assert(m,'falta controlador F4');
 assert.match(html,/<meta name="modelar-build" content="4\.0\.22"/);
-assert.match(html,/data-home-action="ajustes" aria-label="Ajustes" title="Elegir temas"/);
+assert.match(html,/data-home-action="ajustes" aria-label="Ajustes" title="Elegir temas y apariencia"/);
 assert.match(html,/if\(key==='ajustes'\)/);
 assert.equal(catalog.paletas.length,50);
 const roles=['fondo','superficie','texto','principal','secundario','acento'];
