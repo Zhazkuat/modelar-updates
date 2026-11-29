@@ -1,0 +1,195 @@
+{
+  "phase": "F5.8",
+  "part": "8/8",
+  "date": "2026-11-29",
+  "status": "evaluation_candidate_not_stable",
+  "internal_version": "4.0.22",
+  "changes_to_html": false,
+  "html_sha256": "30fedb637ebf1677af7dd68fe65b5e35665f4bd1cd334e6bb0ec1ee190e5892f",
+  "package_references": "aprobación de F5.1-F5.7; Roadmap F5 definitivo",
+  "static_p8": {
+    "passed": 62,
+    "total": 62,
+    "record": "STATIC_F5_P8.json"
+  },
+  "chromium_dom_real_without_3d": {
+    "passed": 36,
+    "total": 36,
+    "record": "CHROMIUM_F5_P8_DOM.json"
+  },
+  "rerun_p7_static": {
+    "passed": 46,
+    "total": 46,
+    "note": "test_static.py de F5.7 reejecutado"
+  },
+  "rerun_p7_chromium_isolated": {
+    "passed": 33,
+    "total": 33,
+    "note": "test_browser.py de F5.7 reejecutado; rendimiento artificial"
+  },
+  "full_app_chromium": {
+    "status": "blocked",
+    "scope": "HTML íntegro con imports Three.js; navegador Chromium Linux",
+    "page_errors": [],
+    "reason": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/_f5_part8_work/source/Modelar.html"
+  },
+  "acceptance": {
+    "total": 20,
+    "certified_for_stable": 0,
+    "partial_evidence": 16,
+    "not_verified": 4,
+    "p0_required": 15,
+    "p1_required": 5,
+    "items": [
+      {
+        "id": "T01",
+        "priority": "P1",
+        "description": "Identidad coherente con Inicio",
+        "status": "partial_evidence",
+        "evidence": "Capas F5 y DOM real; inspección visual completa pendiente."
+      },
+      {
+        "id": "T02",
+        "priority": "P1",
+        "description": "Símbolos originales reconocibles",
+        "status": "partial_evidence",
+        "evidence": "31 símbolos SVG y controles; reconocimiento final del usuario pendiente."
+      },
+      {
+        "id": "T03",
+        "priority": "P0",
+        "description": "Expansión estable sin parpadeos",
+        "status": "partial_evidence",
+        "evidence": "Pruebas F5.3 en DOM simulado; recorrido de escritorio real pendiente."
+      },
+      {
+        "id": "T04",
+        "priority": "P1",
+        "description": "Nombre visible al seleccionar",
+        "status": "partial_evidence",
+        "evidence": "Etiqueta F5.3 implementada; inspección visual final pendiente."
+      },
+      {
+        "id": "T05",
+        "priority": "P0",
+        "description": "Dependencias orbitales funcionales",
+        "status": "partial_evidence",
+        "evidence": "F5.4: Chromium aislado 10/10; sin editor completo."
+      },
+      {
+        "id": "T06",
+        "priority": "P0",
+        "description": "Detención orbital precisa",
+        "status": "partial_evidence",
+        "evidence": "F5.4: pausa y selección aislada; prueba de puntero real pendiente."
+      },
+      {
+        "id": "T07",
+        "priority": "P0",
+        "description": "Navegación jerárquica",
+        "status": "partial_evidence",
+        "evidence": "F5.4: dos niveles y regreso en banco aislado."
+      },
+      {
+        "id": "T08",
+        "priority": "P0",
+        "description": "Una sola rama activa",
+        "status": "partial_evidence",
+        "evidence": "F5.4/F5.5: lógica comprobada en banco aislado."
+      },
+      {
+        "id": "T09",
+        "priority": "P0",
+        "description": "Limpieza al cambiar canal",
+        "status": "partial_evidence",
+        "evidence": "F5.5: 23/23 en banco aislado; regresión completa pendiente."
+      },
+      {
+        "id": "T10",
+        "priority": "P0",
+        "description": "Sin acciones accidentales ni botones fantasma",
+        "status": "partial_evidence",
+        "evidence": "Delegación/origen y deshabilitados en banco aislado; no motor completo."
+      },
+      {
+        "id": "T11",
+        "priority": "P1",
+        "description": "Compatibilidad con 50 temas",
+        "status": "partial_evidence",
+        "evidence": "50/50 recorridos en banco F5.6; 50 tarjetas en DOM real; inspección humana pendiente."
+      },
+      {
+        "id": "T12",
+        "priority": "P0",
+        "description": "Persistencia y Día/Noche",
+        "status": "partial_evidence",
+        "evidence": "F4 previsualizar/cancelar y variantes en banco; permisos físicos pendientes."
+      },
+      {
+        "id": "T13",
+        "priority": "P0",
+        "description": "Suspensión de animaciones ocultas",
+        "status": "partial_evidence",
+        "evidence": "F5.7: 33/33 aislado y 36/36 DOM real sin motor."
+      },
+      {
+        "id": "T14",
+        "priority": "P0",
+        "description": "Rendimiento 3D preservado",
+        "status": "not_verified",
+        "evidence": "Requiere medir escena y juego con Three.js real; no se estimó FPS de MODELAR."
+      },
+      {
+        "id": "T15",
+        "priority": "P0",
+        "description": "Ratón y teclado",
+        "status": "partial_evidence",
+        "evidence": "F5.5 y F5.7 aislados; recorrido completo en Windows pendiente."
+      },
+      {
+        "id": "T16",
+        "priority": "P1",
+        "description": "Movimiento reducido y contraste",
+        "status": "partial_evidence",
+        "evidence": "F5.7 aislado y DOM Chromium; contrastes forzados Windows pendientes."
+      },
+      {
+        "id": "T17",
+        "priority": "P0",
+        "description": "Ventanas de escritorio",
+        "status": "not_verified",
+        "evidence": "DOM probado a 1366×820; varias resoluciones y monitores reales pendientes."
+      },
+      {
+        "id": "T18",
+        "priority": "P0",
+        "description": "Conservación de escenas, mundos y Biblioteca",
+        "status": "not_verified",
+        "evidence": "Sin proyectos de usuario; esquemas/código F5.7 preservados, no persistencia real."
+      },
+      {
+        "id": "T19",
+        "priority": "P0",
+        "description": "Windows y Rapier reales",
+        "status": "not_verified",
+        "evidence": "Requiere Windows físico, permisos nativos y motor Rapier."
+      },
+      {
+        "id": "T20",
+        "priority": "P0",
+        "description": "Actualización, documentación y reversión",
+        "status": "partial_evidence",
+        "evidence": "ZIP/README/SSOT/manifiesto y respaldo listos; actualizador oficial no activado ni probado."
+      }
+    ]
+  },
+  "blockers": [
+    "Validación integral del HTML, Three.js y Rapier",
+    "Windows físico y permisos de carpeta madre",
+    "Regresión de proyectos, mundos y Biblioteca de prueba",
+    "Rendimiento real 3D y jugabilidad",
+    "Actualizador oficial y rollback físico",
+    "Inspección visual en distintas resoluciones y 50 temas"
+  ],
+  "publication_allowed": false
+}
