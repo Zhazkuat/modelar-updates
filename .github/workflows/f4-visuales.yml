@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   contrato:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,7 +59,7 @@ jobs:
             Modelar_v4_0_22_F4_VISUALES_EVALUACION.zip
           retention-days: 30
   navegador:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
