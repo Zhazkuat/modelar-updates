@@ -1,3 +1,28 @@
+# MODELAR v4.0.25 — F6 Bloque 1 · evaluación técnica
+
+**Aprobación de producto registrada: 29 de noviembre de 2026.** El usuario aprobó F6/Bloque 1 y autorizó preparar la actualización. Base: **v4.0.24** (F0–F5 aprobadas). Esta versión se distribuye como **evaluación técnica, NO estable**.
+
+## Funciones incorporadas
+- H0/H1: auditoría y contratos de autoridad contextual, restauración y guardado.
+- H2: Biblioteca contextual, consulta desde Inicio sin escena, navegación conservada y limpieza de gestos.
+- H3: galería única de 31 categorías, filtros, búsqueda, favoritos, recientes, fichas y miniaturas con caché.
+- H4: consulta de recurso desde Jugar y retorno exacto a Biblioteca; **NO existe todavía editor individual avanzado de recursos en Jugar**.
+- H5: ojo inmersivo independiente con entrada y salida, estado de cámara/visibilidad protegido.
+- H6: vista previa fuera de persistencia, posición libre preferente, manita y colisiones no bloqueantes.
+- H7: barra de siete acciones, copias provisionales, borrar rojo de sesión, Pasado/Futuro y lote confirmado por palomita.
+- H8: corrección de cambio de escena para no restaurar cámara del contexto anterior.
+
+## Validación y límites
+Pruebas realizadas: 28/28 estructurales, 31/31 galería/Jugar aisladas, 43/43 sesiones simuladas, 12/12 visuales aisladas, 20 scripts JavaScript con sintaxis válida; no son pruebas del motor real. Matriz H8: 26 parciales, 6 pendientes, cero pruebas completas certificadas E2E. **No se ejecutaron pruebas completas Windows, permisos, WebGL/Three.js/Rapier, guardado/reapertura de proyectos reales ni reversión física**. Se requiere una copia de seguridad y la guía F6 antes de instalar o usar con datos personales. Cualquier fallo de P0 obliga a revertir a v4.0.24.
+
+## Datos y actualización
+Un único `Modelar.html`; sin migración de `Modelar_proyecto.modelar.json`, sin eliminar o sobrescribir Biblioteca o proyectos personales. Actualizador por HTTPS, SHA-256, confirmación de instalación y respaldo. `status: evaluacion` no equivale a certificación estable. Paquete oficial `paquetes/Modelar_v4_0_25_F6_BLOQUE1_EVALUACION.zip`. Restauración desde `versiones/Modelar_v4_0_24.html`.
+
+## Reserva de alcance
+El Inspector derecho contextual y el panel inferior de F6 pertenecen a otros bloques; diagnóstico/reparación de dependencias a futuro; edición avanzada en Jugar aún no implementada. Las reglas oficiales del proyecto siguen en revisión por acuerdo con el usuario.
+
+---
+
 # MODELAR v4.0.24 — Fases aprobadas F0–F5
 
 **APROBACIÓN DE PRODUCTO REGISTRADA · 2026-11-29.** Las fases entregadas F0, F1, F2, F3, F4 y F5 se encuentran aprobadas por el usuario. F4 Visuales y F5 Identidad visual/Motor Orbital ya no se anuncian como pendientes de aprobación.
