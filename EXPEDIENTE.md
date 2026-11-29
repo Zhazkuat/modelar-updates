@@ -1,3 +1,26 @@
+# EXPEDIENTE — F4 Visuales v4.0.22 · EVALUACIÓN
+
+**Autorización expresa:** 2026-11-28. **Alcance:** construir y publicar F4 de evaluación, no declararla estable.
+
+## Protocolo observado
+
+1. Se leyó README.md antes de modificar código y se auditó el HTML y sus rutas de Inicio, Ajustes, folder store y color CSS.
+2. Se integraron 50 paletas del catálogo exacto y se comprobó la huella FNV de 300 códigos (`0x2d6c1050`).
+3. Se creó el panel Ajustes → Visuales, variantes Día/Noche, preview, Aplicar, personalización de 6 colores y persistencia separada.
+4. La auditoría previa a publicación encontró el verificador interno de release reclamando que README y Desarrollo seguían en F3. Se corrigieron el último registro de BUILD_HISTORY y la versión del README embebido.
+5. Se comprobaron suites F4 de contrato y Chromium; las suites heredadas F3 conservan verificación contra el paquete **histórico F3**, no contra el HTML F4 actual.
+6. Se exige empaquetado `modelar-update-v1` con `manifest.json`, `README.md`, `CAMBIOS.md`, `Modelar.html` y SHA-256 comprobable.
+
+## Riesgos restantes
+
+- No se ha demostrado la equivalencia visual pixel a pixel para cada elemento con colores hardcodeados de módulos heredados.
+- Sigue pendiente aceptación nativa de Windows con permisos File System Access y proyecto físico anterior, Rapier/terreno y todas las operaciones de exportación.
+- No sustituir `Modelar_proyecto.modelar.json`. Mantener `Modelar.html` anterior como rollback.
+
+---
+
+## Expediente histórico F3 (conservado)
+
 # EXPEDIENTE DE CORRECCIÓN Y VALIDACIÓN — F3 v4.0.21.20
 
 **2026-11-28 · Contrato:** ROADMAP_MODELAR_F3_PARCHE_GALERIA_ESCENAS.pdf, 9 páginas. Se leyó el README actual del repositorio y se examinaron `ModelarInicioBridge`, `initializeScenes`, `renderScenes`, `switchModelarScene`, `createNewModelarScene`, `finishModelarSceneOpening`, `updateSceneAccess`, `syncUIAuthority`, `saveSceneLocal`, `queueProjectCommit`, `ModelarFolderStore` y actualizador independiente.
