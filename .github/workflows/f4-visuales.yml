@@ -1,0 +1,149 @@
+name: F4 Visuales · evaluación y paquete
+on:
+  push:
+    branches:
+      - f4-visuales-4.0.22-evaluacion
+  pull_request:
+    paths:
+      - 'Modelar.html'
+      - 'F4/**'
+      - '.github/workflows/f4-visuales.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contrato:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validación de 300 colores, rutas F4 y persistencia
+        run: node F4/tests/theme_contract.cjs
+      - name: Sintaxis del controlador F4
+        run: |
+          node - <<'NODE'
+          const fs=require('fs'),vm=require('vm');
+          const h=fs.readFileSync('Modelar.html','utf8');
+          const m=h.match(/<script id="modelarF4Controller">\s*([\s\S]*?)\s*<\/script>/);
+          if(!m)throw Error('Falta controlador');
+          new vm.Script(m[1]);
+          console.log('F4 Javascript: sintaxis correcta');
+          NODE
+      - name: Empaquetar HTML autónomo sin proyectos personales
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile,ZIP_DEFLATED
+          import hashlib
+          html=Path('Modelar.html')
+          assert html.exists() and b'modelarF4Controller' in html.read_bytes()
+          dest=Path('Modelar_v4_0_22_F4_VISUALES_EVALUACION.zip')
+          with ZipFile(dest,'w',ZIP_DEFLATED,compresslevel=9) as z:
+              z.write(html,'Modelar.html')
+              z.write('F4/Modelar_50_Paletas_6_Colores.json','Modelar_50_Paletas_6_Colores.json')
+              z.write('F4/README_F4.md','README_F4.md')
+          with ZipFile(dest) as z:
+              assert z.testzip() is None
+              assert 'Modelar_proyecto.modelar.json' not in z.namelist()
+              assert z.read('Modelar.html') == html.read_bytes()
+          for p in [html,dest]:
+              print(p, 'bytes',p.stat().st_size,'SHA-256',hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Modelar_v4_0_22_F4_VISUALES_EVALUACION
+          path: |
+            Modelar.html
+            Modelar_v4_0_22_F4_VISUALES_EVALUACION.zip
+          retention-days: 30
+  navegador:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar navegador de prueba
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Validar interacción de usuario en Chromium
+        run: node F4/tests/theme_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Capturas_F4
+          path: F4_visual_*.png
+          if-no-files-found: ignore
+          retention-days: 30
+
+  paquete-publicable:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'f4-visuales-4.0.22-evaluacion'
+    runs-on: ubuntu-24.04
+    needs: contrato
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f4-visuales-4.0.22-evaluacion
+      - name: Generar ZIP compatible con Instalación y reparación
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from hashlib import sha256
+          from json import dumps
+          filename=Path('paquetes/Modelar_v4_0_22_F4_VISUALES.zip')
+          html=Path('Modelar.html').read_bytes()
+          def digest(data):return sha256(data).hexdigest()
+          if filename.exists():
+              try:
+                  with ZipFile(filename) as prior:
+                      if prior.testzip() is None and prior.read('Modelar.html')==html:
+                          print('El ZIP del build actual ya está publicado:', digest(filename.read_bytes()))
+                          raise SystemExit(0)
+              except (KeyError, ValueError):
+                  pass
+          files={
+              'Modelar.html':html,
+              'README.md':Path('README.md').read_bytes(),
+              'CAMBIOS.md':Path('CAMBIOS.md').read_bytes(),
+              'SSOT.md':Path('SSOT.md').read_bytes(),
+              'EXPEDIENTE.md':Path('EXPEDIENTE.md').read_bytes(),
+              'Modelar_50_Paletas_6_Colores.json':Path('F4/Modelar_50_Paletas_6_Colores.json').read_bytes(),
+              'README_F4.md':Path('F4/README_F4.md').read_bytes(),
+          }
+          manifest={'schema':'modelar-update-v1','app':'Modelar','type':'actualizacion',
+                    'version':'4.0.22','entrypoint':'Modelar.html',
+                    'sha256HTML':digest(html),'sha256Readme':digest(files['README.md']),
+                    'status':'evaluacion','sourceVersion':'4.0.21.20'}
+          files['manifest.json']=(dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()
+          filename.parent.mkdir(parents=True,exist_ok=True)
+          with ZipFile(filename,'w',compression=ZIP_DEFLATED,compresslevel=9) as archive:
+              for name,data in files.items():archive.writestr(name,data)
+          with ZipFile(filename) as zip:
+              assert zip.testzip() is None
+              assert zip.read('Modelar.html')==html
+              assert zip.read('README.md')==files['README.md']
+              assert all('Modelar_proyecto.modelar.json' not in n for n in zip.namelist())
+              loaded=__import__('json').loads(zip.read('manifest.json'))
+              assert loaded['sha256HTML']==digest(zip.read('Modelar.html'))
+              assert loaded['sha256Readme']==digest(zip.read('README.md'))
+              assert loaded['version']=='4.0.22'
+          print('HTML SHA256',digest(html),'ZIP SHA256',digest(filename.read_bytes()),'bytes',filename.stat().st_size)
+          PY
+      - name: Publicar ZIP en la rama de evaluación (sin activar feed oficial)
+        run: |
+          git config user.name "MODELAR CI"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paquetes/Modelar_v4_0_22_F4_VISUALES.zip
+          if git diff --cached --quiet; then
+            echo "ZIP ya coincide con la rama."
+          else
+            git commit -m "F4: incluir paquete ZIP verificado compatible con actualizador"
+            git push origin HEAD:refs/heads/f4-visuales-4.0.22-evaluacion
+          fi

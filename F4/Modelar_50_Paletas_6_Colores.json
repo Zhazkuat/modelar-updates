@@ -1,0 +1,769 @@
+{
+  "proyecto": "MODELAR",
+  "tipo": "catalogo-temas",
+  "estado": "propuesta-diseno",
+  "version_esquema": 1,
+  "total_paletas": 50,
+  "colores_por_paleta": 6,
+  "regla_destacado": "solo la herramienta o el boton activo emite brillo; los demas pueden tener movimiento sutil sin resplandor permanente",
+  "roles": [
+    "fondo",
+    "superficie",
+    "texto",
+    "principal",
+    "secundario",
+    "acento"
+  ],
+  "paletas": [
+    {
+      "id": "aurora-boreal",
+      "nombre": "Aurora boreal",
+      "familia": "Aurora",
+      "patron": "ondas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#101C2C",
+        "superficie": "#1E3443",
+        "texto": "#F3FBFD",
+        "principal": "#51CDBA",
+        "secundario": "#83BFFF",
+        "acento": "#FFE08A"
+      }
+    },
+    {
+      "id": "aurora-polar",
+      "nombre": "Aurora polar",
+      "familia": "Aurora",
+      "patron": "ondas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#0D2237",
+        "superficie": "#203C57",
+        "texto": "#F1F8FC",
+        "principal": "#69DBD5",
+        "secundario": "#A3E8F4",
+        "acento": "#FEBA84"
+      }
+    },
+    {
+      "id": "aurora-de-hielo",
+      "nombre": "Aurora de hielo",
+      "familia": "Aurora",
+      "patron": "ondas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#E8F7FA",
+        "superficie": "#FFFFFF",
+        "texto": "#123243",
+        "principal": "#328DAD",
+        "secundario": "#58C5C5",
+        "acento": "#EAAF63"
+      }
+    },
+    {
+      "id": "aurora-violeta",
+      "nombre": "Aurora violeta",
+      "familia": "Aurora",
+      "patron": "ondas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#211A3D",
+        "superficie": "#322656",
+        "texto": "#F8F3FF",
+        "principal": "#B19BFF",
+        "secundario": "#7BD9DE",
+        "acento": "#F9B7DD"
+      }
+    },
+    {
+      "id": "aurora-amanecer",
+      "nombre": "Aurora amanecer",
+      "familia": "Aurora",
+      "patron": "ondas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#FFF5EA",
+        "superficie": "#FFFCF6",
+        "texto": "#503229",
+        "principal": "#DA755C",
+        "secundario": "#E9B667",
+        "acento": "#669EAB"
+      }
+    },
+    {
+      "id": "bosque-profundo",
+      "nombre": "Bosque profundo",
+      "familia": "Bosque",
+      "patron": "hojas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#11271E",
+        "superficie": "#213C2B",
+        "texto": "#F5F9EF",
+        "principal": "#8DD0A4",
+        "secundario": "#D6B36F",
+        "acento": "#F4C878"
+      }
+    },
+    {
+      "id": "bosque-jade",
+      "nombre": "Bosque jade",
+      "familia": "Bosque",
+      "patron": "hojas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#0B2725",
+        "superficie": "#19413D",
+        "texto": "#EBFFF7",
+        "principal": "#52D4B2",
+        "secundario": "#9FCF91",
+        "acento": "#FFBD87"
+      }
+    },
+    {
+      "id": "bosque-claro",
+      "nombre": "Bosque claro",
+      "familia": "Bosque",
+      "patron": "hojas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#EFF7E8",
+        "superficie": "#FFFFFF",
+        "texto": "#29412F",
+        "principal": "#528D5D",
+        "secundario": "#8CBF72",
+        "acento": "#DB9558"
+      }
+    },
+    {
+      "id": "bosque-de-niebla",
+      "nombre": "Bosque de niebla",
+      "familia": "Bosque",
+      "patron": "hojas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#E5EFEC",
+        "superficie": "#F7FBF8",
+        "texto": "#234A47",
+        "principal": "#438C83",
+        "secundario": "#6AB7A5",
+        "acento": "#C78A5C"
+      }
+    },
+    {
+      "id": "bosque-nocturno",
+      "nombre": "Bosque nocturno",
+      "familia": "Bosque",
+      "patron": "hojas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#152420",
+        "superficie": "#29392F",
+        "texto": "#F5F7F0",
+        "principal": "#ACCA92",
+        "secundario": "#6DC1A3",
+        "acento": "#E9AD7D"
+      }
+    },
+    {
+      "id": "oceano-profundo",
+      "nombre": "Océano profundo",
+      "familia": "Océano",
+      "patron": "olas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#081F35",
+        "superficie": "#153551",
+        "texto": "#F3FAFF",
+        "principal": "#42B9DF",
+        "secundario": "#7FD8EA",
+        "acento": "#F1B46D"
+      }
+    },
+    {
+      "id": "oceano-cristal",
+      "nombre": "Océano cristal",
+      "familia": "Océano",
+      "patron": "olas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#E6F8FF",
+        "superficie": "#FFFFFF",
+        "texto": "#183A4E",
+        "principal": "#2591BA",
+        "secundario": "#52B9C6",
+        "acento": "#E9A16B"
+      }
+    },
+    {
+      "id": "marea-violeta",
+      "nombre": "Marea violeta",
+      "familia": "Océano",
+      "patron": "olas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#15213E",
+        "superficie": "#273859",
+        "texto": "#F2F5FF",
+        "principal": "#9DACEF",
+        "secundario": "#5CC6DD",
+        "acento": "#F2A4BC"
+      }
+    },
+    {
+      "id": "arrecife",
+      "nombre": "Arrecife",
+      "familia": "Océano",
+      "patron": "olas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#E7F8F5",
+        "superficie": "#FFFFFF",
+        "texto": "#164347",
+        "principal": "#288F94",
+        "secundario": "#66C6AD",
+        "acento": "#E48665"
+      }
+    },
+    {
+      "id": "noche-maritima",
+      "nombre": "Noche marítima",
+      "familia": "Océano",
+      "patron": "olas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#0B1726",
+        "superficie": "#1C3145",
+        "texto": "#F3F7FF",
+        "principal": "#4AAFD6",
+        "secundario": "#77C6CF",
+        "acento": "#F0BF77"
+      }
+    },
+    {
+      "id": "atardecer-coral",
+      "nombre": "Atardecer coral",
+      "familia": "Atardecer",
+      "patron": "degradado",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#302027",
+        "superficie": "#4C3039",
+        "texto": "#FFF5EF",
+        "principal": "#F39A8A",
+        "secundario": "#EAC17A",
+        "acento": "#91B9BF"
+      }
+    },
+    {
+      "id": "sol-de-cobre",
+      "nombre": "Sol de cobre",
+      "familia": "Atardecer",
+      "patron": "degradado",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#332217",
+        "superficie": "#4A3422",
+        "texto": "#FFF7E9",
+        "principal": "#E4AA65",
+        "secundario": "#D47E5F",
+        "acento": "#F2D07D"
+      }
+    },
+    {
+      "id": "luz-de-durazno",
+      "nombre": "Luz de durazno",
+      "familia": "Atardecer",
+      "patron": "degradado",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#FFF0E7",
+        "superficie": "#FFF9F4",
+        "texto": "#51372E",
+        "principal": "#D77B69",
+        "secundario": "#E6A873",
+        "acento": "#8C9FBD"
+      }
+    },
+    {
+      "id": "horizonte-rosa",
+      "nombre": "Horizonte rosa",
+      "familia": "Atardecer",
+      "patron": "degradado",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#FFEFF1",
+        "superficie": "#FFFBF9",
+        "texto": "#4D3343",
+        "principal": "#CA6D9B",
+        "secundario": "#DCA978",
+        "acento": "#779BB2"
+      }
+    },
+    {
+      "id": "dunas-al-ocaso",
+      "nombre": "Dunas al ocaso",
+      "familia": "Atardecer",
+      "patron": "degradado",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#F8EDE2",
+        "superficie": "#FFF9EF",
+        "texto": "#4B3E30",
+        "principal": "#B78457",
+        "secundario": "#D7AE78",
+        "acento": "#6C9AA1"
+      }
+    },
+    {
+      "id": "nebulosa-magenta",
+      "nombre": "Nebulosa magenta",
+      "familia": "Nebulosa",
+      "patron": "estrellas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#180F29",
+        "superficie": "#2C1E44",
+        "texto": "#FCF4FF",
+        "principal": "#D582E4",
+        "secundario": "#7B92E7",
+        "acento": "#FFCA83"
+      }
+    },
+    {
+      "id": "nebulosa-indigo",
+      "nombre": "Nebulosa índigo",
+      "familia": "Nebulosa",
+      "patron": "estrellas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#11162E",
+        "superficie": "#242D52",
+        "texto": "#F6F5FF",
+        "principal": "#8A97F4",
+        "secundario": "#C09DF0",
+        "acento": "#F8BDA5"
+      }
+    },
+    {
+      "id": "cosmos-ceniza",
+      "nombre": "Cosmos ceniza",
+      "familia": "Nebulosa",
+      "patron": "estrellas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#212231",
+        "superficie": "#34374B",
+        "texto": "#F6F6FC",
+        "principal": "#A2A9E7",
+        "secundario": "#DBA8CD",
+        "acento": "#FFD88A"
+      }
+    },
+    {
+      "id": "nebulosa-pastel",
+      "nombre": "Nebulosa pastel",
+      "familia": "Nebulosa",
+      "patron": "estrellas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#F2EDFF",
+        "superficie": "#FFFCFF",
+        "texto": "#3C345E",
+        "principal": "#8A78CD",
+        "secundario": "#BF87BE",
+        "acento": "#E9A46C"
+      }
+    },
+    {
+      "id": "orbita-azul",
+      "nombre": "Órbita azul",
+      "familia": "Nebulosa",
+      "patron": "estrellas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#151E32",
+        "superficie": "#273954",
+        "texto": "#F5F8FF",
+        "principal": "#6FA4ED",
+        "secundario": "#96B8EB",
+        "acento": "#E5B3D7"
+      }
+    },
+    {
+      "id": "taller-acero",
+      "nombre": "Taller acero",
+      "familia": "Taller",
+      "patron": "rejilla",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#18232C",
+        "superficie": "#2B3A46",
+        "texto": "#F5F8FB",
+        "principal": "#66B7C7",
+        "secundario": "#90A6BB",
+        "acento": "#E9B56A"
+      }
+    },
+    {
+      "id": "taller-bronce",
+      "nombre": "Taller bronce",
+      "familia": "Taller",
+      "patron": "rejilla",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#29231E",
+        "superficie": "#41362C",
+        "texto": "#FBF6EC",
+        "principal": "#CBA371",
+        "secundario": "#B9AEA1",
+        "acento": "#87B0AB"
+      }
+    },
+    {
+      "id": "taller-blanco",
+      "nombre": "Taller blanco",
+      "familia": "Taller",
+      "patron": "rejilla",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#EFF3F6",
+        "superficie": "#FFFFFF",
+        "texto": "#273747",
+        "principal": "#467D9B",
+        "secundario": "#82A8BD",
+        "acento": "#D9A56C"
+      }
+    },
+    {
+      "id": "taller-grafito",
+      "nombre": "Taller grafito",
+      "familia": "Taller",
+      "patron": "rejilla",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#16191F",
+        "superficie": "#30343B",
+        "texto": "#F4F5F7",
+        "principal": "#96A4B4",
+        "secundario": "#74C7CF",
+        "acento": "#EFC58B"
+      }
+    },
+    {
+      "id": "taller-titanio",
+      "nombre": "Taller titanio",
+      "familia": "Taller",
+      "patron": "rejilla",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#202C31",
+        "superficie": "#33454C",
+        "texto": "#F2F8F8",
+        "principal": "#6EC0B9",
+        "secundario": "#9CAFC6",
+        "acento": "#E6AD83"
+      }
+    },
+    {
+      "id": "caramelo-tropical",
+      "nombre": "Caramelo tropical",
+      "familia": "Caramelo",
+      "patron": "confeti",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#FFF0F6",
+        "superficie": "#FFFFFF",
+        "texto": "#4F2C48",
+        "principal": "#DB619A",
+        "secundario": "#5CACA2",
+        "acento": "#E7A554"
+      }
+    },
+    {
+      "id": "caramelo-menta",
+      "nombre": "Caramelo menta",
+      "familia": "Caramelo",
+      "patron": "confeti",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#E9FFF4",
+        "superficie": "#FFFFFF",
+        "texto": "#254A42",
+        "principal": "#34A98E",
+        "secundario": "#8B81CF",
+        "acento": "#DE8F67"
+      }
+    },
+    {
+      "id": "caramelo-cielo",
+      "nombre": "Caramelo cielo",
+      "familia": "Caramelo",
+      "patron": "confeti",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#EDF7FF",
+        "superficie": "#FFFFFF",
+        "texto": "#2A4465",
+        "principal": "#538FD0",
+        "secundario": "#DB8BB6",
+        "acento": "#DAAC61"
+      }
+    },
+    {
+      "id": "caramelo-sandia",
+      "nombre": "Caramelo sandía",
+      "familia": "Caramelo",
+      "patron": "confeti",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#FFF3ED",
+        "superficie": "#FFFFFF",
+        "texto": "#503638",
+        "principal": "#D9736C",
+        "secundario": "#68AD93",
+        "acento": "#A38ACF"
+      }
+    },
+    {
+      "id": "caramelo-arandano",
+      "nombre": "Caramelo arándano",
+      "familia": "Caramelo",
+      "patron": "confeti",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#261F38",
+        "superficie": "#423151",
+        "texto": "#FFF9FF",
+        "principal": "#C993D2",
+        "secundario": "#8EBCE3",
+        "acento": "#F1B785"
+      }
+    },
+    {
+      "id": "arcade-nocturno",
+      "nombre": "Arcade nocturno",
+      "familia": "Arcade",
+      "patron": "pixeles",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#111220",
+        "superficie": "#292843",
+        "texto": "#F7F3FE",
+        "principal": "#D887FB",
+        "secundario": "#5BD9CF",
+        "acento": "#F2B65E"
+      }
+    },
+    {
+      "id": "arcade-neon",
+      "nombre": "Arcade neón",
+      "familia": "Arcade",
+      "patron": "pixeles",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#0C1629",
+        "superficie": "#202E4D",
+        "texto": "#F0FCFF",
+        "principal": "#4FE1C8",
+        "secundario": "#76A3FF",
+        "acento": "#FF8FBD"
+      }
+    },
+    {
+      "id": "arcade-retro",
+      "nombre": "Arcade retro",
+      "familia": "Arcade",
+      "patron": "pixeles",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#F8EBD4",
+        "superficie": "#FFF7E7",
+        "texto": "#493C35",
+        "principal": "#B77C65",
+        "secundario": "#5D8F9C",
+        "acento": "#C49C55"
+      }
+    },
+    {
+      "id": "arcade-indigo",
+      "nombre": "Arcade índigo",
+      "familia": "Arcade",
+      "patron": "pixeles",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#1C1B42",
+        "superficie": "#322F60",
+        "texto": "#FBF5FF",
+        "principal": "#B3A2FF",
+        "secundario": "#74E1B4",
+        "acento": "#F4AD6C"
+      }
+    },
+    {
+      "id": "arcade-ciruela",
+      "nombre": "Arcade ciruela",
+      "familia": "Arcade",
+      "patron": "pixeles",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#2B1D30",
+        "superficie": "#493348",
+        "texto": "#FFF4FB",
+        "principal": "#DC8FB4",
+        "secundario": "#8EC2C0",
+        "acento": "#F1BD77"
+      }
+    },
+    {
+      "id": "desierto-dorado",
+      "nombre": "Desierto dorado",
+      "familia": "Desierto",
+      "patron": "dunas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#F8EBD9",
+        "superficie": "#FFF8EF",
+        "texto": "#46382B",
+        "principal": "#B7864C",
+        "secundario": "#CAA66D",
+        "acento": "#5A9EA3"
+      }
+    },
+    {
+      "id": "desierto-rojo",
+      "nombre": "Desierto rojo",
+      "familia": "Desierto",
+      "patron": "dunas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#2E211E",
+        "superficie": "#47332D",
+        "texto": "#FFF4E9",
+        "principal": "#CF8C65",
+        "secundario": "#D7AF79",
+        "acento": "#9DB9A6"
+      }
+    },
+    {
+      "id": "desierto-salvia",
+      "nombre": "Desierto salvia",
+      "familia": "Desierto",
+      "patron": "dunas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#F2F0E5",
+        "superficie": "#FCFBF3",
+        "texto": "#3C4638",
+        "principal": "#829A6B",
+        "secundario": "#C7AA75",
+        "acento": "#B67A66"
+      }
+    },
+    {
+      "id": "desierto-lunar",
+      "nombre": "Desierto lunar",
+      "familia": "Desierto",
+      "patron": "dunas",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#24272E",
+        "superficie": "#383D46",
+        "texto": "#F4F2EC",
+        "principal": "#BEA88B",
+        "secundario": "#91AAB5",
+        "acento": "#E4B879"
+      }
+    },
+    {
+      "id": "desierto-claro",
+      "nombre": "Desierto claro",
+      "familia": "Desierto",
+      "patron": "dunas",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#FAF1E9",
+        "superficie": "#FFFFFF",
+        "texto": "#4A3B3B",
+        "principal": "#C08E75",
+        "secundario": "#8B9EA2",
+        "acento": "#C5A563"
+      }
+    },
+    {
+      "id": "jardin-lavanda",
+      "nombre": "Jardín lavanda",
+      "familia": "Jardín",
+      "patron": "flores",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#F4EFFB",
+        "superficie": "#FFFCFF",
+        "texto": "#413658",
+        "principal": "#937AB9",
+        "secundario": "#8DB19B",
+        "acento": "#D4A36D"
+      }
+    },
+    {
+      "id": "jardin-florido",
+      "nombre": "Jardín florido",
+      "familia": "Jardín",
+      "patron": "flores",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#FFF3F7",
+        "superficie": "#FFFFFF",
+        "texto": "#4B3A45",
+        "principal": "#BD7797",
+        "secundario": "#79A48D",
+        "acento": "#E6AD72"
+      }
+    },
+    {
+      "id": "jardin-rocio",
+      "nombre": "Jardín rocío",
+      "familia": "Jardín",
+      "patron": "flores",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#EBFAF5",
+        "superficie": "#FFFFFF",
+        "texto": "#28504D",
+        "principal": "#4F9B96",
+        "secundario": "#9EBB8D",
+        "acento": "#C68F87"
+      }
+    },
+    {
+      "id": "jardin-crepusculo",
+      "nombre": "Jardín crepúsculo",
+      "familia": "Jardín",
+      "patron": "flores",
+      "modo": "oscuro",
+      "colores": {
+        "fondo": "#22213A",
+        "superficie": "#373453",
+        "texto": "#F9F5FD",
+        "principal": "#A9A0DB",
+        "secundario": "#91B7A5",
+        "acento": "#E3A5B0"
+      }
+    },
+    {
+      "id": "jardin-soleado",
+      "nombre": "Jardín soleado",
+      "familia": "Jardín",
+      "patron": "flores",
+      "modo": "claro",
+      "colores": {
+        "fondo": "#F9F7E9",
+        "superficie": "#FFFFFF",
+        "texto": "#424838",
+        "principal": "#A0A667",
+        "secundario": "#80A8A1",
+        "acento": "#D5A270"
+      }
+    }
+  ]
+}

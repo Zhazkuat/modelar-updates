@@ -1,3 +1,37 @@
+# MODELAR — v4.0.22 · F4 Visuales · Canal oficial (EVALUACIÓN)
+
+**Publicación autorizada por el usuario:** 28 de noviembre de 2026. **Estado: evaluación, no estable.** La nueva versión se anuncia en `release.json` **solo después** de publicar y verificar íntegramente el HTML y el paquete.
+
+Esta es una **ACTUALIZACIÓN** de la v4.0.21.20, no una migración. Preserva `Modelar_proyecto.modelar.json`, los formatos de escenas, Biblioteca, Jugar, el editor y el sistema de recuperación.
+
+## Descargar y actualizar
+
+- [Aplicación v4.0.22 — Modelar.html](Modelar.html)
+- [ZIP de actualización compatible con el instalador](paquetes/Modelar_v4_0_22_F4_VISUALES.zip)
+- [Versión anterior v4.0.21.20 para reversión](versiones/Modelar_v4_0_21_20.html)
+- [Canal oficial release.json](release.json)
+- [Notas y criterios de F4](F4/README_F4.md)
+- [Pruebas automatizadas F4](.github/workflows/f4-visuales.yml)
+
+Desde una instalación existente: **Herramientas → Actualizaciones → Buscar nueva versión**. Confirma que aparezca `4.0.22` y `evaluacion`. Realiza respaldo del HTML y proyecto, acepta instalar y autoriza la carpeta. Si no puede arrancar, usa **Instalación y reparación → Recuperar versión anterior**. El instalador no sustituye el proyecto personal.
+
+## F4 · Experiencia Visual
+
+- 50 paletas / 300 códigos hex originales, 10 familias y patrones propios.
+- Inicio → Ajustes → Visuales con galería visual, vista previa instantánea y confirmación **Aplicar**.
+- Variantes Día/Noche por tema, automatización por horario local en modo Automático y elección manual fijada.
+- Personalización de fondo, texto y seis roles; contraste verificado para aplicación.
+- Brillos y color coherentes en controles, ventanas y galería. Los materiales 3D no se recolorean.
+- Persistencia independiente en navegador y en `Modelar_apariencia.json` dentro de carpeta madre autorizada; sin tocar `Modelar_proyecto.modelar.json`.
+
+## Calidad y limitaciones
+
+Pruebas F4 de contrato y navegador Chromium aprobadas. Pruebas de regresión F3 de galería ejecutadas en Linux/Windows; la comprobación del paquete histórico F3 se separa del HTML actual. Permanece **pendiente** la aceptación integral en Windows con permisos físicos de carpeta, Rapier/terrenos y proyectos reales; se mantiene el estado evaluación. No se declara F4 cerrada ni se sustituye automáticamente el archivo sin permiso.
+
+---
+
+## Historial F3 anterior (conservado)
+
 # MODELAR — Canal oficial de actualizaciones
 
 **Versión anunciada:** **v4.0.21.20 — F3 Galería de Escenas**. **Estado: evaluación (no estable)**.

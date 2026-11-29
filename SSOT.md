@@ -1,3 +1,23 @@
+# SSOT — MODELAR v4.0.22 · F4 Visuales · EVALUACIÓN
+
+**Único ejecutable:** `Modelar.html`. **Versión anterior:** 4.0.21.20. **Autoridad del proyecto:** `Modelar_proyecto.modelar.json` en carpeta madre, sin migración y sin cambios de esquema. **Autoridad visual:** `window.ModelarF4` y `localStorage:modelar.visual.settings.v1`, sincronizable en `Modelar_apariencia.json` con permiso.
+
+## Autoridad de apariencia
+
+- Paletas originales de seis roles: fondo, superficie, texto, principal, secundario y acento; 50 ids y 300 códigos exactos, variantes Día/Noche derivadas.
+- `ModelarF4.open()` inicia un borrador; cambios se previsualizan globalmente y **no** se guardan antes de Aplicar. Cancelar revierte.
+- Automático: Día 07:00-18:59, Noche 19:00-06:59 hora local. La selección manual de paleta fija la variante visible hasta reactivar Automático.
+- Solo la identidad visual de la interfaz adopta los tokens; colores y materiales de objetos 3D NO se alteran.
+- No se modifica el archivo principal de proyecto. La escritura de preferencias en carpeta madre es independiente, requiere permisos y confirma lectura del mismo texto.
+
+## Publicación
+
+F4 se publica solo como evaluación con pruebas F4 Chromium Linux. Permisos físicos reales de carpeta en Windows, Rapier y regresión completa están pendientes. Conservar `versiones/Modelar_v4_0_21_20.html` para reversión.
+
+---
+
+## SSOT histórica F3 (conservada)
+
 # SSOT — MODELAR v4.0.21.20 · F3 ACEPTADA · PUBLICACIÓN PENDIENTE
 
 **Ejecutable único:** `Modelar.html`. **Base:** v4.0.21.19. **Modelo de datos:** sin migración. **Autoridad física:** `Modelar_proyecto.modelar.json` dentro de carpeta madre; IndexedDB es recuperación.

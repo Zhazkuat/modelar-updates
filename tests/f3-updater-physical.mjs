@@ -10,6 +10,8 @@ import {TextEncoder} from 'node:util';
 // Ejecuta exactamente el controlador que instala/restaura el archivo Modelar.html.
 // El JSON de proyecto se coloca como centinela dentro de una carpeta temporal real.
 const source=readFileSync('Modelar.html','utf8');
+const currentVersion=source.match(/<meta name="modelar-build" content="([^"]+)"/)?.[1];
+assert(currentVersion,'Falta número de versión en HTML actual');
 const script=source.match(/<script id="modelarIndependentInstaller">([\s\S]*?)<\/script>/)?.[1];
 assert(script,'Instalador independiente ausente');
 const oldHtml='<!DOCTYPE html><html><head><meta name="modelar-build" content="4.0.21.19"></head><body>MODELAR anterior</body></html>';
@@ -57,14 +59,14 @@ function node(id){if(!nodes.has(id)){const listeners={};nodes.set(id,{
  showModal(){this.open=true},close(){this.open=false},
  click(){listeners.click?.()},
  });}return nodes.get(id)}
-const dom={getElementById:node,querySelector(selector){if(selector==='meta[name="modelar-build"]')return {content:'4.0.21.20'};return null},body:{classList:{add(){},remove(){}}}};
+const dom={getElementById:node,querySelector(selector){if(selector==='meta[name="modelar-build"]')return {content:currentVersion};return null},body:{classList:{add(){},remove(){}}}};
 const loc={protocol:'file:',pathname:'/'+dir.name+'/Modelar.html'};
 const window={};
 const context={window,document:dom,location:loc,Blob,TextEncoder,crypto:webcrypto,console,setTimeout,clearTimeout};
 vm.runInNewContext(script,vm.createContext(context),{filename:'modelarIndependentInstaller'});
 const api=window.ModelarRecovery;
 assert(api?.install&&api?.rollback&&api?.finalizePending&&api?.validate,'API de recuperación incompleta');
-const candidate={html:newHtml,version:'4.0.21.20',hash:await sha(newHtml)};
+const candidate={html:newHtml,version:currentVersion,hash:await sha(newHtml)};
 let count=0;
 function pass(name){count++;console.log('PASS F3-UPD-'+String(count).padStart(2,'0')+' '+name)}
 async function invariant(){
@@ -74,10 +76,10 @@ async function invariant(){
 try{
  // Debe escribir respaldo ANTES de instalar; conservar marcador hasta arranque certificado.
  const first=await api.install({directory:dir,candidate});
- assert.equal(first.pending,true);assert.equal(first.version,'4.0.21.20');
+ assert.equal(first.pending,true);assert.equal(first.version,currentVersion);
  assert.equal(await readFile(newFile,'utf8'),newHtml);
  assert.equal(await readFile(join(dirPath,'.modelar-update-rollback.html'),'utf8'),oldHtml);
- assert((await api.readPending(dir)).version==='4.0.21.20');
+ assert((await api.readPending(dir)).version===currentVersion);
  await invariant();pass('Instalación escribe HTML y conserva respaldo y marcador');
  // Instalación pendiente bloquea otra instalación.
  await assert.rejects(()=>api.install({directory:dir,candidate}),/pendiente/);
