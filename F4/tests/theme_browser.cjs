@@ -21,7 +21,8 @@ const {chromium}=require('playwright');
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.f4Theme),initial.theme,'cancelar debe revertir la vista previa');
   await page.evaluate(()=>{ModelarF4.open();document.querySelector('[data-f4-theme="arcade-neon"]').click();document.querySelector('[data-f4-mode="dia"]').click();});
   const preview=await page.evaluate(()=>({mode:document.documentElement.dataset.f4Mode,theme:document.documentElement.dataset.f4Theme,colors:ModelarF4.appliedColors}));
-  assert.equal(preview.mode,'noche','el tema aún aplicado no puede cambiar durante preview'); // API appliedColors siempre devuelve aplicado
+  assert.equal(preview.theme,'arcade-neon','vista previa del tema de arcade');
+  assert.equal(preview.mode,'dia','vista previa de la variante de día'); // appliedColors devuelve aplicado, no borrador
   await page.screenshot({path:'F4_visual_preview.png',fullPage:false});
   await page.evaluate(()=>document.getElementById('f4Apply').click());
   await page.waitForFunction(()=>!document.getElementById('modelarF4Dialog').open,{timeout:8000});
