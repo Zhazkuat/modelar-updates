@@ -1,0 +1,63 @@
+/* MODELAR F4 · capa cromática global. No modifica canvas WebGL ni materiales 3D. */
+html[data-f4-ready] {color-scheme:var(--f4-scheme);--f4-line:color-mix(in srgb,var(--f4-primary) 23%,var(--f4-surface));--f4-surface-tint:color-mix(in srgb,var(--f4-surface) 91%,var(--f4-primary));--f4-surface-high:color-mix(in srgb,var(--f4-surface) 85%,var(--f4-secondary));--f4-dim:color-mix(in srgb,var(--f4-text) 72%,var(--f4-bg));--f4-shadow:color-mix(in srgb,var(--f4-bg) 68%,transparent)}
+html[data-f4-ready] body{background:var(--f4-bg)!important;color:var(--f4-text)}
+html[data-f4-ready] :is(.app,.panel,#rightPanel,#leftPanel,#bottomToolPanel,.game-home,.game-card,.game-panel,.world-card,.tools-dialog,.tools-modal-header,#modelarRecoveryDialog,#helpDialog,#newDialog){color:var(--f4-text)}
+html[data-f4-ready] .app > header,html[data-f4-ready] .panel-header,html[data-f4-ready] .footer,html[data-f4-ready] footer,html[data-f4-ready] .mode-rail {background:var(--f4-surface)!important;border-color:var(--f4-line)!important;color:var(--f4-text)}
+html[data-f4-ready] :is(.panel,.section,#leftPanel,#rightPanel,.game-card,.world-card,.game-panel,.builder-card,.library-card,.tools-dialog,#toolsDialog,#helpDialog,#newDialog,#modelarRecoveryDialog,.update-modal,.modelar-release-channel,.modelar-offline-setup){background-color:var(--f4-surface)!important;border-color:var(--f4-line)!important;color:var(--f4-text)!important}
+html[data-f4-ready] :is(.panel,.tools-dialog,#toolsDialog,#modelarRecoveryDialog,#helpDialog,#newDialog) :is(h1,h2,h3,h4,p,label,small,summary){color:var(--f4-text)}
+html[data-f4-ready] :is(.panel,.tools-dialog,#toolsDialog,#modelarHomeScreen,#modelarSceneGallery) :is(.tips,.hint,.quiet,.kicker,.dialog-eyebrow,.panel-header p){color:var(--f4-dim)!important}
+html[data-f4-ready] :is(.btn,.tool-strip,.view-strip .btn,.tools-primary-btn,.tools-secondary-btn,.mode-rail button,.modelar-transform-tabs button,.f3-gallery-nav button,.f3-card-menu button,.f3-card-actions button,.cassette-minor-btn){background:var(--f4-surface-tint)!important;border-color:var(--f4-line)!important;color:var(--f4-text)!important}
+html[data-f4-ready] :is(.btn,.tools-primary-btn,.modelar-transform-tabs button,.f3-gallery-nav button):hover:not(:disabled){background:var(--f4-surface-high)!important;border-color:var(--f4-primary)!important}
+html[data-f4-ready] :is(.btn.primary,.f3-gallery-nav .f3-home,.f3-enter,.modelar-transform-tabs button.active,.tool.active,.tools-primary-btn.active){background:var(--f4-primary)!important;color:var(--f4-on-primary)!important;border-color:var(--f4-primary)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--f4-primary) 45%,transparent),0 0 18px color-mix(in srgb,var(--f4-primary) 25%,transparent)!important}
+html[data-f4-ready] :is(.panel,.tools-dialog,#toolsDialog,#modelarRecoveryDialog) :is(input:not([type=color]):not([type=checkbox]):not([type=radio]),select,textarea),html[data-f4-ready] .text-input{background:var(--f4-bg)!important;color:var(--f4-text)!important;border-color:var(--f4-line)!important}
+html[data-f4-ready] :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--f4-primary)!important;outline-offset:2px}
+html[data-f4-ready] #modelarHomeScreen,html[data-f4-ready] #modelarSceneGallery{background:radial-gradient(ellipse at 13% 10%,color-mix(in srgb,var(--f4-primary) 19%,transparent),transparent 43%),radial-gradient(ellipse at 89% 88%,color-mix(in srgb,var(--f4-secondary) 20%,transparent),transparent 46%),var(--f4-bg)!important;color:var(--f4-text)!important}
+html[data-f4-ready] #modelarHomeScreen::before{background-image:var(--f4-pattern-image)!important;background-size:var(--f4-pattern-size,76px 76px)!important;opacity:var(--f4-pattern-opacity,.19)!important}
+html[data-f4-ready] .modelar-home-light-a{background:var(--f4-primary)!important}
+html[data-f4-ready] .modelar-home-light-b{background:var(--f4-secondary)!important}
+html[data-f4-ready] .modelar-home-orbit{border-color:var(--f4-line)!important}
+html[data-f4-ready] .modelar-home-head,html[data-f4-ready] .modelar-home-hero h1,html[data-f4-ready] .f3-gallery-head h1{color:var(--f4-text)!important}
+html[data-f4-ready] .modelar-home-hero h1 em{background:linear-gradient(105deg,var(--f4-primary),var(--f4-secondary),var(--f4-accent));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html[data-f4-ready] :is(.modelar-home-hero p,.modelar-home-card small,.modelar-home-news p,.modelar-home-status,.f3-gallery-head p,.f3-gallery-status,.f3-card-desc span){color:var(--f4-dim)!important}
+html[data-f4-ready] :is(.modelar-home-kicker,.f3-gallery-head small){color:var(--f4-primary)!important}
+html[data-f4-ready] .modelar-home-card,html[data-f4-ready] .f3-card,html[data-f4-ready] .game-cassette,html[data-f4-ready] .game-create-tile{background:linear-gradient(146deg,color-mix(in srgb,var(--f4-surface) 79%,var(--f4-primary)),color-mix(in srgb,var(--f4-surface) 90%,var(--f4-bg)))!important;color:var(--f4-text)!important;border:1px solid var(--f4-line)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--f4-text) 13%,transparent),0 13px 28px var(--f4-shadow)!important}
+html[data-f4-ready] :is(.modelar-home-card:hover:not(:disabled),.f3-card.selected,.game-cassette:hover,.game-create-tile:hover){border-color:var(--f4-primary)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--f4-text) 15%,transparent),0 0 0 1px color-mix(in srgb,var(--f4-primary) 45%,transparent),0 0 26px color-mix(in srgb,var(--f4-primary) 20%,transparent),0 16px 36px var(--f4-shadow)!important}
+html[data-f4-ready] .modelar-home-card-icon,html[data-f4-ready] .modelar-home-brand-mark,html[data-f4-ready] .mark{background:linear-gradient(145deg,color-mix(in srgb,var(--f4-primary) 23%,var(--f4-surface)),color-mix(in srgb,var(--f4-secondary) 16%,var(--f4-surface)))!important;color:var(--f4-primary)!important;border-color:var(--f4-line)!important}
+html[data-f4-ready] .modelar-home-news,html[data-f4-ready] .modelar-home-version,html[data-f4-ready] .f3-card-menu{background:var(--f4-surface-tint)!important;color:var(--f4-text)!important;border-color:var(--f4-line)!important}
+html[data-f4-ready] :is(.f3-preview,.f3-create-art){background:linear-gradient(145deg,var(--f4-surface-high),var(--f4-bg))!important}
+html[data-f4-ready] :is(.tool-strip,.viewport-top .view-strip,.dialog-actions,.update-modal-actions){border-color:var(--f4-line)!important}
+html[data-f4-ready] :is(.modelar-home-news time,.modelar-home-version,.f3-card-kind){color:var(--f4-text)!important}
+html[data-f4-ready] :is(.cassette-page,.game-home,.modelar-home-content){color:var(--f4-text)}
+html[data-f4-ready] #modelarF4Dialog{max-width:1000px;width:min(960px,calc(100vw - 28px));max-height:min(92dvh,900px);padding:0;border:1px solid var(--f4-line);border-radius:23px;background:var(--f4-bg);color:var(--f4-text);box-shadow:0 28px 85px var(--f4-shadow);overflow:hidden}
+html[data-f4-ready] #modelarF4Dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(8px)}
+#modelarF4Dialog[open]{display:flex;flex-direction:column}
+.f4-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:22px 25px;border-bottom:1px solid var(--f4-line);background:linear-gradient(125deg,var(--f4-surface-high),var(--f4-surface))}
+.f4-head h2{font-size:clamp(20px,3vw,29px);margin:4px 0 5px}.f4-head p{color:var(--f4-dim);font-size:12px;margin:0}.f4-kicker{font-weight:800;font-size:10px;letter-spacing:.15em;color:var(--f4-primary)}
+.f4-close{flex:none;border:1px solid var(--f4-line);background:var(--f4-surface);color:var(--f4-text);border-radius:10px;padding:9px 12px}
+.f4-content{overflow:auto;padding:20px 24px 24px;display:grid;gap:17px}
+.f4-mode-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.f4-mode-row strong{font-size:12px;margin-right:auto}.f4-mode-row button,.f4-family-tabs button,.f4-footer button,.f4-sync-buttons button{border:1px solid var(--f4-line);border-radius:11px;background:var(--f4-surface);color:var(--f4-text);padding:9px 13px;font-weight:750}
+.f4-mode-row button[aria-pressed=true],.f4-family-tabs button[aria-pressed=true]{background:var(--f4-primary)!important;color:var(--f4-on-primary)!important;border-color:var(--f4-primary)}
+.f4-family-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.f4-family-tabs button{font-size:11px;padding:8px 10px}
+.f4-theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr));gap:12px}
+.f4-theme-choice{position:relative;display:flex;flex-direction:column;gap:8px;padding:9px;text-align:left;border:1px solid var(--f4-line);border-radius:16px;background:var(--f4-surface);color:var(--f4-text);min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s}
+.f4-theme-choice:hover{border-color:var(--f4-primary);transform:translateY(-2px)}
+.f4-theme-choice[aria-pressed=true]{border:2px solid var(--f4-primary);padding:8px;box-shadow:0 0 0 2px color-mix(in srgb,var(--f4-primary) 24%,transparent),0 0 18px color-mix(in srgb,var(--f4-primary) 21%,transparent)}
+.f4-theme-art{height:85px;border-radius:10px;position:relative;display:flex;align-items:flex-end;gap:4px;padding:8px;overflow:hidden;border:1px solid color-mix(in srgb,var(--f4-mini-text) 13%,transparent);background:radial-gradient(circle at 78% 22%,color-mix(in srgb,var(--f4-mini-secondary) 25%,transparent),transparent 55%),var(--f4-mini-bg);color:var(--f4-mini-text)}
+.f4-theme-art::before{content:"";position:absolute;inset:0;background-image:var(--f4-mini-pattern);background-size:var(--f4-mini-size,45px 45px);opacity:.3;pointer-events:none}
+.f4-theme-art i{position:relative;display:block;flex:1;border-radius:5px 5px 3px 3px;height:39%;background:var(--f4-mini-primary);box-shadow:0 0 12px color-mix(in srgb,var(--f4-mini-primary) 23%,transparent)}
+.f4-theme-art i:nth-child(2){height:72%;background:var(--f4-mini-secondary)}.f4-theme-art i:nth-child(3){height:51%;background:var(--f4-mini-accent)}
+.f4-theme-choice strong{font-size:12px}.f4-theme-choice small{font-size:10px;color:var(--f4-dim)}
+.f4-color-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.f4-color-controls label{display:flex;gap:8px;align-items:center;min-width:0;font-size:11px;border:1px solid var(--f4-line);border-radius:10px;padding:7px 9px;background:var(--f4-surface)}
+.f4-color-controls input{border:0;background:transparent;width:40px;height:32px;flex-shrink:0;padding:0;cursor:pointer}
+.f4-color-controls span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f4-sync{padding:12px;border:1px solid var(--f4-line);background:var(--f4-surface);border-radius:13px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.f4-sync p{margin:4px 0 0;font-size:11px;color:var(--f4-dim)}
+.f4-sync-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.f4-footer{padding:15px 23px;border-top:1px solid var(--f4-line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;background:var(--f4-surface)}
+.f4-footer p{font-size:11px;color:var(--f4-dim);margin:0;flex:1;min-width:150px}
+.f4-footer .f4-apply{background:var(--f4-primary);color:var(--f4-on-primary);border-color:var(--f4-primary)}
+@media(max-width:650px){.f4-head{padding:17px}.f4-content{padding:14px}.f4-color-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.f4-footer{padding:12px}}
+@media(prefers-reduced-motion:reduce){#modelarF4Dialog *,#modelarF4Dialog *::before,#modelarHomeScreen::before{animation:none!important;transition:none!important}}
