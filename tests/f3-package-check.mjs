@@ -4,10 +4,8 @@ import {createHash} from 'node:crypto';
 const path='paquetes/Modelar_v4_0_21_20_F3.zip';
 const bytes=readFileSync(path);
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const repoHtml=readFileSync('Modelar.html');
 const repoManifest=JSON.parse(readFileSync('paquetes/F3_v4_0_21_20_manifest.json','utf8'));
 assert.equal(sha(bytes),repoManifest.sha256ZIP);
-assert.equal(sha(repoHtml),repoManifest.sha256HTML);
 assert.equal(bytes.length,repoManifest.bytesZIP);
 const archives=new Map();
 let pos=0;
@@ -25,7 +23,7 @@ while(pos+30<=bytes.length&&bytes.readUInt32LE(pos)===0x04034b50){
 }
 assert(archives.size>=6,'ZIP no tiene los artefactos mínimos');
 assert(!archives.has('Modelar_proyecto.modelar.json'),'El proyecto personal no debe ir en ZIP');
-assert.equal(sha(archives.get('Modelar.html')),sha(repoHtml),'HTML de ZIP != HTML actual');
+assert.equal(sha(archives.get('Modelar.html')),repoManifest.sha256HTML,'El ZIP F3 histórico no coincide con la huella histórica');
 const manifest=JSON.parse(archives.get('manifest.json').toString('utf8'));
 assert.equal(manifest.schema,'modelar-update-v1');
 assert.equal(manifest.type,'actualizacion');
