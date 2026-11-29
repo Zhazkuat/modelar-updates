@@ -2,18 +2,18 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.23",
-  "sha256HTML": "c6c23925f97ba99b26a11d794cd0eec4c35a468bfcc79a5b5d6c8546b608a158",
+  "version": "4.0.24",
+  "sha256HTML": "e52e1cb42f632249158046953f6c8bbdbecb0a9a50b83b06517633444c1696dd",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.23 — F5 Identidad visual y motor orbital (8/8). Publicación oficial en evaluación autorizada por el usuario el 29 de noviembre de 2026.",
-    "Símbolos SVG originales, expansión contextual, dependencias orbitales jerárquicas y estados universales de interacción gobernados por la autoridad funcional existente.",
-    "Adaptación a los 50 temas Día/Noche de F4 y motor visual adaptativo con perfiles Automático, Económico, Equilibrado y Ultra.",
-    "ZIP de actualización compatible: paquetes/Modelar_v4_0_23_F5_EVALUACION.zip; respaldo de reversión: versiones/Modelar_v4_0_22.html.",
-    "Verificación de paquete y sintaxis aprobada; pruebas F5.8: 62/62 estáticas, 36/36 DOM real sin motor 3D y 33/33 Chromium aislado.",
-    "Pendientes Windows físico, permisos de carpeta, Three.js/Rapier íntegros, proyectos reales, rendimiento y reversión nativa. Ninguno de los 20 criterios F5 está certificado extremo a extremo.",
-    "Requiere consentimiento para instalar. No es versión estable. Los archivos personales y el proyecto JSON no se distribuyen ni se sustituyen."
+    "MODELAR v4.0.24: fases entregadas F0, F1, F2, F3, F4 y F5 aprobadas por el usuario el 29 de noviembre de 2026.",
+    "Desarrollo, SSOT y Expediente presentan todas las fases implementadas como aprobadas, incluida F4 Visuales y F5 Motor Orbital; se elimina la tarjeta ficticia de una próxima fase pendiente.",
+    "Actualización correctiva de estado y documentación, sin cambios en el motor 3D, guardado, Biblioteca, proyectos ni seguridad del actualizador.",
+    "ZIP oficial compatible: paquetes/Modelar_v4_0_24_FASES_APROBADAS.zip. Respaldo para reversión: versiones/Modelar_v4_0_23.html.",
+    "Validación de sintaxis de 20 scripts y empaquetado en GitHub Actions aprobada; SHA-256 del HTML publicado verificado.",
+    "La aprobación del producto no certifica pruebas Windows físico, Three.js, Rapier, proyectos ni reversión real. La distribución sigue en evaluación técnica, no estable.",
+    "Requiere consentimiento para instalar; se preservan los proyectos personales. F6 y nuevas funciones aún no se consideran implementadas."
   ],
   "channel": "oficial"
 }
