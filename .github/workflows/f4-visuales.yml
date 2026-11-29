@@ -79,3 +79,69 @@ jobs:
           path: F4_visual_*.png
           if-no-files-found: ignore
           retention-days: 30
+
+  paquete-publicable:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/f4-visuales-4.0.22-evaluacion'
+    runs-on: ubuntu-24.04
+    needs: [contrato, navegador]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar ZIP compatible con Instalación y reparación
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from hashlib import sha256
+          from json import dumps
+          filename=Path('paquetes/Modelar_v4_0_22_F4_VISUALES.zip')
+          html=Path('Modelar.html').read_bytes()
+          def digest(data):return sha256(data).hexdigest()
+          if filename.exists():
+              try:
+                  with ZipFile(filename) as prior:
+                      if prior.testzip() is None and prior.read('Modelar.html')==html:
+                          print('El ZIP del build actual ya está publicado:', digest(filename.read_bytes()))
+                          raise SystemExit(0)
+              except (KeyError, ValueError):
+                  pass
+          files={
+              'Modelar.html':html,
+              'README.md':Path('README.md').read_bytes(),
+              'CAMBIOS.md':Path('CAMBIOS.md').read_bytes(),
+              'SSOT.md':Path('SSOT.md').read_bytes(),
+              'EXPEDIENTE.md':Path('EXPEDIENTE.md').read_bytes(),
+              'Modelar_50_Paletas_6_Colores.json':Path('F4/Modelar_50_Paletas_6_Colores.json').read_bytes(),
+              'README_F4.md':Path('F4/README_F4.md').read_bytes(),
+          }
+          manifest={'schema':'modelar-update-v1','app':'Modelar','type':'actualizacion',
+                    'version':'4.0.22','entrypoint':'Modelar.html',
+                    'sha256HTML':digest(html),'sha256Readme':digest(files['README.md']),
+                    'status':'evaluacion','sourceVersion':'4.0.21.20'}
+          files['manifest.json']=(dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()
+          filename.parent.mkdir(parents=True,exist_ok=True)
+          with ZipFile(filename,'w',compression=ZIP_DEFLATED,compresslevel=9) as archive:
+              for name,data in files.items():archive.writestr(name,data)
+          with ZipFile(filename) as zip:
+              assert zip.testzip() is None
+              assert zip.read('Modelar.html')==html
+              assert zip.read('README.md')==files['README.md']
+              assert all('Modelar_proyecto.modelar.json' not in n for n in zip.namelist())
+              loaded=__import__('json').loads(zip.read('manifest.json'))
+              assert loaded['sha256HTML']==digest(zip.read('Modelar.html'))
+              assert loaded['sha256Readme']==digest(zip.read('README.md'))
+              assert loaded['version']=='4.0.22'
+          print('HTML SHA256',digest(html),'ZIP SHA256',digest(filename.read_bytes()),'bytes',filename.stat().st_size)
+          PY
+      - name: Publicar ZIP en la rama de evaluación (sin activar feed oficial)
+        run: |
+          git config user.name "MODELAR CI"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paquetes/Modelar_v4_0_22_F4_VISUALES.zip
+          if git diff --cached --quiet; then
+            echo "ZIP ya coincide con la rama."
+          else
+            git commit -m "F4: incluir paquete ZIP verificado compatible con actualizador"
+            git push origin HEAD:refs/heads/f4-visuales-4.0.22-evaluacion
+          fi
