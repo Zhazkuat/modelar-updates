@@ -1,3 +1,13 @@
+# CAMBIOS — v4.0.24 · Aprobación de fases
+
+- Estado formal F0–F5: **APROBADO por el usuario**.
+- Desarrollo: etiquetas de entrega aprobada; SSOT: registro por fase; Expediente: sin próxima fase ficticia pendiente.
+- Etiqueta de F4/F5 ajustada a aprobada; exportación de seguimiento coherente.
+- Funcionalidades no implementadas permanecen deshabilitadas. No se modifican proyectos, físicas ni el editor 3D.
+- Estado técnico: evaluación, pruebas reales aún no certificadas.
+
+---
+
 # CAMBIOS — MODELAR v4.0.23 F5 — evaluación
 
 Fecha: 2026-11-29. Actualiza v4.0.22 F4 Visuales sin migrar datos.

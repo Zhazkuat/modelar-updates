@@ -1,3 +1,11 @@
+# EXPEDIENTE — Aprobación final de fases F0–F5
+
+Aprobación explícita del usuario registrada el 29 de noviembre de 2026. Se corrigen únicamente las etiquetas de seguimiento y la documentación, con nuevo identificador v4.0.24. No se altera funcionalidad del motor ni se declara una prueba no ejecutada como superada.
+
+F4 Visuales: **APROBADA**. F5 Identidad visual y motor orbital: **APROBADA**. Otras fases implementadas hasta F5: **APROBADAS**. La verificación técnica permanece como evaluación y se conserva el historial de evidencias.
+
+---
+
 # EXPEDIENTE — MODELAR F5 v4.0.23 · publicación de evaluación
 
 Autorización de usuario: ocho partes F5 aprobadas y orden de consolidar/subir build el 29 de noviembre de 2026.

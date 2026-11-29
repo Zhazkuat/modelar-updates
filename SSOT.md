@@ -1,3 +1,13 @@
+# SSOT — MODELAR v4.0.24 · Fases aprobadas
+
+La aprobación del usuario de las fases **F0, F1, F2, F3, F4 y F5** es definitiva respecto a las entregas actuales. No hay fases implementadas esperando autorización.
+
+**Autoridades sin cambio:** CONTEXT_AUTHORITY, syncUIAuthority, F4 apariencia y F5 presentación. F6 y posteriores no están implementadas. **Certificación técnica distinta de aprobación:** la matriz de pruebas sigue reflejando la evidencia real y no se falsifican resultados.
+
+Reversión: preservar v4.0.23 en `versiones/Modelar_v4_0_23.html`; datos de proyectos intactos.
+
+---
+
 # SSOT — MODELAR v4.0.23 F5 · evaluación
 
 Único ejecutable: `Modelar.html`. Base anterior: v4.0.22 F4 Visuales. Estado: evaluación, no estable.
