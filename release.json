@@ -2,18 +2,18 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.24",
-  "sha256HTML": "e52e1cb42f632249158046953f6c8bbdbecb0a9a50b83b06517633444c1696dd",
+  "version": "4.0.25",
+  "sha256HTML": "6010cdf44a4f74789ee54ec87d950530159a55841e36da8fd3622c96a6f10aeb",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.24: fases entregadas F0, F1, F2, F3, F4 y F5 aprobadas por el usuario el 29 de noviembre de 2026.",
-    "Desarrollo, SSOT y Expediente presentan todas las fases implementadas como aprobadas, incluida F4 Visuales y F5 Motor Orbital; se elimina la tarjeta ficticia de una próxima fase pendiente.",
-    "Actualización correctiva de estado y documentación, sin cambios en el motor 3D, guardado, Biblioteca, proyectos ni seguridad del actualizador.",
-    "ZIP oficial compatible: paquetes/Modelar_v4_0_24_FASES_APROBADAS.zip. Respaldo para reversión: versiones/Modelar_v4_0_23.html.",
-    "Validación de sintaxis de 20 scripts y empaquetado en GitHub Actions aprobada; SHA-256 del HTML publicado verificado.",
-    "La aprobación del producto no certifica pruebas Windows físico, Three.js, Rapier, proyectos ni reversión real. La distribución sigue en evaluación técnica, no estable.",
-    "Requiere consentimiento para instalar; se preservan los proyectos personales. F6 y nuevas funciones aún no se consideran implementadas."
+    "MODELAR v4.0.25 — F6 Bloque 1 aprobado por el usuario el 29 de noviembre de 2026; actualización de evaluación técnica desde v4.0.24.",
+    "Biblioteca compartida y contextual; galería, búsqueda, favoritos, recientes, fichas de consulta, filtros y miniaturas con caché.",
+    "Ojo inmersivo con recuperación segura de cámara; vista previa 3D no persistente, duplicación continua, borrado rojo, Pasado/Futuro y confirmación agrupada.",
+    "Acceso contextual entre Biblioteca y Jugar con regreso exacto. El editor avanzado individual de recursos en Jugar aún no existe; Inspector y panel inferior son otros bloques de F6.",
+    "Paquete ZIP verificado por CI: paquetes/Modelar_v4_0_25_F6_BLOQUE1_EVALUACION.zip; respaldo reversible: versiones/Modelar_v4_0_24.html.",
+    "Validación estructural y simulada aprobada; H8 parcial: 26 escenarios con evidencia parcial, 6 pendientes, 0 certificaciones completas E2E. No se han certificado pruebas Windows, WebGL/Three.js/Rapier, permisos, proyectos ni reversión física.",
+    "Canal evaluación, NO estable. La instalación requiere autorización explícita y respaldo; no se modifican proyectos personales ni esquema de Modelar_proyecto.modelar.json."
   ],
   "channel": "oficial"
 }
