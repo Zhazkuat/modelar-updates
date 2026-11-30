@@ -3,7 +3,7 @@
   "state": "candidata-desarrollo-no-publicada",
   "sourceBaseCommit": "f6584c9d9f7faad89817f631da0eb42d2100357f",
   "sourceBaseBlob": "acdfb6820dce1ff6d0ab53bfd00466adb0236515",
-  "candidateBlob": "b49bc3f135ca53ff8e28ee35baf3fec8dcaaea87",
+  "candidateBlob": "dd73e704ba3acedaef46bb71b0ee45825f662456",
   "method": "V8 aislado: controlador real evaluado con dobles DOM, FileSystemAccess, IndexedDB y confirmaciones. NO prueba física Edge/Windows.",
   "tests": [
     {
@@ -58,5 +58,15 @@
   "realNativeFileSystemAccess": "NO_EJECUTADO",
   "realPhysicalRecovery": "NO_EJECUTADO",
   "manualExportVerification": "NO_EJECUTADO",
-  "publication": "PROHIBIDA_HASTA_F01C"
+  "publication": "PROHIBIDA_HASTA_F01C",
+  "postPatchChecks": {
+    "reason": "Se conserva protección en memoria hasta que el reinicio reconstruya el proyecto elegido.",
+    "allJavaScriptScriptsParse": 27,
+    "skippedNonJavascriptScripts": 2,
+    "uniqueHtmlIds": 758,
+    "duplicateIds": 0,
+    "f01AWriteGuardsPreserved": true,
+    "sourceEmbeddedMatches": true
+  },
+  "note": "Los diez escenarios aislados se ejecutaron sobre la primera integración 01B; la corrección posterior del bloqueo en RAM se comprobó por sintaxis y contratos estáticos. El ensayo dinámico completo de la última revisión debe repetirse antes de 01C."
 }
