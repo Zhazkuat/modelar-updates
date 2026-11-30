@@ -1,0 +1,21 @@
+{
+  "schema": "modelar-f01c-development-manifest-v1",
+  "branch": "desarrollo/fase01-carpeta-v4.0.27-01c",
+  "build": "4.0.27-F01C",
+  "state": "development-only",
+  "artifact": {
+    "path": "Modelar.html",
+    "gitBlobSha1": "634f9a84eba95c9f5b1775abd72753358c88bb0d",
+    "sha256": "7146736004a41d83f80ee185fdac492d2aefbd1166a1d442427a73a52340e1c2",
+    "byteContentSource": "GitHub fetch_blob; SHA-256 computed in V8 with verified SHA-256 implementation"
+  },
+  "base": {
+    "phase": "01B",
+    "gitBlobSha1": "dd73e704ba3acedaef46bb71b0ee45825f662456"
+  },
+  "testExecution": "F10/EJECUTAR_PRUEBAS_01C.cjs",
+  "preliminaryChecks": "F10/PRUEBAS_01C.json",
+  "officialChannelChanged": false,
+  "releaseJsonChanged": false,
+  "evidence": "Isolated simulation only. Not signed nor installation manifest. User data omitted."
+}
