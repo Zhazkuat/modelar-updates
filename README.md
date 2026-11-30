@@ -1,25 +1,47 @@
-# MODELAR v4.0.26 — Fase 8 (F8A–F8D) · Publicación de evaluación
+# MODELAR v4.0.27 — Correcciones 90% · Publicación de evaluación
 
-**Publicación autorizada por el usuario. Canal de EVALUACIÓN, NO estable.** Base oficial anterior: v4.0.25. No se han certificado las pruebas físicas P0 de Edge/Windows, motores Three.js/Rapier, carpeta madre y actualización real. No sustituir el entorno personal sin respaldo y consentimiento de instalación.
+**PUBLICADA EN CANAL OFICIAL DE EVALUACIÓN / NO ESTABLE.** Base exacta: v4.0.26 publicada por el canal oficial de `Zhazkuat/modelar-updates`.
 
-## Cambios incluidos
-- F8A: Manita y confirmación de colocación, cronología Deshacer/Rehacer, conservación de cámara/selección y ventanas.
-- F8A: Inicio, Biblioteca de consulta independiente, ventanas de Ayuda/Herramientas, controles de regreso y uso explícito de recursos.
-- F8B: cabecera y sistema solar F5 de cinco acciones, inspector de cuatro autoridades, Ajustes Visuales/Idioma/Preferencias, Pantalla completa en Preferencias.
-- F8C: catálogo de 80 iconos SVG originales y limpieza visual.
-- F8D: buzón de CARBEN únicamente tras resultado de actualización, caminata hasta el buzón y regreso; celebración condicionada a verificación del instalador.
+Esta actualización responde al informe de usuario de **90% de éxito** y a tres incidencias observadas tras instalar la build 4.0.26:
+1. Iconos de algunas herramientas pequeños, deformados o con animación defectuosa.
+2. Ayuda invasiva: solo debe estar en Ajustes; la tarjeta Ayuda de Inicio se convierte en Comunidad.
+3. Inicio no regresa desde una escena abierta.
 
-## Evidencia y límites
-- Paso 6: 23/23 suites aisladas; 27/27 scripts JavaScript válidos y 637 IDs únicos; 14/14 pruebas sintéticas de inmutabilidad/reversión del HTML en carpetas ficticias.
-- **Sin certificación nativa:** W01–W12 pendientes. La regresión simulada no valida WebGL completo ni permisos del sistema.
-- Se conserva sin cambios el formato de `Modelar_proyecto.modelar.json` y la Biblioteca compartida. El ZIP no incluye proyectos personales.
-- La versión v4.0.25 queda respaldada por historial Git y `versiones/Modelar_v4_0_25.html`. Reversión física pendiente de comprobar.
+## Cambios concretos
+- Iconos F8C: tamaños uniformes por contexto, proporciones SVG conservadas, separación texto-icono y prevención de iconos duplicados sobre F5; elimina flechas/X duplicadas.
+- Ayuda: un único acceso en **Inicio → Ajustes → Preferencias → Abrir Ayuda**, cierre con regreso a Ajustes. Eliminados los accesos operativos de Inicio y Herramientas.
+- Comunidad: conserva la posición anterior de Ayuda en Inicio. Está deshabilitada y se anuncia «en preparación»; no se inventó un servidor de comunidad.
+- Volver a Inicio: desde escena **sin cambios** no requiere nuevo guardado físico. Si hay cambios se intenta guardado físico; si falla o no hay carpeta, se ofrece un diálogo de consentimiento para crear y verificar DOS copias en IndexedDB (copia operativa y rescate). El usuario puede cancelar y permanecer en la escena. La copia de navegador no se considera guardado físico y **no borra** la indicación de sincronización pendiente.
 
-## Actualización
-- Canal: `https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/release.json`.
-- El feed anunciará v4.0.26 **únicamente después** de verificar la disponibilidad de `Modelar.html` y del ZIP oficial en GitHub.
-- Paquete instalable: `paquetes/Modelar_v4_0_26_FASE8_EVALUACION.zip` con `manifest.json` en raíz, esquema `modelar-update-v1`, hashes SHA-256 y código idéntico al HTML del canal.
-- Instalar mediante Herramientas → Actualizaciones, seleccionando el ZIP local o el feed, siempre tras aceptar el respaldo y los permisos. Reiniciar la aplicación y verificar la instalación antes de borrar respaldos.
-- En caso de error, no confirmar ni anunciar instalación completa; restaurar el respaldo y conservar los datos.
+## Fuentes de autoridad
+- `Modelar.html` es el único ejecutable. la versión anterior v4.0.26 se conserva en `versiones/Modelar_v4_0_26.html` para reversión.
+- `DESARROLLO/aplicar_correcciones_90.py`: reconstrucción de este candidato desde v4.0.26 con SHA verificado.
+- `DESARROLLO/PARCHE_CORRECCION_90.diff`: diferencias completas.
+- `INFORME_CORRECCION_90.md`: diagnóstico, riesgos y resultados.
+- `MANIFEST_LOCAL.json`: SHA-256 de los archivos y del candidato.
 
-Consulta `F8/INFORME_VALIDACION_INTEGRAL_PASO6.md`, `F8/MATRIZ_ESTADO_PASO6.md` y `F8/GUIA_PRUEBAS_EDGE_WINDOWS_PASO6.md` para pruebas pendientes y aceptación.
+## Qué NO se ha hecho
+- El paquete se publicó para el canal oficial de evaluación v4.0.27; la versión anterior v4.0.26 permanece disponible para reversión.
+- No se certificaron pruebas físicas del motor WebGL/Three.js, permisos de carpeta Windows, reversión real o instalación.
+- No se creó ni conectó una comunidad real; eso requiere diseño y autorización propia.
+- No se modificaron `Modelar_proyecto.modelar.json`, mundos, proyectos personales o esquemas de Biblioteca.
+
+## Pruebas físicas mínimas en Edge/Windows (proyectos desechables)
+1. Abrir escena de prueba **sin cambios**, pulsar Inicio: debe volver inmediatamente sin pedir carpeta nueva.
+2. Modificar un objeto sin carpeta conectada, pulsar Inicio: aparece decisión de recuperación. Elegir **Permanecer**, verificar objeto y escena aún activos.
+3. Pulsar Inicio otra vez, aceptar copia en navegador: debe llegar a Inicio, señalando **carpeta sin verificar**. Reabrir la escena y comprobar cambios.
+4. Repetir con una carpeta de prueba conectada: guardar y verificar físicamente antes de regresar. Negar permiso: nunca anunciar guardado físico sin su lectura.
+5. Inicio → Ajustes → Preferencias → Ayuda → Cerrar: regresar a Preferencias; Herramientas e Inicio carecen de acceso de Ayuda.
+6. Inicio muestra Comunidad «en preparación»; no envía datos ni abre enlaces.
+7. Inspeccionar Manita, rotación, XYZ, inspector, sistemas solares y Biblioteca con 390, 810, 1120 px y varios temas F4. Ningún icono debe estar duplicado, pequeño o deformado.
+8. Validar Deshacer/Rehacer, reversión y CARBEN sin cambios respecto a 4.0.26.
+
+**Precaución:** si se conserva una copia solo en el navegador, la recuperación depende de esa instalación/perfil. Reconectar y verificar la carpeta madre antes de reemplazar el HTML, limpiar datos del navegador o cambiar de dispositivo.
+
+## Canal e instalación
+
+- Canal oficial: https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/release.json
+- ZIP instalable: `paquetes/Modelar_v4_0_27_CORRECCION_90_EVALUACION.zip` con `manifest.json` (`modelar-update-v1`) en raíz.
+- Antes de sustituir el HTML, respaldar carpeta madre y proyectos; los permisos y la instalación física requieren autorización del usuario.
+- La clasificación es **evaluación**, no estabilidad certificada. Las pruebas E2E Windows/WebGL y reversión real continúan pendientes.
+- La aplicación no incorpora recursos personales ni migraciones de Biblioteca.

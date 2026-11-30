@@ -1,7 +1,7 @@
-# SSOT — MODELAR v4.0.26 · Fase 8 · evaluación publicada
+# SSOT MODELAR v4.0.27 — Corrección del 90%
 
-**Estado de producto:** F8A, F8B, F8C y F8D aprobadas para publicación por el usuario. **Estado técnico:** evaluación, no estable, 23/23 suites aisladas, Windows/Edge E2E pendiente. Base previa oficial v4.0.25 conservada.
+**Aprobación de publicación:** usuario autoriza incorporar el correctivo al actualizador oficial. **Estado técnico:** evaluación, no estable. Base v4.0.26 conservada para reversión.
 
-**Arquitectura:** un ejecutable `Modelar.html`. Autoridades `CONTEXT_AUTHORITY`, `syncUIAuthority`, F4 temas, F5 sistema solar, F6 Biblioteca/colocación/recuperación y F8 navegación. El nuevo diseño preserva Biblioteca única, datos personales, guardado, historial de objetos y canal con SHA-256. No se declara instalador físico validado.
+Único ejecutable `Modelar.html`; no se cambia esquema de proyectos ni Biblioteca compartida. Siguen siendo autoridades `CONTEXT_AUTHORITY`, `syncUIAuthority`, F4 apariencia, F5 orbital, F6 contextos y F9 navegación protegida. El retorno de escena sin cambios no exige guardar; con cambios solicita comprobación física o consentimiento para recuperación en navegador, sin anunciar falsamente respaldo físico. Ayuda únicamente en Ajustes → Preferencias; Comunidad sin servicio habilitado.
 
-**Pendientes P0 de certificación:** Manita, historial, navegación, guardado y reconexión reales, cinco respaldos y recuperación selectiva, Three.js/Rapier, CARBEN con instalación y reinicio, reversión física, motor 3D en Edge/Windows. Revisión en `F8/MATRIZ_ESTADO_PASO6.md`.
+**Pendientes:** regresiones físicas en Edge/Windows, WebGL/Three.js/Rapier, permisos de carpeta, recuperación tras reinicio y reversión efectiva.

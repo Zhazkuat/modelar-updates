@@ -1,7 +1,7 @@
-# EXPEDIENTE MODELAR v4.0.26 — Autorización de publicación de evaluación
+# EXPEDIENTE MODELAR v4.0.27 — Publicación de evaluación
 
-El usuario aprobó expresamente la publicación después de los pasos F8A–F8D y el Paso 6 de validación integral. Se conserva la distinción entre **aprobación de publicación** y **certificación técnica**: no se declara versión estable. W01–W12 permanecen pendientes en Edge/Windows; no se han ejecutado pruebas reales de WebGL/Rapier, actualización instalada y reiniciada ni reversión física. La aprobación autoriza publicar en el canal de evaluación con estas limitaciones explícitas.
+El usuario informó un 90% de éxito de v4.0.26 y solicitó tres correcciones: iconos/animaciones, Ayuda en Ajustes con Comunidad en Inicio, y regreso real desde la escena a Inicio. Tras la candidata correctiva, solicitó explícitamente incorporarla al actualizador oficial en cumplimiento de las reglas de MODELAR.
 
-Artefacto: único HTML v4.0.26 (SHA-256 registrado en manifest y release), ZIP `modelar-update-v1` verificado, documentos y respaldos. Modelo 3D opcional ofrecido al usuario antes de cierre; sin recurso añadido automáticamente. Archivo personal `Modelar_proyecto.modelar.json` no forma parte de la actualización.
+**Aprobación de publicación no es certificación estable.** Pruebas aisladas de código/DOM e integridad: ver `F9/INFORME_CORRECCION_90.md`. Pruebas físicas del motor y guardado/reconexión Windows aún pendientes. Ningún proyecto personal se incluye en el ZIP ni se altera el formato del archivo de proyectos.
 
-Secuencia de seguridad: subir primero artefactos; comprobar hashes de blob remoto; `release.json` por último; comprobar versión/dirección del feed; no afirmar instalación local. Respaldo v4.0.25 conservado en `versiones/Modelar_v4_0_25.html`.
+Secuencia exigida: publicar HTML, ZIP, documentación y respaldo v4.0.26; verificar huellas de archivos remotos; anunciar `release.json` v4.0.27 únicamente al final; verificar canal; ofrecer instalación local con consentimiento y copia de seguridad.
