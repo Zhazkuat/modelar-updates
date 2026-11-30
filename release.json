@@ -2,18 +2,22 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.25",
-  "sha256HTML": "6010cdf44a4f74789ee54ec87d950530159a55841e36da8fd3622c96a6f10aeb",
+  "version": "4.0.26",
+  "sha256HTML": "5af501d7f271692a63a098d1c9be56a9ed401b7ed207c80cd1b3d86255b80260",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.25 — F6 Bloque 1 aprobado por el usuario el 29 de noviembre de 2026; actualización de evaluación técnica desde v4.0.24.",
-    "Biblioteca compartida y contextual; galería, búsqueda, favoritos, recientes, fichas de consulta, filtros y miniaturas con caché.",
-    "Ojo inmersivo con recuperación segura de cámara; vista previa 3D no persistente, duplicación continua, borrado rojo, Pasado/Futuro y confirmación agrupada.",
-    "Acceso contextual entre Biblioteca y Jugar con regreso exacto. El editor avanzado individual de recursos en Jugar aún no existe; Inspector y panel inferior son otros bloques de F6.",
-    "Paquete ZIP verificado por CI: paquetes/Modelar_v4_0_25_F6_BLOQUE1_EVALUACION.zip; respaldo reversible: versiones/Modelar_v4_0_24.html.",
-    "Validación estructural y simulada aprobada; H8 parcial: 26 escenarios con evidencia parcial, 6 pendientes, 0 certificaciones completas E2E. No se han certificado pruebas Windows, WebGL/Three.js/Rapier, permisos, proyectos ni reversión física.",
-    "Canal evaluación, NO estable. La instalación requiere autorización explícita y respaldo; no se modifican proyectos personales ni esquema de Modelar_proyecto.modelar.json."
+    "MODELAR v4.0.26 — Fase 8 (F8A–F8D) aprobada para publicación por el usuario. Canal EVALUACIÓN, no estable.",
+    "F8A: Manita sin saltos, confirmación de colocación e historial Deshacer/Rehacer sin desmontar el editor; ventanas, Inicio y Biblioteca de consulta independiente.",
+    "F8B: cabecera reorganizada, sistema solar F5 de cinco acciones, Inspector de cuatro iconos y Ajustes con Pantalla completa en Preferencias.",
+    "F8C: catálogo de 80 iconos SVG originales integrados al único HTML.",
+    "F8D: CARBEN muestra el buzón solo al detectar una actualización; se acerca, interactúa, se aleja y vuelve a caminar. Celebra únicamente tras instalación verificada.",
+    "Validación automatizada: 23/23 suites aisladas y 14/14 pruebas sintéticas de inmutabilidad/reversión; 27 scripts JS y 637 IDs sin duplicados.",
+    "Pruebas P0 reales en Edge/Windows, Three.js/Rapier/WebGL, carpeta madre, instalación, recuperación y reversión física NO certificadas. Proceder con respaldo y consentimiento.",
+    "ZIP verificable: paquetes/Modelar_v4_0_26_FASE8_EVALUACION.zip; respaldo anterior: versiones/Modelar_v4_0_25.html. No modifica proyectos personales ni la Biblioteca compartida."
   ],
-  "channel": "oficial"
+  "channel": "oficial",
+  "packageUrl": "paquetes/Modelar_v4_0_26_FASE8_EVALUACION.zip",
+  "sha256ZIP": "a5df57905950ce333eb8126bdfc80995d6454b0e851493b47c1f7c44b739d4b8",
+  "sourceVersion": "4.0.25"
 }
