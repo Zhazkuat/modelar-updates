@@ -50,3 +50,7 @@ Esta actualización responde al informe de usuario de **90% de éxito** y a tres
 ## Fase 01 / Rama de desarrollo (NO PUBLICADA)
 
 La reparación de Carpeta madre se desarrolla en `desarrollo/fase01-carpeta-v4.0.27-01a`. Leer `F10/ROADMAP_CORRECTIVO.md` y `F10/FASE01_PASO01A.md`. Esta rama no es instalable ni actualiza `release.json`. La versión oficial sigue v4.0.27.
+
+## Fase 01B — desarrollo aislado (NO PUBLICADO)
+
+La rama `desarrollo/fase01-carpeta-v4.0.27-01b` parte del commit 01A. Integra el diálogo de reconciliación de proyectos, comparación por identidad y recursos, exportación doble de JSON, respaldo verificado y decisiones explícitas (adoptar físico / conservar navegador / recuperar F9). Ver `F10/FASE01_PASO01B.md` y `F10/PRUEBAS_01B.json`. Las pruebas aisladas no certifican permisos nativos ni guardado físico real. La evaluación oficial continúa en v4.0.27; NO instalar esta candidata en proyectos personales ni actualizar `release.json` antes de 01C y autorización.
