@@ -1,0 +1,72 @@
+{
+  "version": "4.0.27-F01C",
+  "status": "CANDIDATA_DESARROLLO_NO_PUBLICADA",
+  "sourceBranch": "desarrollo/fase01-carpeta-v4.0.27-01b",
+  "candidateBranch": "desarrollo/fase01-carpeta-v4.0.27-01c",
+  "candidateBlob": "634f9a84eba95c9f5b1775abd72753358c88bb0d",
+  "candidateSha256": "7146736004a41d83f80ee185fdac492d2aefbd1166a1d442427a73a52340e1c2",
+  "method": "V8 aislado sobre modelarFolderCore extraído del HTML real; FileSystemAccess y WebCrypto simulados",
+  "tests": [
+    {
+      "name": "Revisión idéntica: escritura y relectura",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "saveId igual, contenido diferente: denegar",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "Compatibilidad con tres argumentos",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "saveId diferente: denegar",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "Permiso revocado: denegar",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "Sin proyecto físico: denegar conciliación",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "Cambio físico entre lecturas: denegar",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "Escritura fallida: no confirmar",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "Digest inválido: denegar",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "Registro de entrada inválido: denegar",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "01B envía huella física observada",
+      "status": "PASS_MOCK"
+    },
+    {
+      "name": "Huella definida en el controlador clásico",
+      "status": "PASS_MOCK"
+    }
+  ],
+  "isolatedPassed": 12,
+  "isolatedTotal": 12,
+  "classicScriptsParse": 26,
+  "moduleSyntaxCheck": "NO_EJECUTADO_EN_NODE",
+  "htmlIds": 758,
+  "duplicateIds": 0,
+  "nodeHarness": "F10/EJECUTAR_PRUEBAS_01C.cjs",
+  "physicalEdgeWindows": "NO_EJECUTADO",
+  "nativeFileSystemAccess": "NO_EJECUTADO",
+  "physicalRecovery": "NO_EJECUTADO",
+  "reopenEdge": "NO_EJECUTADO",
+  "realRollback": "NO_EJECUTADO",
+  "publication": "BLOQUEADA"
+}
