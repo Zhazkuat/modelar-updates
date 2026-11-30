@@ -1,0 +1,62 @@
+{
+  "version": "4.0.27-F01B",
+  "state": "candidata-desarrollo-no-publicada",
+  "sourceBaseCommit": "f6584c9d9f7faad89817f631da0eb42d2100357f",
+  "sourceBaseBlob": "acdfb6820dce1ff6d0ab53bfd00466adb0236515",
+  "candidateBlob": "b49bc3f135ca53ff8e28ee35baf3fec8dcaaea87",
+  "method": "V8 aislado: controlador real evaluado con dobles DOM, FileSystemAccess, IndexedDB y confirmaciones. NO prueba física Edge/Windows.",
+  "tests": [
+    {
+      "name": "Preparación sin escritura física",
+      "result": "PASS_MOCK"
+    },
+    {
+      "name": "Cuatro grupos de comparación",
+      "result": "PASS_MOCK"
+    },
+    {
+      "name": "Sin exportaciones no permite aplicar",
+      "result": "PASS_MOCK"
+    },
+    {
+      "name": "Confirmación y doble descarga habilitan decisión",
+      "result": "PASS_MOCK"
+    },
+    {
+      "name": "Adoptar físico actualiza caché sin escribir disco",
+      "result": "PASS_MOCK"
+    },
+    {
+      "name": "Sin permiso de lectura se bloquea",
+      "result": "PASS_MOCK"
+    },
+    {
+      "name": "Falló IndexedDB: no se procede",
+      "result": "PASS_MOCK"
+    },
+    {
+      "name": "Cancelar reconciliación no escribe",
+      "result": "PASS_MOCK"
+    },
+    {
+      "name": "Conservar navegador: respaldo físico previo y escritura validada",
+      "result": "PASS_MOCK"
+    },
+    {
+      "name": "Conflicto de escritura conserva bloqueo",
+      "result": "PASS_MOCK"
+    }
+  ],
+  "mockTestsPassed": 10,
+  "mockTestsTotal": 10,
+  "jsScriptsParsed": 27,
+  "jsScriptsFailed": 0,
+  "nonJsScriptsSkipped": 2,
+  "htmlIds": 758,
+  "duplicateHtmlIds": 0,
+  "realEdgeWindows": "NO_EJECUTADO",
+  "realNativeFileSystemAccess": "NO_EJECUTADO",
+  "realPhysicalRecovery": "NO_EJECUTADO",
+  "manualExportVerification": "NO_EJECUTADO",
+  "publication": "PROHIBIDA_HASTA_F01C"
+}
