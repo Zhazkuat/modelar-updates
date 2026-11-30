@@ -16,4 +16,8 @@
   "noUserData": true,
   "publishedAsStable": false,
   "notes": [
-    "Publicación de evaluación para ampliar la recepción
+    "Publicación de evaluación para ampliar la recepción interna de modelos; no añade bienvenida ni rótulos de formatos a la interfaz.",
+    "La build conserva la Biblioteca, los proyectos personales y el esquema de proyecto.",
+    "La validación real en Windows, WebGL, motor 3D y mallas STL/PLY permanece pendiente."
+  ]
+}

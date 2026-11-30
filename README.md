@@ -39,4 +39,16 @@
 ## Instalación y reversión
 
 - Canal: `https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/release.json`.
-- ZIP ins
+- ZIP instalable: `paquetes/Modelar_v4_0_28_FASE01_EVALUACION.zip`. `manifest.json` usa `modelar-update-v1` e incluye hashes del HTML y README.
+- Respaldo anterior: `versiones/Modelar_v4_0_27.html`; paquete 4.0.27 conservado. El instalador mantiene el mecanismo temporal de rollback hasta comprobar arranque.
+- No eliminar `Modelar_proyecto.modelar.json`, Biblioteca, copias F9/IndexedDB. Este ZIP no contiene proyectos personales.
+
+## Documentos y trazabilidad
+
+- `F10/FASE01_PASO01A.md`, `F10/FASE01_PASO01B.md`, `F10/FASE01_PASO01C.md` y `F10/ROADMAP_CORRECTIVO.md`.
+- `F10/PRUEBAS_01A.json`, `F10/PRUEBAS_01B.json`, `F10/PRUEBAS_01C.json`; pruebas manuales en `F10/PRUEBAS_EDGE_PENDIENTES.md`.
+- `F10/EXPEDIENTE_PUBLICACION_4028.md` diferencia evidencias simuladas y físicas.
+
+## Alcance reservado
+
+La anterior v4.0.27 corrigió Ayuda/Comunidad, iconos y retorno a Inicio. Esos ajustes se conservan. Las fases 02 (Ojo), 03 (CARBEN como ventana única), 04 (QA integral) y 05 (cierre estable) no forman parte de esta actualización parcial.

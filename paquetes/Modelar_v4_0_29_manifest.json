@@ -10,4 +10,8 @@
   "compatibleFrom": ["4.0.28"],
   "destination": "Modelados/Modelar.html",
   "phase": "Recepción de modelos STL y PLY",
-  "status
+  "status": "evaluacion",
+  "noUserData": true,
+  "published": false,
+  "contents": ["Modelar.html", "README.md", "CAMBIOS.md", "manifest.json", "SHA256SUMS.txt"]
+}

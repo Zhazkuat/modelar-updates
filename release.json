@@ -12,4 +12,11 @@
     "La interfaz no anuncia todavía los formatos ni incorpora una bienvenida o ubicación visual; esa decisión queda pendiente.",
     "Evidencia no visual: 26 scripts clásicos y 1 módulo ES con sintaxis válida; regresión F3 heredada 5/5, 8/8, 7/7 y 4/4.",
     "Edge/Windows, WebGL, motor 3D, mallas reales, permisos, reinicio y rollback físico pendientes.",
-    "ZIP y manifiesto: paquetes/Modelar_v4_0_29_FORMATOS_EVALUACION.zip y paquetes/Modela
+    "ZIP y manifiesto: paquetes/Modelar_v4_0_29_FORMATOS_EVALUACION.zip y paquetes/Modelar_v4_0_29_publicacion.json.",
+    "Respaldo v4.0.28: versiones/Modelar_v4_0_28.html. No contiene proyectos personales."
+  ],
+  "channel": "oficial",
+  "packageUrl": "paquetes/Modelar_v4_0_29_FORMATOS_EVALUACION.zip",
+  "sha256ZIP": "989fce54e66fe028eb9c44eea0932378394b4e8831ad2d1e950fa005ac59c963",
+  "sourceVersion": "4.0.28"
+}
