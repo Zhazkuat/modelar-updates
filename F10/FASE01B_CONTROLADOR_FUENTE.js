@@ -121,7 +121,7 @@ const MODELAR_F01B=(()=>{
    }else{
     await idbPut(F01_LOCK_KEY,null);
     if((await idbGet(F01_LOCK_KEY))?.blocked)throw Error('No se verificó liberación del bloqueo.');
-    folderReconcileRequired=false;folderSyncPending=false;folderRevisionKnown=true;folderExpectedSaveId=chosen.saveId;folderSaveError=null;dirtyEditor=false;
+    folderReconcileRequired=true;folderSyncPending=true;folderRevisionKnown=true;folderExpectedSaveId=chosen.saveId;folderSaveError=Error('Conciliación confirmada: reinicia para activar la escritura segura.');
    }
    updateMotherFolderUI();dlg.close();window.location.reload();
   }catch(e){console.error('F01B conciliación:',e);tell('Operación incompleta: '+e.message+'. No se habilita escritura sin verificación.')}
