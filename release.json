@@ -2,22 +2,21 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.27",
-  "sha256HTML": "dbd2321c6fbb10fc2c8d80ef067088b4e74c6890d64d21f8d9b7048ae4698d32",
+  "version": "4.0.28",
+  "sha256HTML": "e334c9a72de3702409a5b201b48f2faa0cc91bd7db12adf97ab78d31b2973c38",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.27 — Correctivo autorizado tras prueba del usuario de v4.0.26 (éxito reportado: 90%). Canal de EVALUACIÓN, no estable.",
-    "F9-01: Inicio regresa desde una escena sin cambios; cuando hay cambios exige guardado físico verificado o consentimiento para dos copias de recuperación en el navegador, sin presentarlas como respaldo de carpeta.",
-    "F9-02: Ayuda exclusivamente en Ajustes > Preferencias, con regreso a Ajustes al cerrar.",
-    "F9-03: tarjeta Comunidad en Inicio, deshabilitada hasta disponer de servicio aprobado; no envía datos ni abre enlaces.",
-    "F9-04: iconos SVG con tamaños y separación corregidos, sin duplicados en F5; conserva Manita, Biblioteca, Jugar y CARBEN de v4.0.26.",
-    "Pruebas aisladas: navegación 17/17, Ayuda e iconos 21/21, JavaScript 27/27 y 644 IDs únicos; otras regresiones documentadas en F9/INFORME_CORRECCION_90.md.",
-    "Validación física Edge/Windows, WebGL/Three.js/Rapier, permisos, guardado, recuperación tras reinicio y reversión real pendientes. Realizar copia de seguridad antes de instalar.",
-    "ZIP compatible: paquetes/Modelar_v4_0_27_CORRECCION_90_EVALUACION.zip. Respaldo previo: versiones/Modelar_v4_0_26.html. No modifica proyectos personales ni Biblioteca."
+    "MODELAR v4.0.28 — Fase 01 (01A, 01B, 01C) acumulada. PUBLICACIÓN DE EVALUACIÓN; no certificada como estable.",
+    "01A: reconexión no destructiva de carpeta madre, lectura protegida, bloqueo de discrepancias y exportación F9/F01.",
+    "01B: reconciliación explícita entre navegador y proyecto físico, exportaciones JSON y respaldo antes de escritura confirmada.",
+    "01C: comprobación SHA-256 de la revisión física aun cuando conserve el mismo saveId; mantiene las llamadas anteriores.",
+    "Evidencia: 12/12 tests aislados registrados en 01C y comprobaciones de compilación/ZIP. Edge/Windows, permisos reales, reinicio y rollback físico pendientes.",
+    "Advertencia: existe una carrera no atómica de escritura; evaluar primero con carpeta/proyecto desechables, no proyectos personales.",
+    "ZIP: paquetes/Modelar_v4_0_28_FASE01_EVALUACION.zip. Respaldo v4.0.27: versiones/Modelar_v4_0_27.html."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_27_CORRECCION_90_EVALUACION.zip",
-  "sha256ZIP": "36b7c83cbdc6247c4e43a518f5a2f3fafa566987bef90ffbd7a4d1c3843bebe8",
-  "sourceVersion": "4.0.26"
+  "packageUrl": "paquetes/Modelar_v4_0_28_FASE01_EVALUACION.zip",
+  "sha256ZIP": "a62ba14ecec8e7a53f5c34e13011f17edd6f30d83f498ba6359f8a4aaa6e59d3",
+  "sourceVersion": "4.0.27"
 }
