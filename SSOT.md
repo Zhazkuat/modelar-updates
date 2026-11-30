@@ -10,3 +10,7 @@
 ## Fase 01 posterior a F9 — rama de desarrollo
 
 Se inicia reconciliación no destructiva de Carpeta madre y rescate F9. Paso 01A: vínculo de revisión con bloqueo físico persistente y exportación manual F9/F01. Bloque 01B de conciliación y pruebas Edge/Windows sin ejecutar. No es cambio oficial del canal.
+
+## Contrato 01B — todavía no es publicación
+
+Durante conflicto F01, `folderReconcileRequired` y la comparación `saveId` son autoridades de bloqueo, no sugerencias visuales. El usuario debe inspeccionar dos revisiones, exportar y comprobar ambas, y confirmar una acción. Adoptar físico no escribe archivo físico; conservar navegador con escritura crea primero respaldo físico verificado y usa `ModelarFolderStore.write`; restaurar F9 mantiene bloqueo. Recursos por IDs, sin merge automático. Cualquier fallo preserva modo protegido. 01C Edge/Windows y pruebas de reversión siguen pendientes. Véase `F10/FASE01_PASO01B.md`.
