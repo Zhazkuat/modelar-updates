@@ -1,0 +1,19 @@
+name: MODELAR F01C — Validación aislada
+on:
+  push:
+    branches:
+      - desarrollo/fase01-carpeta-v4.0.27-01c
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-f01c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproducir pruebas aisladas de F01C
+        run: node F10/EJECUTAR_PRUEBAS_01C.cjs
