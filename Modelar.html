@@ -2476,6 +2476,13 @@ button.m8-has-icon:not(.tool):not(.mode-tab):not(.modelar-home-card):not(.shape)
   if(!valid(record))throw Error('La carpeta contiene un proyecto no reconocido. No se sobrescribirá.');
   return {record,file};
  }
+ // F01C: helper local; la autoridad B2_ROLLBACK vive en un módulo separado.
+ async function fingerprint(record){
+  if(!globalThis.crypto?.subtle||!globalThis.TextEncoder)
+   throw Error('SHA-256 no disponible: no se realizará una escritura de reconciliación.');
+  const sum=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(record)));
+  return Array.from(new Uint8Array(sum),b=>b.toString(16).padStart(2,'0')).join('');
+ }
  async function write(dir,record,expectedId,expectedDigest=null){
   if(!valid(record))throw Error('El proyecto que se intenta guardar no es válido.');
   const current=await read(dir);
@@ -2484,13 +2491,13 @@ button.m8-has-icon:not(.tool):not(.mode-tab):not(.modelar-home-card):not(.shape)
   // El cuarto argumento es optativo: no altera llamadas de guardado anteriores.
   if(expectedDigest!==null){
    if(typeof expectedDigest!=='string'||!current?.record||
-      await B2_ROLLBACK.digest(JSON.stringify(current.record))!==expectedDigest)
+      await fingerprint(current.record)!==expectedDigest)
     throw Error('La revisión física cambió durante la reconciliación; no se escribió.');
   }
   const permission=await dir.queryPermission?.({mode:'readwrite'});
   if(expectedDigest!==null){
    const latest=await read(dir);
-   if(!latest?.record||await B2_ROLLBACK.digest(JSON.stringify(latest.record))!==expectedDigest)
+   if(!latest?.record||await fingerprint(latest.record)!==expectedDigest)
     throw Error('La carpeta cambió tras autorizar el acceso; no se escribió.');
   }
   if(permission!=='granted')throw Error('Se requiere permiso de escritura para guardar en la carpeta madre.');
