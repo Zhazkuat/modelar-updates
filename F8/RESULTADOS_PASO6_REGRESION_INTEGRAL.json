@@ -1,0 +1,170 @@
+{
+  "status": "completa",
+  "total_suites": 23,
+  "scope": "Código real en DOM Chromium aislado o Three.js simulado. No prueba motor 3D completo, Edge/Windows ni carpeta física.",
+  "suites": [
+    {
+      "suite": "test_f8a2_intercambio.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 2.78,
+      "last_lines": "PASSED 15 / 15"
+    },
+    {
+      "suite": "test_f8a2_navegacion.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 3.29,
+      "last_lines": "PASSED 32 / 32"
+    },
+    {
+      "suite": "test_f8a_colocacion.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 1.0,
+      "last_lines": "F8A colocación 22 / 22"
+    },
+    {
+      "suite": "test_f8a_historial.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 1.0,
+      "last_lines": "F8A historial 16 / 16"
+    },
+    {
+      "suite": "test_f8b_interfaz.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 2.98,
+      "last_lines": "F8B 39 / 39"
+    },
+    {
+      "suite": "test_f8b_layout.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 3.97,
+      "last_lines": "F8B layout 10 / 10"
+    },
+    {
+      "suite": "test_f8c_dinamicos.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 2.72,
+      "last_lines": "F8C dinámicos 17 / 17"
+    },
+    {
+      "suite": "test_f8c_iconos.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 2.79,
+      "last_lines": "F8C icons OK 32 / 32"
+    },
+    {
+      "suite": "test_f8c_orbita.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 2.61,
+      "last_lines": "F8C orbital 13 / 13"
+    },
+    {
+      "suite": "test_f8c_responsive.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 4.64,
+      "last_lines": "F8C responsive 10 / 10"
+    },
+    {
+      "suite": "test_f8d_bridge.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 3.99,
+      "last_lines": "F8D bridge 14 / 14"
+    },
+    {
+      "suite": "test_f8d_motion.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 0.95,
+      "last_lines": "F8D motion: 28 / 28"
+    },
+    {
+      "suite": "test_fase4b_manita_camara.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 0.96,
+      "last_lines": "F4B MANITA/CAMARA 24 / 24"
+    },
+    {
+      "suite": "test_fase4c_dom.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 2.9,
+      "last_lines": "F4C DOM 39 / 39"
+    },
+    {
+      "suite": "test_fase5a_orbital.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 4.92,
+      "last_lines": "F5A 33 / 33"
+    },
+    {
+      "suite": "test_fase5b_duplicar.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 2.29,
+      "last_lines": "Fase5B duplicar 31 / 31"
+    },
+    {
+      "suite": "test_fase6_inicio.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 2.44,
+      "last_lines": "Fase6 Inicio 13 / 13"
+    },
+    {
+      "suite": "test_fase6_memoria.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 4.06,
+      "last_lines": "Fase 6 memoria 37 / 37"
+    },
+    {
+      "suite": "test_fase7d_aislado.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 7.15,
+      "last_lines": "{\"passed\": 55, \"total\": 55, \"failures\": []}"
+    },
+    {
+      "suite": "test_indicador.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 3.21,
+      "last_lines": "{\"passed\": 14, \"count\": 14}"
+    },
+    {
+      "suite": "test_seleccion_xyz.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 0.98,
+      "last_lines": "XYZ 19 / 19"
+    },
+    {
+      "suite": "test_ventanas.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 8.35,
+      "last_lines": "{\"passed\": 186, \"total\": 186}"
+    },
+    {
+      "suite": "validar_estatico.py",
+      "status": "pass",
+      "return_code": 0,
+      "time_s": 2.15,
+      "last_lines": "STATIC OK 27 / 27 scripts 637 unique IDs 5af501d7f271692a63a098d1c9be56a9ed401b7ed207c80cd1b3d86255b80260"
+    }
+  ],
+  "passed": 23,
+  "executed": 23
+}
