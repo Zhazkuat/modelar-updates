@@ -2476,11 +2476,23 @@ button.m8-has-icon:not(.tool):not(.mode-tab):not(.modelar-home-card):not(.shape)
   if(!valid(record))throw Error('La carpeta contiene un proyecto no reconocido. No se sobrescribirá.');
   return {record,file};
  }
- async function write(dir,record,expectedId){
+ async function write(dir,record,expectedId,expectedDigest=null){
   if(!valid(record))throw Error('El proyecto que se intenta guardar no es válido.');
   const current=await read(dir);
   if((current?.record?.saveId||null)!==(expectedId||null))throw Error('El proyecto de la carpeta cambió desde la última sincronización. Se ha bloqueado la sobrescritura. Vuelve a elegir la carpeta madre para revisar su contenido.');
+  // F01C: una revisión exacta es más fuerte que saveId durante una conciliación.
+  // El cuarto argumento es optativo: no altera llamadas de guardado anteriores.
+  if(expectedDigest!==null){
+   if(typeof expectedDigest!=='string'||!current?.record||
+      await B2_ROLLBACK.digest(JSON.stringify(current.record))!==expectedDigest)
+    throw Error('La revisión física cambió durante la reconciliación; no se escribió.');
+  }
   const permission=await dir.queryPermission?.({mode:'readwrite'});
+  if(expectedDigest!==null){
+   const latest=await read(dir);
+   if(!latest?.record||await B2_ROLLBACK.digest(JSON.stringify(latest.record))!==expectedDigest)
+    throw Error('La carpeta cambió tras autorizar el acceso; no se escribió.');
+  }
   if(permission!=='granted')throw Error('Se requiere permiso de escritura para guardar en la carpeta madre.');
   const text=JSON.stringify(record),handle=await dir.getFileHandle(NAME,{create:true}),writer=await handle.createWritable();
   try{await writer.write(text);await writer.close()}catch(error){try{await writer.abort?.()}catch(_){}throw error}
@@ -9018,7 +9030,7 @@ const MODELAR_F01B=(()=>{
     const savedName=await backupPhysical();
     await recheck();
     // Conserva ModelarFolderStore.write y su verificación estricta de saveId.
-    await window.ModelarFolderStore.write(workDirectory,preview.local,preview.disk.saveId);
+    await window.ModelarFolderStore.write(workDirectory,preview.local,preview.disk.saveId,preview.diskHash);
     const physical=await window.ModelarFolderStore.read(workDirectory);
     if(!physical||await digest(physical.record)!==preview.localHash)throw Error('Escritura sin verificación; conserva el bloqueo y el respaldo '+savedName);
    }
