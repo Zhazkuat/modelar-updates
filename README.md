@@ -54,3 +54,10 @@ La reparación de Carpeta madre se desarrolla en `desarrollo/fase01-carpeta-v4.0
 ## Fase 01B — desarrollo aislado (NO PUBLICADO)
 
 La rama `desarrollo/fase01-carpeta-v4.0.27-01b` parte del commit 01A. Integra el diálogo de reconciliación de proyectos, comparación por identidad y recursos, exportación doble de JSON, respaldo verificado y decisiones explícitas (adoptar físico / conservar navegador / recuperar F9). Ver `F10/FASE01_PASO01B.md` y `F10/PRUEBAS_01B.json`. Las pruebas aisladas no certifican permisos nativos ni guardado físico real. La evaluación oficial continúa en v4.0.27; NO instalar esta candidata en proyectos personales ni actualizar `release.json` antes de 01C y autorización.
+
+
+## Fase 01C — validación P0 en rama de desarrollo (NO PUBLICADA)
+
+La rama `desarrollo/fase01-carpeta-v4.0.27-01c` parte de la candidata 01B y corrige un conflicto de revisión: antes de escribir desde la conciliación debe coincidir **SHA-256 completo** del archivo físico, no únicamente `saveId`. Se añade argumento optativo `expectedDigest` a `ModelarFolderStore.write`; las llamadas anteriores no cambian. Ver `F10/FASE01_PASO01C.md`, `F10/EJECUTAR_PRUEBAS_01C.cjs`, `F10/PRUEBAS_01C.json` y `F10/MANIFEST_01C.json`.
+
+Pruebas aisladas verificadas: **12/12** sobre el núcleo extraído del HTML real, con File System Access simulado; 26 scripts clásicos parseados; 758 identificadores HTML sin duplicados. El ejecutor Node.js y el workflow CI están registrados, pero su ejecución no se da por confirmada. **01C sigue abierto:** pruebas físicas Edge/Windows, reinicio, escritura y reversión pendientes. No instalar en proyectos personales; `main` y `release.json` siguen intactos.
