@@ -68,5 +68,23 @@
     "f01AWriteGuardsPreserved": true,
     "sourceEmbeddedMatches": true
   },
-  "note": "Los diez escenarios aislados se ejecutaron sobre la primera integración 01B; la corrección posterior del bloqueo en RAM se comprobó por sintaxis y contratos estáticos. El ensayo dinámico completo de la última revisión debe repetirse antes de 01C."
+  "note": "Tras la última corrección, 10/10 pruebas aisladas adicionales pasaron. Siguen pendientes File System Access físico y validación manual de descargas en Edge/Windows.",
+  "finalRetest": {
+    "candidateBlob": "dd73e704ba3acedaef46bb71b0ee45825f662456",
+    "source": "Controlador F01B real en V8 aislado con dobles; ejecución posterior al ajuste de protección RAM.",
+    "passed": 10,
+    "total": 10,
+    "cases": [
+      "Inspección bloqueada sin exportación",
+      "Adoptar carpeta no escribe proyecto",
+      "Se conserva bloqueo RAM hasta nuevo arranque",
+      "Reemplazo con respaldo físico anterior",
+      "Carpeta recibe versión navegador confirmada",
+      "Fallo de escritura no reinicia ni libera protección",
+      "F9 solo restaura navegador y conserva bloqueo",
+      "Sin permiso de lectura no hay vista aplicable",
+      "Fallo IndexedDB bloquea conciliación",
+      "Cancelación no toca disco"
+    ]
+  }
 }
