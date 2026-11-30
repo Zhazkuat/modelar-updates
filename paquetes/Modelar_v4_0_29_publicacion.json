@@ -1,0 +1,19 @@
+{
+  "schema": "modelar-publish-integrity-v1",
+  "app": "Modelar",
+  "version": "4.0.29",
+  "sourceVersion": "4.0.28",
+  "status": "evaluacion",
+  "htmlSHA256": "43bcc98b7910265390bd4bd188f84b61456b18fc038736adc4c42e477cf98ddd",
+  "zipSHA256": "989fce54e66fe028eb9c44eea0932378394b4e8831ad2d1e950fa005ac59c963",
+  "zipPath": "paquetes/Modelar_v4_0_29_FORMATOS_EVALUACION.zip",
+  "zipBytes": 1106292,
+  "readmeSHA256": "1a9fbe9951ed7e6beae197119f6a5ac12d4f0cdaf665bc441347d3fafb60d615",
+  "backupPath": "versiones/Modelar_v4_0_28.html",
+  "backupSHA256": "e334c9a72de3702409a5b201b48f2faa0cc91bd7db12adf97ab78d31b2973c38",
+  "nativeWindowsAccepted": false,
+  "visualValidation": "PENDIENTE",
+  "noUserData": true,
+  "publishedAsStable": false,
+  "notes": [
+    "Publicación de evaluación para ampliar la recepción

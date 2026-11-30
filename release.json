@@ -2,21 +2,14 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.28",
-  "sha256HTML": "e334c9a72de3702409a5b201b48f2faa0cc91bd7db12adf97ab78d31b2973c38",
+  "version": "4.0.29",
+  "sha256HTML": "43bcc98b7910265390bd4bd188f84b61456b18fc038736adc4c42e477cf98ddd",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.28 — Fase 01 (01A, 01B, 01C) acumulada. PUBLICACIÓN DE EVALUACIÓN; no certificada como estable.",
-    "01A: reconexión no destructiva de carpeta madre, lectura protegida, bloqueo de discrepancias y exportación F9/F01.",
-    "01B: reconciliación explícita entre navegador y proyecto físico, exportaciones JSON y respaldo antes de escritura confirmada.",
-    "01C: comprobación SHA-256 de la revisión física aun cuando conserve el mismo saveId; mantiene las llamadas anteriores.",
-    "Evidencia: 12/12 tests aislados registrados en 01C y comprobaciones de compilación/ZIP. Edge/Windows, permisos reales, reinicio y rollback físico pendientes.",
-    "Advertencia: existe una carrera no atómica de escritura; evaluar primero con carpeta/proyecto desechables, no proyectos personales.",
-    "ZIP: paquetes/Modelar_v4_0_28_FASE01_EVALUACION.zip. Respaldo v4.0.27: versiones/Modelar_v4_0_27.html."
-  ],
-  "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_28_FASE01_EVALUACION.zip",
-  "sha256ZIP": "a62ba14ecec8e7a53f5c34e13011f17edd6f30d83f498ba6359f8a4aaa6e59d3",
-  "sourceVersion": "4.0.27"
-}
+    "MODELAR v4.0.29 — publicación de evaluación para recepción interna de modelos. No certificada como estable.",
+    "La lógica interna admite GLB, GLTF, OBJ, STL y PLY en Modelado, constructor de mundos, transferencia, ZIP, actualización y preparador offline.",
+    "La interfaz no anuncia todavía los formatos ni incorpora una bienvenida o ubicación visual; esa decisión queda pendiente.",
+    "Evidencia no visual: 26 scripts clásicos y 1 módulo ES con sintaxis válida; regresión F3 heredada 5/5, 8/8, 7/7 y 4/4.",
+    "Edge/Windows, WebGL, motor 3D, mallas reales, permisos, reinicio y rollback físico pendientes.",
+    "ZIP y manifiesto: paquetes/Modelar_v4_0_29_FORMATOS_EVALUACION.zip y paquetes/Modela

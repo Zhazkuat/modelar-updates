@@ -1,3 +1,23 @@
+# MODELAR v4.0.29 — Recepción interna de modelos · Evaluación
+
+**CANAL OFICIAL DE EVALUACIÓN. NO CERTIFICADA COMO ESTABLE.** Publicación de evaluación desde v4.0.28.
+
+## Alcance de esta build
+
+- La lógica interna admite GLB, GLTF, OBJ, STL y PLY en Modelado y constructor de mundos.
+- STL/PLY también se reconocen en transferencia, ZIP, actualización y preparador offline.
+- La interfaz no anuncia todavía estos formatos: no se incorporaron rótulos, bienvenida ni ubicación visual para ellos.
+- Se conserva la Biblioteca, el proyecto personal, el esquema de escenas y el respaldo v4.0.28.
+
+## Integridad y límites
+
+- HTML SHA-256: `43bcc98b7910265390bd4bd188f84b61456b18fc038736adc4c42e477cf98ddd`.
+- ZIP: `paquetes/Modelar_v4_0_29_FORMATOS_EVALUACION.zip`, SHA-256 `989fce54e66fe028eb9c44eea0932378394b4e8831ad2d1e950fa005ac59c963`.
+- Respaldo: `versiones/Modelar_v4_0_28.html`, SHA-256 `e334c9a72de3702409a5b201b48f2faa0cc91bd7db12adf97ab78d31b2973c38`.
+- La validación visual, Edge/Windows, WebGL, motor 3D y mallas reales queda pendiente. No se declara estable.
+
+## Historial v4.0.28 conservado
+
 # MODELAR v4.0.28 — Carpeta madre · Fase 01 (01A + 01B + 01C)
 
 **CANAL OFICIAL DE EVALUACIÓN. NO CERTIFICADA COMO ESTABLE.** Publicación autorizada expresamente. Origen: v4.0.27 oficial; candidata `desarrollo/fase01-carpeta-v4.0.27-01c`, commit `79ece7d9f85bfadf9f99cc9bb113134513d83415`.
@@ -19,16 +39,4 @@
 ## Instalación y reversión
 
 - Canal: `https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/release.json`.
-- ZIP instalable: `paquetes/Modelar_v4_0_28_FASE01_EVALUACION.zip`. `manifest.json` usa `modelar-update-v1` e incluye hashes del HTML y README.
-- Respaldo anterior: `versiones/Modelar_v4_0_27.html`; paquete 4.0.27 conservado. El instalador mantiene el mecanismo temporal de rollback hasta comprobar arranque.
-- No eliminar `Modelar_proyecto.modelar.json`, Biblioteca, copias F9/IndexedDB. Este ZIP no contiene proyectos personales.
-
-## Documentos y trazabilidad
-
-- `F10/FASE01_PASO01A.md`, `F10/FASE01_PASO01B.md`, `F10/FASE01_PASO01C.md` y `F10/ROADMAP_CORRECTIVO.md`.
-- `F10/PRUEBAS_01A.json`, `F10/PRUEBAS_01B.json`, `F10/PRUEBAS_01C.json`; pruebas manuales en `F10/PRUEBAS_EDGE_PENDIENTES.md`.
-- `F10/EXPEDIENTE_PUBLICACION_4028.md` diferencia evidencias simuladas y físicas.
-
-## Alcance reservado
-
-La anterior v4.0.27 corrigió Ayuda/Comunidad, iconos y retorno a Inicio. Esos ajustes se conservan. Las fases 02 (Ojo), 03 (CARBEN como ventana única), 04 (QA integral) y 05 (cierre estable) no forman parte de esta actualización parcial.
+- ZIP ins

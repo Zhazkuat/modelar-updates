@@ -1,9 +1,13 @@
-# Expediente de entrega — MODELAR v4.0.28 (evaluación)
+# Expediente de entrega — MODELAR v4.0.29 (evaluación)
+
+La build v4.0.29 se publica desde v4.0.28 para dejar preparadas funciones internas de recepción de modelos GLB, GLTF, OBJ, STL y PLY. No se añadieron rótulos, bienvenida ni ubicación visual para los formatos; esa decisión queda pendiente.
+
+HTML SHA-256 `43bcc98b7910265390bd4bd188f84b61456b18fc038736adc4c42e477cf98ddd`; ZIP SHA-256 `989fce54e66fe028eb9c44eea0932378394b4e8831ad2d1e950fa005ac59c963`; reversión `versiones/Modelar_v4_0_28.html` SHA-256 `e334c9a72de3702409a5b201b48f2faa0cc91bd7db12adf97ab78d31b2973c38`.
+
+Pruebas no visuales: 26 scripts clásicos y 1 módulo ES con sintaxis válida; regresión F3 heredada 5/5, 8/8, 7/7 y 4/4. Pendientes: navegador, WebGL, motor 3D, mallas reales, permisos físicos y validación humana en Windows. No se publica como estable.
+
+## Historial v4.0.28 conservado
 
 El usuario autorizó expresamente publicar la candidata acumulada 01A-01C, sin incorporar nuevos modelos 3D. No se afirma que esté completa la Fase 02/03/04/05.
 
 Origen commit `79ece7d9f85bfadf9f99cc9bb113134513d83415`, HTML original SHA256 `7146736004a41d83f80ee185fdac492d2aefbd1166a1d442427a73a52340e1c2`. El HTML cambia solo la identidad de versión de 4.0.27 a 4.0.28 en cuatro ubicaciones; se conservan los controladores F01A-01C. Se entregan documentos y pruebas anteriores con su clasificación real.
-
-Integridad: parser de scripts clásicos, comprobación de IDs, ZIP compatible con `modelar-update-v1` y huellas SHA-256. Se preservan `versiones/Modelar_v4_0_27.html` y el paquete oficial v4.0.27; CARBEN verifica el HTML remoto antes de instalar.
-
-**Pendiente:** pruebas físicas Edge/Windows, File System Access, recuperación/reinicio, reversión real y carrera de escritura no atómica. No utilizar con proyectos personales sin pruebas en carpeta desechable.
