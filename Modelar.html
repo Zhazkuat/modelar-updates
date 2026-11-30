@@ -6465,6 +6465,7 @@ function b2RestoreSelectionIntent(){
  }
 }
 let folderRevisionKnown=false,folderExpectedSaveId=null,folderSyncPending=false,folderSaveError=null,folderRecordLoaded=false;
+let folderReconcileRequired=false; // F01: vínculo para revisar no concede permiso para escribir.
 // F6/B2 P0 — estado informativo; no sustituye los permisos nativos ni el contrato de archivos.
 let b2FolderSaving=false,b2FolderLastVerifiedAt=null;
 // F6/B1 H2: navegación de Biblioteca es estado visual, NO estado de edición ni dato de proyecto.
@@ -8219,21 +8220,23 @@ function updateMotherFolderUI(message=''){
  const node=$('#folderName'),button=$('#folderMasterBtn'),label=$('#saveStateLabel');
  if(node)node.textContent=message||(!workDirectory?'Sin carpeta madre · solo navegador':folderSyncPending?workDirectory.name+' · pendiente de sincronizar':folderRevisionKnown?workDirectory.name+' · carpeta vinculada':workDirectory.name+' · reconectar permisos');
  if(button){button.classList.toggle('folder-linked',!!workDirectory&&folderRevisionKnown&&!folderSyncPending);button.classList.toggle('folder-pending',!!workDirectory&&(!folderRevisionKnown||folderSyncPending));button.title=!workDirectory?'Conectar carpeta madre':folderSyncPending?'Carpeta con guardado pendiente: reconectar':'Carpeta madre: '+workDirectory.name;}
- const state=b2FolderSaving?'saving':!workDirectory||!folderRevisionKnown?'disconnected':folderSaveError?'error':folderSyncPending||dirtyEditor?'pending':'connected';
- const statusNames={connected:'Conectada',saving:'Guardando',pending:'Cambios pendientes',disconnected:'Desconectada',error:'Error de guardado'};
+ const state=b2FolderSaving?'saving':!workDirectory||!folderRevisionKnown?'disconnected':folderReconcileRequired?'conflict':folderSaveError?'error':folderSyncPending||dirtyEditor?'pending':'connected';
+ const statusNames={connected:'Conectada',saving:'Guardando',pending:'Cambios pendientes',conflict:'Solo lectura · revisión pendiente',disconnected:'Desconectada',error:'Error de guardado'};
  const dock=$('#b2FolderRescueDock'),status=$('#b2FolderStatusText'),details=$('#b2FolderDetails'),indicator=$('#b2FolderIndicator');
  if(dock){dock.dataset.state=state;dock.removeAttribute('hidden')}
  if(status)status.textContent=statusNames[state];
  if(indicator){indicator.title='Carpeta madre: '+statusNames[state];indicator.setAttribute('aria-label','Carpeta madre: '+statusNames[state]+'. Consultar estado y acciones.');}
  if(details){const stamp=b2FolderLastVerifiedAt?new Date(b2FolderLastVerifiedAt).toLocaleString():'sin verificación en esta sesión';
-  details.textContent='Carpeta: '+(workDirectory?.name||'no vinculada')+' · Último guardado físico confirmado: '+stamp+(folderSaveError?' · '+folderSaveError.message:'')+(dirtyEditor?' · Cambios sin confirmar':'');}
+  details.textContent='Carpeta: '+(workDirectory?.name||'no vinculada')+' · Último guardado físico confirmado: '+stamp+(folderSaveError?' · '+folderSaveError.message:'')+(dirtyEditor?' · Cambios sin confirmar':'')+(folderReconcileRequired?' · Escritura física BLOQUEADA hasta conciliar revisiones':'');}
  if(label){if(state==='saving')label.textContent='Guardando; falta confirmar la escritura';
   else if(state==='error')label.textContent='Error de guardado · '+(folderSaveError?.message||'revisa conexión');
   else if(state==='disconnected'&&workDirectory)label.textContent='Reconexión de carpeta requerida';
+   else if(state==='conflict')label.textContent='Carpeta enlazada para consulta · guardado físico protegido';
   else if(state==='pending')label.textContent='Cambios pendientes en carpeta madre';}
 }
 // Almacenamiento persistente. HTML local: no presupone permisos de escritura en carpeta.
 const EDITOR_STORE='modelar-v36',EDITOR_KEY='current-scene',FOLDER_KEY='work-folder';
+const F01_PRECONNECT_KEY='modelar.f01.preconexion-protegida',F01_LOCK_KEY='modelar.f01.revision-por-conciliar',F9_EXIT_RESCUE_KEY='modelar.f9.ultima-salida-verificada';
 let editorDB=null,dirtyEditor=false,savingScene=false,loadedEditor=false;
 function idbOpen(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('IndexedDB no disponible'));return}
  const r=indexedDB.open(EDITOR_STORE,1);r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains('data'))db.createObjectStore('data')};r.onsuccess=()=>{editorDB=r.result;resolve(editorDB)};r.onerror=()=>reject(r.error)});}
@@ -8702,8 +8705,11 @@ window.ModelarB2Restore7C=B2_RESTORE_7C;
    if(workDirectory){
     try{
      if(!folderRevisionKnown)throw Error('La carpeta madre necesita reconexión antes de escribir.');
+      if(folderReconcileRequired)throw Error('Carpeta vinculada solo para revisión: revisión física sin resolver. No se escribió ningún archivo.');
      const result=await window.ModelarFolderStore.write(workDirectory,record,folderExpectedSaveId);
      folderExpectedSaveId=result.saveId;folderSaved=true;folderSyncPending=false;folderSaveError=null;b2FolderLastVerifiedAt=Date.now();
+       // Un guardado físico verificado fuera de modo conflicto puede limpiar un bloqueo obsoleto.
+       if(editorDB&&!folderReconcileRequired)await idbPut(F01_LOCK_KEY,null).catch(()=>{});
     }catch(error){folderError=error;folderSaveError=error;folderSyncPending=true;console.warn('Carpeta madre pendiente. Se conserva recuperación en navegador:',error)}
    }
    // Respaldo local de emergencia, nunca presentado como equivalente al archivo físico.
@@ -8748,6 +8754,58 @@ window.ModelarB2Restore7C=B2_RESTORE_7C;
   if(!('showDirectoryPicker' in window)){toast('Se necesita Chrome o Edge de escritorio para guardar directamente en una carpeta.',true);return false}
   const oldDirectory=workDirectory,oldKnown=folderRevisionKnown,oldId=folderExpectedSaveId,oldPending=folderSyncPending;
   const unsynced=dirtyEditor||folderSyncPending;
+  // F01A: recuperar conexión con cambios pendientes SIN abrir ni sobrescribir el archivo físico.
+  if(unsynced){
+   try{
+    if(!B2_AUTO_SAVE.manualSafe())throw Error('Finaliza el gesto provisional antes de reconectar.');
+    if(!editorDB)throw Error('No se puede verificar una copia en navegador. Exporta un respaldo antes de reconectar.');
+    const d=await window.showDirectoryPicker({mode:'readwrite'});
+    let permission=await d.queryPermission({mode:'readwrite'});
+    if(permission!=='granted')permission=await d.requestPermission({mode:'readwrite'});
+    if(permission!=='granted')throw Error('Permiso de escritura no autorizado. No se modificó ningún archivo.');
+    await projectCommitQueue;
+    const physical=await window.ModelarFolderStore.read(d); // SOLO lectura
+    const diskId=physical?.record?.saveId||null;
+    const same=!!oldDirectory&&(oldDirectory===d||(typeof oldDirectory.isSameEntry==='function'&&
+       await oldDirectory.isSameEntry(d).catch(()=>false)));
+    const sameRevision=!!oldId&&diskId===oldId;
+    // Una carpeta con el mismo nombre no demuestra identidad. Si no hay verificación,
+    // se permite enlazar para consulta, pero ninguna ruta física podrá guardar.
+    const conflict=folderReconcileRequired || (oldDirectory ? !(same&&sameRevision) :
+       (physical ? !sameRevision : !!oldId));
+    syncCurrentScene();
+    const rescue=makeEditorRecord();
+    await idbPut(F01_PRECONNECT_KEY,rescue);
+    const checked=await idbGet(F01_PRECONNECT_KEY);
+    if(checked?.saveId!==rescue.saveId||!Array.isArray(checked?.scenes)||
+       checked.scenes.length!==rescue.scenes.length)
+     throw Error('No se pudo comprobar la copia de protección en navegador.');
+    const f01Export=$('#b2ExportF01Btn');if(f01Export)f01Export.hidden=false;
+    const decision=conflict
+      ?'Se encontró una carpeta, pero no se comprobó la identidad de su revisión. \n\n¿VINCULAR SOLO PARA CONSULTAR sin escribir archivos?\n\nTus cambios se conservarán en el navegador; el guardado físico seguirá bloqueado hasta resolver las diferencias.'
+      :'Se reconoció la misma carpeta y revisión física.\n\n¿RECONECTAR SIN GUARDAR AUTOMÁTICAMENTE?\n\nEl proyecto pendiente seguirá en el navegador. El guardado será una acción posterior.';
+    if(!window.confirm(decision))return false;
+    if(conflict){
+     const lock={blocked:true,physicalSaveId:diskId||null,folderName:d.name,recordedAt:new Date().toISOString()};
+     await idbPut(F01_LOCK_KEY,lock);
+     const checkedLock=await idbGet(F01_LOCK_KEY);
+     if(!checkedLock?.blocked||checkedLock.physicalSaveId!==lock.physicalSaveId)
+      throw Error('No se pudo conservar el bloqueo de protección entre reinicios.');
+    }
+    workDirectory=d;folderExpectedSaveId=diskId;folderRevisionKnown=true;
+    void window.ModelarF4?.attachFolder?.(d); // F4 realiza lectura; no guarda por reconectar.
+    folderReconcileRequired=conflict;folderSyncPending=true;
+    folderSaveError=conflict?Error('Revisión pendiente: vínculo de consulta, escritura prohibida.'):null;
+    try{await idbPut(FOLDER_KEY,d)}catch(error){console.warn('No se pudo conservar el handle; la sesión actual sigue enlazada.',error);}
+    updateMotherFolderUI();
+    toast(conflict?'Carpeta enlazada SOLO PARA CONSULTA. Conserva las dos copias y resuelve el conflicto antes de guardar.':
+      'Carpeta reconectada. Ningún archivo se escribió; quedan cambios pendientes.',conflict);
+    return true;
+   }catch(error){
+    if(error?.name!=='AbortError')toast('No se reconectó: '+error.message,true);
+    updateMotherFolderUI();return false;
+   }
+  }
   try{
    const d=await window.showDirectoryPicker({mode:'readwrite'});
    let access=await d.queryPermission({mode:'readwrite'});if(access!=='granted')access=await d.requestPermission({mode:'readwrite'});
@@ -8787,7 +8845,7 @@ window.ModelarB2Restore7C=B2_RESTORE_7C;
     }catch(error){workDirectory=oldDirectory;folderRevisionKnown=oldKnown;folderExpectedSaveId=oldId;folderSyncPending=oldPending;throw error}
     }
    }
-   workDirectory=d;void window.ModelarF4?.attachFolder?.(d);folderExpectedSaveId=existingId;folderRevisionKnown=true;
+   workDirectory=d;void window.ModelarF4?.attachFolder?.(d);folderExpectedSaveId=existingId;folderRevisionKnown=true;folderReconcileRequired=false;
    folderSyncPending=!!keepBrowser||dirtyEditor;folderSaveError=null;
    try{if(editorDB)await idbPut(FOLDER_KEY,d)}catch(error){console.warn('Carpeta no recordada en navegador; el archivo físico sí puede guardarse',error)}
    if(!existing || (same&&dirtyEditor) || keepBrowser){
@@ -8820,7 +8878,36 @@ window.ModelarB2Restore7C=B2_RESTORE_7C;
    return {name:String(dir.name||'Carpeta vinculada'),entries,truncated};
   }
  });
- $('#chooseWorkFolder').onclick=chooseWorkingDirectory;$('#folderMasterBtn').onclick=chooseWorkingDirectory;
+ $('#b2ExportF9Btn')?.addEventListener('click',async()=>{
+ try{
+  if(!editorDB)throw Error('Copia del navegador no disponible.');
+  const rec=await idbGet(F9_EXIT_RESCUE_KEY);
+  if(rec?.app!=='Modelar'||!rec?.saveId||!Array.isArray(rec?.scenes))
+   throw Error('No existe una recuperación F9 válida.');
+  const json=JSON.stringify(rec,null,2);
+  const blob=new Blob([json],{type:'application/json'});
+  const link=document.createElement('a'),url=URL.createObjectURL(blob);
+  link.href=url;link.download='MODELAR_F9_RESCATE_'+String(rec.saveId).replace(/[^a-z0-9-]/gi,'').slice(0,24)+'.modelar.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),120000);
+  toast('Rescate F9 exportado. No se cambió el proyecto de la carpeta madre.');
+ }catch(error){toast('Error al exportar rescate F9: '+error.message,true)}
+});
+$('#b2ExportF01Btn')?.addEventListener('click',async()=>{
+ try{
+  if(!editorDB)throw Error('Copia del navegador no disponible.');
+  const rec=await idbGet(F01_PRECONNECT_KEY);
+  if(rec?.app!=='Modelar'||!rec?.saveId||!Array.isArray(rec?.scenes))
+   throw Error('No existe una copia protegida de reconexión F01.');
+  const blob=new Blob([JSON.stringify(rec,null,2)],{type:'application/json'});
+  const link=document.createElement('a'),url=URL.createObjectURL(blob);
+  link.href=url;link.download='MODELAR_F01_RECONEXION_'+String(rec.saveId).replace(/[^a-z0-9-]/gi,'').slice(0,24)+'.modelar.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),120000);
+  toast('Copia de reconexión F01 exportada. La carpeta madre no fue modificada.');
+ }catch(error){toast('No se pudo exportar la copia F01: '+error.message,true)}
+});
+$('#chooseWorkFolder').onclick=()=>void chooseWorkingDirectory();$('#folderMasterBtn').onclick=()=>void chooseWorkingDirectory();
 $('#saveProjectBtn').onclick=()=>saveSceneLocal(true);$('#mobileSave').onclick=()=>saveSceneLocal(true);
 window.setInterval(()=>{if(dirtyEditor&&!folderSyncPending)B2_AUTO_SAVE.schedule(1800);else B2_ROLLBACK.maybePeriodic()},60000);
 window.addEventListener('focus',()=>{
@@ -8834,6 +8921,20 @@ window.addEventListener('focus',()=>{
 window.addEventListener('pagehide',()=>{clearTimeout(B2_AUTO_SAVE.timer);/* Nunca iniciar escrituras desde pagehide ni guardar un gesto incompleto. */});window.addEventListener('beforeunload',e=>{if(dirtyEditor||currentSceneSave||(isWorldEditing&&worldDirty)){e.preventDefault();e.returnValue='';}});
 document.addEventListener('change',e=>{if(appMode==='modelar'&&!e.target.closest('#toolsDialog')&&!e.target.closest('#bottomToolPanel'))markSceneDirty()},true);
 async function restoreAutosave(){try{await idbOpen();
+   const savedConflict=await idbGet(F01_LOCK_KEY).catch(()=>null);
+   if(savedConflict?.blocked===true){
+    folderReconcileRequired=true;folderSyncPending=true;
+    folderSaveError=Error('Hay una revisión pendiente de conciliar. No se permitirán escrituras físicas.');
+   }
+   // F01A: descubrir copia F9 sin convertirla en proyecto principal automáticamente.
+   const lastF9=await idbGet(F9_EXIT_RESCUE_KEY).catch(()=>null);
+   if(lastF9?.app==='Modelar'&&lastF9?.saveId&&Array.isArray(lastF9.scenes)){
+    const exportF9=$('#b2ExportF9Btn');if(exportF9)exportF9.hidden=false;
+   }
+   const lastF01=await idbGet(F01_PRECONNECT_KEY).catch(()=>null);
+   if(lastF01?.app==='Modelar'&&lastF01?.saveId&&Array.isArray(lastF01.scenes)){
+    const exportF01=$('#b2ExportF01Btn');if(exportF01)exportF01.hidden=false;
+   }
   const dir=await idbGet(FOLDER_KEY);if(dir?.kind==='directory'){workDirectory=dir;updateMotherFolderUI();void window.ModelarF4?.attachFolder?.(dir)}
   let data=await idbGet(EDITOR_KEY);if(!data){try{data=await readEmbeddedInitialProject();if(data){await idbPut(EDITOR_KEY,data);$('#saveStateLabel').textContent='Proyecto inicial integrado y recuperado';}}catch(err){console.error('Respaldo inicial no disponible',err)}}
   if(workDirectory){
@@ -8844,7 +8945,10 @@ async function restoreAutosave(){try{await idbOpen();
      if(await workDirectory.queryPermission({mode:'readwrite'})!=='granted'){folderSyncPending=true;folderSaveError=Error('Autoriza la escritura para sincronizar.');}
      if(disk){
       const diskAt=Date.parse(disk.record.updatedAt)||0,cacheAt=Date.parse(data?.updatedAt)||0;
-      if(!data||diskAt>=cacheAt){data=disk.record;folderRecordLoaded=true;await idbPut(EDITOR_KEY,data);$('#saveStateLabel').textContent='Recuperado de carpeta madre'}
+      if(folderReconcileRequired&&data){
+        folderSyncPending=true;folderSaveError=Error('Revisión no conciliada. Se conservó la copia del navegador; el disco solo se leyó.');
+        $('#saveStateLabel').textContent='Proyecto en navegador · revisión física pendiente';
+       }else if(!data||diskAt>=cacheAt){data=disk.record;folderRecordLoaded=true;await idbPut(EDITOR_KEY,data);$('#saveStateLabel').textContent='Recuperado de carpeta madre'}
       else if(data.saveId!==disk.record.saveId){
        folderSyncPending=true;folderSaveError=Error('Hay cambios del navegador más recientes. Revisa el proyecto antes de guardarlo en la carpeta.');
        $('#saveStateLabel').textContent='Cambios de navegador sin sincronizar';
@@ -11807,6 +11911,7 @@ html[data-f5-ready] .mode-rail .modelar-subnav button .f5-symbol svg{width:26px;
 #b2FolderRescueDock[data-state=connected] #b2FolderStateDot{background:#67d49d}
 #b2FolderRescueDock[data-state=saving] #b2FolderStateDot{background:#77b4ff}
 #b2FolderRescueDock[data-state=pending] #b2FolderStateDot{background:#e4b25d}
+#b2FolderRescueDock[data-state=conflict] #b2FolderStateDot{background:#ffb65d}
 #b2FolderRescueDock[data-state=disconnected] #b2FolderStateDot,#b2FolderRescueDock[data-state=error] #b2FolderStateDot{background:#f48b7b}
 #b2FolderActions{box-sizing:border-box;min-width:0;max-width:100%;width:min(340px,calc(100vw - 24px));background:var(--panel,#182d26);border:1px solid var(--border,#537e72);border-radius:12px;box-shadow:0 12px 35px #0009;padding:12px;display:grid;gap:9px;overflow-wrap:anywhere}
 #b2FolderRescueDock:focus-within{isolation:isolate}
@@ -11924,7 +12029,7 @@ body:has(#toolsDialog[open]) #modelarSceneGallery{visibility:hidden!important}
 </style>
 <dialog id="b2MotherHub" aria-labelledby="b2MotherTitle"><div class="b2-mother-head"><h2 id="b2MotherTitle">Modelar · Carpeta madre</h2><button id="b2MotherClose" type="button">Cerrar</button></div><p>Selecciona a dónde entrar. Modelar organiza tus escenarios y tu Biblioteca. La carpeta madre de archivos se conecta por separado.</p><div class="b2-mother-cards"><button id="b2MotherScenes" type="button"><span aria-hidden="true">▤</span>Escenarios<small>Crear, abrir y organizar escenas</small></button><button id="b2MotherLibrary" type="button"><span aria-hidden="true">▥</span>Biblioteca<small>Consultar recursos compartidos</small></button></div></dialog>
 <div id="b2FolderRescueDock" data-state="disconnected"><button id="b2FolderIndicator" type="button" aria-controls="b2FolderActions" aria-expanded="false" aria-label="Carpeta madre: desconectada. Consultar estado y acciones."><span id="b2FolderStateDot" aria-hidden="true"></span><span id="b2FolderStatusText" role="status" aria-live="polite">Desconectada</span><span aria-hidden="true">▴</span></button><section id="b2FolderActions" aria-label="Administración de carpeta madre" hidden><strong>Estado de la carpeta madre</strong><small id="b2FolderDetails">Sin carpeta vinculada. Los archivos físicos no están verificados.</small><button id="b2ReconnectFolderBtn" type="button" data-f5-icon="⛓">Conectar / Reconectar</button><button id="b2SaveFolderBtn" type="button" data-f5-icon="▣">Guardar y verificar</button><button id="b2BrowseFolderBtn" type="button" data-f5-icon="▤">Abrir carpeta · consultar contenido</button><button id="b2FolderStateBtn" type="button" data-f5-icon="◎">Estado detallado</button><button id="b2BackupFolderBtn" type="button" data-f5-icon="⟲">Respaldo · cinco puntos verificados</button><button id="b2ChangeFolderBtn" type="button" data-f5-icon="⇆">Cambiar carpeta</button><small>Las seis acciones utilizan los controladores existentes. Cinco puntos físicos SHA-256. Revisión 3D y recuperación selectiva protegida en fase 7C.</small></section></div>
-<dialog id="b2FolderInspectDialog" aria-labelledby="b2FolderInspectTitle"><h2 id="b2FolderInspectTitle">Carpeta madre · consulta</h2><div id="b2FolderInspectText" role="status" aria-live="polite"></div><div id="b2RollbackPoints" aria-label="Puntos de respaldo disponibles"></div><div class="tools-actions"><button type="button" id="b2RollbackCreateBtn" hidden>Crear respaldo verificado</button><button type="button" id="b2FolderInspectClose">Cerrar</button></div></dialog>
+<dialog id="b2FolderInspectDialog" aria-labelledby="b2FolderInspectTitle"><h2 id="b2FolderInspectTitle">Carpeta madre · consulta</h2><div id="b2FolderInspectText" role="status" aria-live="polite"></div><div id="b2RollbackPoints" aria-label="Puntos de respaldo disponibles"></div><div class="tools-actions"><button type="button" id="b2RollbackCreateBtn" hidden>Crear respaldo verificado</button><button type="button" id="b2ExportF9Btn" hidden>Exportar recuperación F9 (sin restaurar)</button><button type="button" id="b2ExportF01Btn" hidden>Exportar copia de reconexión F01</button><button type="button" id="b2FolderInspectClose">Cerrar</button></div></dialog>
 <dialog id="b2RollbackReviewDialog" aria-labelledby="b2RollbackReviewTitle" aria-modal="true">
  <header class="b2-rb-header"><div><h2 id="b2RollbackReviewTitle">Revisión de rollback · Solo lectura</h2><small id="b2RollbackReviewMeta"></small></div><button type="button" id="b2RollbackReviewClose">Cerrar revisión</button></header>
  <p class="b2-rb-warning">La exploración es de solo lectura. Restaurar requiere revisión adicional, resolución de conflictos y confirmación física verificable.</p>

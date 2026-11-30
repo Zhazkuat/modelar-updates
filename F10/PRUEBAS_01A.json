@@ -1,0 +1,37 @@
+{
+  "version": "4.0.27-F01A",
+  "kind": "evaluacion-aislada-no-publicada",
+  "source": "git blob acdfb6820dce1ff6d0ab53bfd00466adb0236515",
+  "sourceCommit": "905605427061847276903bd54835495f0f29d8ec",
+  "sourceMethod": "choosedWorkingDirectory real extraída de HTML en V8; mocks de directoryHandle/IndexedDB/permisos; no prueba Windows",
+  "scenariosTotal": 14,
+  "scenariosPassed": 14,
+  "passed": [
+    "mismo handle y revisión",
+    "revisión distinta",
+    "old handle perdido",
+    "handle distinto mismo saveId",
+    "sin proyecto físico con id previo",
+    "carpeta nueva vacía sin referencia",
+    "bloqueo previo permanece",
+    "cancelación",
+    "fallo de lectura física",
+    "denegación permiso",
+    "IndexedDB ausente",
+    "IndexedDB rechaza",
+    "gesto provisional",
+    "confirmar bloqueo no persistente"
+  ],
+  "javascriptScriptsChecked": 27,
+  "javascriptScriptsPassed": 27,
+  "htmlIdsTotal": 718,
+  "htmlIdsUnique": 718,
+  "guards": [
+    "ModelarFolderStore.write conserva validación saveId",
+    "queueProjectCommit bloquea escrituras cuando folderReconcileRequired",
+    "restoreAutosave conserva datos del navegador si lock F01 persistente",
+    "rescate F9 y F01 exportables por acción explícita"
+  ],
+  "manualEdgeWindows": "PENDIENTE",
+  "status": "NO APTO PARA PUBLICAR"
+}

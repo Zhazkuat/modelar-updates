@@ -5,3 +5,8 @@
 Único ejecutable `Modelar.html`; no se cambia esquema de proyectos ni Biblioteca compartida. Siguen siendo autoridades `CONTEXT_AUTHORITY`, `syncUIAuthority`, F4 apariencia, F5 orbital, F6 contextos y F9 navegación protegida. El retorno de escena sin cambios no exige guardar; con cambios solicita comprobación física o consentimiento para recuperación en navegador, sin anunciar falsamente respaldo físico. Ayuda únicamente en Ajustes → Preferencias; Comunidad sin servicio habilitado.
 
 **Pendientes:** regresiones físicas en Edge/Windows, WebGL/Three.js/Rapier, permisos de carpeta, recuperación tras reinicio y reversión efectiva.
+
+
+## Fase 01 posterior a F9 — rama de desarrollo
+
+Se inicia reconciliación no destructiva de Carpeta madre y rescate F9. Paso 01A: vínculo de revisión con bloqueo físico persistente y exportación manual F9/F01. Bloque 01B de conciliación y pruebas Edge/Windows sin ejecutar. No es cambio oficial del canal.

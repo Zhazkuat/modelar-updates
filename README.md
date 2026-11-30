@@ -45,3 +45,8 @@ Esta actualización responde al informe de usuario de **90% de éxito** y a tres
 - Antes de sustituir el HTML, respaldar carpeta madre y proyectos; los permisos y la instalación física requieren autorización del usuario.
 - La clasificación es **evaluación**, no estabilidad certificada. Las pruebas E2E Windows/WebGL y reversión real continúan pendientes.
 - La aplicación no incorpora recursos personales ni migraciones de Biblioteca.
+
+
+## Fase 01 / Rama de desarrollo (NO PUBLICADA)
+
+La reparación de Carpeta madre se desarrolla en `desarrollo/fase01-carpeta-v4.0.27-01a`. Leer `F10/ROADMAP_CORRECTIVO.md` y `F10/FASE01_PASO01A.md`. Esta rama no es instalable ni actualiza `release.json`. La versión oficial sigue v4.0.27.
