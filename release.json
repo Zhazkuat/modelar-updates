@@ -2,20 +2,21 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.38",
-  "sha256HTML": "a3a8dc92e9dd495618436a3aff996ed4efd89ef62fe2b05cb42c2e09170d48ea",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_38.html",
+  "version": "4.0.47",
+  "sha256HTML": "d8cf4b80867f04dac5db1bcf5986ac4592309c47890e1a8be4d144f36c030f12",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_47.html",
   "status": "estable",
   "notes": [
-    "MODELAR v4.0.38 — corrección aprobada de sincronización, festejo y versión vigente.",
-    "La carpeta madre se recuerda por instalación y ya no se rechaza por no tener el mismo nombre que el HTML.",
-    "La reconexión conserva el handle histórico y separa permiso, identidad y revisión física antes de escribir.",
-    "El festejo verificado tiene una capa visible dentro de Carben y cubre el modo de movimiento reducido.",
-    "El payload interno deriva la versión de MODELAR_BUILD; la .26 no queda como versión instalada.",
-    "No se incluyen proyectos personales; la actualización es manual y la instalación activa no se modificó automáticamente."
+    "MODELAR v4.0.47 — corrección de persistencia de carpeta madre.",
+    "Cuando el navegador pierde el handle, la revisión física existente se adopta sin crear una revisión falsa en IndexedDB.",
+    "El estado pendiente se limpia solo cuando el contenido local y físico son compatibles; los conflictos reales siguen protegidos.",
+    "El guardado manual solicita permiso readwrite antes de escribir y verifica la lectura posterior.",
+    "La actualización es manual; no se instala automáticamente ni incluye proyectos personales.",
+    "Validación humana de Chrome/Edge Windows pendiente."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_38_ACTUALIZACION_ESTABLE.zip",
-  "sha256ZIP": "0bf1574ce2c4e4458fd7f83455e8db2a80226833938676aca51be6d16f74a1b4",
-  "sourceVersion": "4.0.37"
+  "packageUrl": "paquetes/Modelar_v4_0_47_ACTUALIZACION_ESTABLE.zip",
+  "sha256ZIP": "90ee9c8ccd2a64fb34644fe8167872312109dd945f76421ea29082f69defcccb",
+  "sourceVersion": "4.0.45"
 }
+
