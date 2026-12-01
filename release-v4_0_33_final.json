@@ -1,0 +1,20 @@
+{
+  "schema": "modelar-release-feed-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.33",
+  "sha256HTML": "d39ef701a9d65c5625e2657e9d2196912fbc3cddd8cf0e85ba7cffb5ce1ea477",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_33_final.html",
+  "status": "evaluacion",
+  "notes": [
+    "MODELAR v4.0.33 — la tarjeta del actualizador lee solo la fuente real seleccionada.",
+    "Los puntos avanzan con HTML, notas, integridad, escritura y arranque; cada verificación confirmada usa estado verde.",
+    "El festejo del taller se activa después de escritura y lectura exactas del HTML.",
+    "La confirmación y la apertura de la nueva build siguen siendo manuales; no hay instalación automática.",
+    "No se incluyen proyectos personales; validación visual, WebGL, Three.js/Rapier y Windows físico pendientes."
+  ],
+  "channel": "oficial",
+  "packageUrl": "paquetes/Modelar_v4_0_33_ACTUALIZADOR_REAL_EVALUACION_FINAL.zip",
+  "sha256ZIP": "828b67def8ca859fe15f727b7db9d71735e4b19ae5a95b94e5760dcd89edcff6",
+  "sourceVersion": "4.0.32"
+}
