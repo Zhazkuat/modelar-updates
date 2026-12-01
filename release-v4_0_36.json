@@ -1,0 +1,20 @@
+{
+  "schema": "modelar-release-feed-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.36",
+  "sha256HTML": "1f7eab161156aa9f03f60ceb90d778ff13e624e3ddec0f394a74854d97ce8081",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_36.html",
+  "status": "evaluacion",
+  "notes": [
+    "MODELAR v4.0.36 — recibo completo después del nuevo arranque.",
+    "Avisos compara la versión real y deja de anunciar una actualización ya escrita y verificada.",
+    "Los puntos de la carta se iluminan por paso; el nuevo arranque se confirma al abrir manualmente la nueva build.",
+    "La celebración puede verse en la pestaña anterior y recuperarse al mostrar el recibo de arranque.",
+    "No se incluyen proyectos personales; validación visual, WebGL, Three.js/Rapier y Windows físico pendientes."
+  ],
+  "channel": "oficial",
+  "packageUrl": "paquetes/Modelar_v4_0_36_ACTUALIZACION_EVALUACION.zip",
+  "sha256ZIP": "b61d5c119a80c8deabea148a92e9e34ca23abe82f2200267244ef034945c12ca",
+  "sourceVersion": "4.0.35"
+}
