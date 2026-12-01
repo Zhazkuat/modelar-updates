@@ -4,7 +4,7 @@
   "type": "actualizacion",
   "version": "4.0.31",
   "sha256HTML": "0a6b4f48f21ed9684f64af9ef6893b6b186ae5a12b8b1cdba9e1ccdd8bf8ba58",
-  "htmlUrl": "Modelar.html",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/01843f85bb80b237b7caf7e40711ed8dcf334fe7/Modelar.html",
   "status": "evaluacion",
   "notes": [
     "MODELAR v4.0.31 — el flujo de actualización usa una sola superficie: El mecánico de Modelar.",
