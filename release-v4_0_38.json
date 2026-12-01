@@ -1,0 +1,21 @@
+{
+  "schema": "modelar-release-feed-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.38",
+  "sha256HTML": "a3a8dc92e9dd495618436a3aff996ed4efd89ef62fe2b05cb42c2e09170d48ea",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_38.html",
+  "status": "estable",
+  "notes": [
+    "MODELAR v4.0.38 — corrección aprobada de sincronización, festejo y versión vigente.",
+    "La carpeta madre se recuerda por instalación y ya no se rechaza por no tener el mismo nombre que el HTML.",
+    "La reconexión conserva el handle histórico y separa permiso, identidad y revisión física antes de escribir.",
+    "El festejo verificado tiene una capa visible dentro de Carben y cubre el modo de movimiento reducido.",
+    "El payload interno deriva la versión de MODELAR_BUILD; la .26 no queda como versión instalada.",
+    "No se incluyen proyectos personales; la actualización es manual y la instalación activa no se modificó automáticamente."
+  ],
+  "channel": "oficial",
+  "packageUrl": "paquetes/Modelar_v4_0_38_ACTUALIZACION_ESTABLE.zip",
+  "sha256ZIP": "0bf1574ce2c4e4458fd7f83455e8db2a80226833938676aca51be6d16f74a1b4",
+  "sourceVersion": "4.0.37"
+}
