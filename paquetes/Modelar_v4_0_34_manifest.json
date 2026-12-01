@@ -1,0 +1,25 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.34",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "67857279D28B3E541B0BF54AAB278DB03996C31ABE34F6266919892667E4A85A",
+  "sha256Readme": "96A6D4359ACA539C286427A24A936CEFEA34854CE456E1076FF75B0DDE564B22",
+  "sourceVersion": "4.0.31",
+  "compatibleFrom": ["4.0.31", "4.0.32", "4.0.33"],
+  "destination": "ImagineWorlds/Modelar.html",
+  "phase": "Terreno limpio, materiales inteligentes y Biblioteca ImagineWorlds",
+  "status": "evaluacion",
+  "noUserData": true,
+  "published": true,
+  "contents": [
+    "Modelar.html",
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ]
+}
