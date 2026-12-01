@@ -1,3 +1,15 @@
+# Expediente de publicación — MODELAR v4.0.33
+
+La v4.0.33 corrige la tarjeta que parecía detenida: el progreso conserva su barra, pero ahora la evidencia avanza por cinco puntos reales. La tarjeta lee notas únicamente desde la fuente seleccionada; si no hay notas, lo indica. El festejo queda ligado a la escritura y lectura exactas confirmadas por el instalador.
+
+HTML SHA-256: `a0cd40717167e7b3d74904107278ff580c7b1ef7a3e10e0458ad63c298bd594a`; ZIP SHA-256: `7aba25be1ff9db3d845ed65e6f0bd0a179d1d46420a17c67c8951eced64badf1`; respaldo v4.0.32: `53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843`.
+
+Pruebas por terminal: identidad, parseo de 26 scripts clásicos, 5/5 unidades de carpeta, SHA-256 y contenido de ZIP. No se incluyen proyectos personales.
+
+Limitaciones: no se ejecutaron herramientas visuales, GUI, navegador, Playwright, Puppeteer, WebGL, Three.js, Rapier ni permisos físicos de Windows. Estado: evaluación, no estable.
+
+---
+
 # Expediente de publicación — MODELAR v4.0.32
 
 La v4.0.32 corrige la confusión visual por la que un registro histórico v4.0.26 aparecía en una superficie visible. La build actual queda identificada en el taller animado y el historial anterior se conserva fuera de esa vista.

@@ -1,3 +1,17 @@
+# CAMBIOS — MODELAR v4.0.33
+
+- La tarjeta del actualizador muestra únicamente versión, origen y notas reales aportadas por el manifiesto o `CAMBIOS.md`.
+- Los puntos de HTML reconocido, notas de origen, integridad declarada, escritura verificada y nuevo arranque avanzan de forma independiente.
+- Cada punto confirmado activa un estado y brillo verde; el porcentaje ya no es la única señal.
+- El festejo del mecánico se activa después de escritura y lectura exactas confirmadas.
+- La nueva build se abre manualmente; no hay instalación automática y no se modifican proyectos personales.
+
+HTML SHA-256: `a0cd40717167e7b3d74904107278ff580c7b1ef7a3e10e0458ad63c298bd594a`.
+ZIP SHA-256: `7aba25be1ff9db3d845ed65e6f0bd0a179d1d46420a17c67c8951eced64badf1`.
+Respaldo v4.0.32: `versiones/Modelar_v4_0_32.html`, SHA-256 `53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843`.
+
+---
+
 # CAMBIOS — MODELAR v4.0.32
 
 - El panel operativo muestra `BUILD ACTUAL · v4.0.32`.

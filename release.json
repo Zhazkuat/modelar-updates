@@ -2,19 +2,19 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.32",
-  "sha256HTML": "53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_32.html",
+  "version": "4.0.33",
+  "sha256HTML": "a0cd40717167e7b3d74904107278ff580c7b1ef7a3e10e0458ad63c298bd594a",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_33.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.32 — el panel operativo identifica explícitamente la build actual.",
-    "El registro histórico v4.0.26 no se presenta como estado vigente en la superficie operativa.",
-    "El historial técnico se conserva fuera de la vista operativa para mantener trazabilidad.",
-    "La búsqueda, confirmación, escritura y apertura siguen siendo manuales y verificadas.",
+    "MODELAR v4.0.33 — la tarjeta del actualizador lee solo la fuente real seleccionada.",
+    "Los puntos avanzan con HTML, notas, integridad, escritura y arranque; cada verificación confirmada usa estado verde.",
+    "El festejo del taller se activa después de escritura y lectura exactas del HTML.",
+    "La confirmación y la apertura de la nueva build siguen siendo manuales; no hay instalación automática.",
     "No se incluyen proyectos personales; validación visual, WebGL, Three.js/Rapier y Windows físico pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_32_IDENTIDAD_ACTUALIZADOR_EVALUACION.zip",
-  "sha256ZIP": "9fc075011674159484ba9882a7cc44836eb3cbac68215c64e7f600ffc037aedd",
-  "sourceVersion": "4.0.31"
+  "packageUrl": "paquetes/Modelar_v4_0_33_ACTUALIZADOR_REAL_EVALUACION.zip",
+  "sha256ZIP": "7aba25be1ff9db3d845ed65e6f0bd0a179d1d46420a17c67c8951eced64badf1",
+  "sourceVersion": "4.0.32"
 }
