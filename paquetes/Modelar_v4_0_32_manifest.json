@@ -1,0 +1,26 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.32",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843",
+  "sha256Readme": "f7e9f379cf62c21c33e8efdeaacc71f7e16eb022fbdfba1fb3ea085392a2ccff",
+  "sourceVersion": "4.0.31",
+  "compatibleFrom": ["4.0.31"],
+  "destination": "ImagineWorlds/Modelar.html",
+  "phase": "Identidad visible del actualizador",
+  "status": "evaluacion",
+  "noUserData": true,
+  "published": true,
+  "contents": [
+    "Modelar.html",
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ]
+}
+

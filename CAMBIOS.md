@@ -1,3 +1,12 @@
+# CAMBIOS — MODELAR v4.0.32
+
+- El panel operativo muestra `BUILD ACTUAL · v4.0.32`.
+- La vista visible de Desarrollo usa `BUILD_HISTORY_VISIBLE` y no presenta v4.0.26 como versión vigente.
+- El historial técnico y la documentación anterior permanecen conservados fuera de la superficie operativa.
+- El actualizador integrado, sus confirmaciones y sus protecciones no se modifican.
+
+---
+
 # CAMBIOS — MODELAR v4.0.31
 
 ## Actualizador integrado como superficie única

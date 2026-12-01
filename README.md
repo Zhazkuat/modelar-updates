@@ -1,3 +1,16 @@
+# MODELAR v4.0.32 — Identidad visible del actualizador · Evaluación
+
+**CANAL OFICIAL DE EVALUACIÓN. NO CERTIFICADA COMO ESTABLE.** Publicación de evaluación desde v4.0.31.
+
+El panel operativo marca explícitamente la build actual y deja fuera de esa superficie el registro histórico v4.0.26. El historial completo se conserva para trazabilidad; no se instala ni busca automáticamente.
+
+HTML SHA-256: `53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843`.
+ZIP SHA-256: `9fc075011674159484ba9882a7cc44836eb3cbac68215c64e7f600ffc037aedd`.
+Respaldo v4.0.31: `versiones/Modelar_v4_0_31.html`, SHA-256 `0a6b4f48f21ed9684f64af9ef6893b6b186ae5a12b8b1cdba9e1ccdd8bf8ba58`.
+Pruebas no visuales: 26 scripts clásicos parseados, 7/7 instalador, 5/5 núcleo y 8/8 filesystem. Validación visual, WebGL, Three.js/Rapier y Windows físico pendientes.
+
+---
+
 # MODELAR v4.0.31 — Actualizador integrado · Evaluación
 
 **CANAL OFICIAL DE EVALUACIÓN. NO CERTIFICADA COMO ESTABLE.** Publicación de evaluación desde v4.0.30.

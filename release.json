@@ -2,19 +2,19 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.31",
-  "sha256HTML": "0a6b4f48f21ed9684f64af9ef6893b6b186ae5a12b8b1cdba9e1ccdd8bf8ba58",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_31.html",
+  "version": "4.0.32",
+  "sha256HTML": "53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_32.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.31 — el flujo de actualización usa una sola superficie: El mecánico de Modelar.",
-    "La ventana histórica de notas y progreso ya no se abre después de verificar una build.",
-    "La confirmación, la escritura y la apertura del HTML nuevo siguen siendo manuales y verificadas.",
-    "No se incluyen proyectos personales ni se modifica automáticamente ImagineWorlds.",
-    "Pruebas no visuales: parseo de scripts y suites F3 heredadas; validación visual, WebGL, Three.js/Rapier y Windows físico pendientes."
+    "MODELAR v4.0.32 — el panel operativo identifica explícitamente la build actual.",
+    "El registro histórico v4.0.26 no se presenta como estado vigente en la superficie operativa.",
+    "El historial técnico se conserva fuera de la vista operativa para mantener trazabilidad.",
+    "La búsqueda, confirmación, escritura y apertura siguen siendo manuales y verificadas.",
+    "No se incluyen proyectos personales; validación visual, WebGL, Three.js/Rapier y Windows físico pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_31_ACTUALIZADOR_INTEGRADO_EVALUACION.zip",
-  "sha256ZIP": "6da312f8ce436e916c23ec51bb20745c57c9cc44092e509c2b58589025b0aa59",
-  "sourceVersion": "4.0.30"
+  "packageUrl": "paquetes/Modelar_v4_0_32_IDENTIDAD_ACTUALIZADOR_EVALUACION.zip",
+  "sha256ZIP": "9fc075011674159484ba9882a7cc44836eb3cbac68215c64e7f600ffc037aedd",
+  "sourceVersion": "4.0.31"
 }

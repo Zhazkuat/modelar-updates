@@ -1,0 +1,16 @@
+{
+  "schema": "modelar-publication-v1",
+  "app": "Modelar",
+  "version": "4.0.32",
+  "status": "evaluacion",
+  "sourceVersion": "4.0.31",
+  "html": "Modelar.html",
+  "sha256HTML": "53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843",
+  "package": "paquetes/Modelar_v4_0_32_IDENTIDAD_ACTUALIZADOR_EVALUACION.zip",
+  "sha256ZIP": "9fc075011674159484ba9882a7cc44836eb3cbac68215c64e7f600ffc037aedd",
+  "previous": "versiones/Modelar_v4_0_31.html",
+  "sha256PreviousHTML": "0a6b4f48f21ed9684f64af9ef6893b6b186ae5a12b8b1cdba9e1ccdd8bf8ba58",
+  "automaticInstall": false,
+  "visualValidationRequired": true,
+  "noUserData": true
+}

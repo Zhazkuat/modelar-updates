@@ -1,3 +1,15 @@
+# Expediente de publicación — MODELAR v4.0.32
+
+La v4.0.32 corrige la confusión visual por la que un registro histórico v4.0.26 aparecía en una superficie visible. La build actual queda identificada en el taller animado y el historial anterior se conserva fuera de esa vista.
+
+HTML SHA-256: `53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843`; ZIP SHA-256: `9fc075011674159484ba9882a7cc44836eb3cbac68215c64e7f600ffc037aedd`; respaldo v4.0.31: `0a6b4f48f21ed9684f64af9ef6893b6b186ae5a12b8b1cdba9e1ccdd8bf8ba58`.
+
+Pruebas por terminal: parseo de scripts, F3-UPD-01…07, F3-U01…U05 y F3-FS-01…08. No se incluyen proyectos personales.
+
+Limitaciones: no se ejecutaron herramientas visuales, GUI, navegador, Playwright, Puppeteer, WebGL, Three.js, Rapier ni permisos físicos de Windows. Estado: evaluación, no estable.
+
+---
+
 # Expediente de publicación — MODELAR v4.0.31
 
 La v4.0.31 corrige la superficie de actualización sin alterar el formato de proyecto ni los datos del usuario. La build .30 mostraba el panel nuevo en reposo, pero después de verificar una versión abría la ventana histórica. La .31 mantiene todo el flujo normal dentro del panel nuevo.
