@@ -2,19 +2,19 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.36",
-  "sha256HTML": "1f7eab161156aa9f03f60ceb90d778ff13e624e3ddec0f394a74854d97ce8081",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_36.html",
+  "version": "4.0.37",
+  "sha256HTML": "ac92344b02cd5d55a2651036b702c7c0bfda0915dadc0b6392424e797560b3db",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_37.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.36 — recibo completo después del nuevo arranque.",
-    "Avisos compara la versión real y deja de anunciar una actualización ya escrita y verificada.",
-    "Los puntos de la carta se iluminan por paso; el nuevo arranque se confirma al abrir manualmente la nueva build.",
-    "La celebración puede verse en la pestaña anterior y recuperarse al mostrar el recibo de arranque.",
+    "MODELAR v4.0.37 — buzón con recorrido de Carben, carta real y Mochila ordenada.",
+    "Avisos y entrada normal entregan el release verificado al mismo escenario de actualización.",
+    "Modificar abre directamente el mundo editable y los mundos nuevos no generan terreno por defecto.",
+    "La Biblioteca registra todos los GLB de los tres paquetes ImagineWorlds sin modificar sus fuentes.",
     "No se incluyen proyectos personales; validación visual, WebGL, Three.js/Rapier y Windows físico pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_36_ACTUALIZACION_EVALUACION.zip",
-  "sha256ZIP": "b61d5c119a80c8deabea148a92e9e34ca23abe82f2200267244ef034945c12ca",
-  "sourceVersion": "4.0.35"
+  "packageUrl": "paquetes/Modelar_v4_0_37_ACTUALIZACION_EVALUACION.zip",
+  "sha256ZIP": "5a83fd280855b9d346ef88476e960066c72d9247ba5af52132c4427bbb4c6da8",
+  "sourceVersion": "4.0.36"
 }

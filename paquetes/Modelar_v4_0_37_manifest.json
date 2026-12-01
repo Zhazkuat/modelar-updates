@@ -1,0 +1,25 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.37",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "AC92344B02CD5D55A2651036B702C7C0BFDA0915DADC0B6392424E797560B3DB",
+  "sha256Readme": "70D64C8E835979F92087D2710BE7A30F4099E8AE7F25616CCDAD26078B4F1BE5",
+  "sourceVersion": "4.0.36",
+  "compatibleFrom": ["4.0.31", "4.0.32", "4.0.33", "4.0.34", "4.0.35", "4.0.36"],
+  "destination": "ImagineWorlds/Modelar.html",
+  "phase": "Buzón, carta, mochila y mundo editable directo",
+  "status": "evaluacion",
+  "noUserData": true,
+  "published": true,
+  "contents": [
+    "Modelar.html",
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ]
+}
