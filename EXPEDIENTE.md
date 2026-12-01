@@ -2,7 +2,7 @@
 
 La v4.0.33 corrige la tarjeta que parecía detenida: el progreso conserva su barra, pero ahora la evidencia avanza por cinco puntos reales. La tarjeta lee notas únicamente desde la fuente seleccionada; si no hay notas, lo indica. El festejo queda ligado a la escritura y lectura exactas confirmadas por el instalador.
 
-HTML SHA-256: `a0cd40717167e7b3d74904107278ff580c7b1ef7a3e10e0458ad63c298bd594a`; ZIP SHA-256: `7aba25be1ff9db3d845ed65e6f0bd0a179d1d46420a17c67c8951eced64badf1`; respaldo v4.0.32: `53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843`.
+HTML SHA-256: `d39ef701a9d65c5625e2657e9d2196912fbc3cddd8cf0e85ba7cffb5ce1ea477`; ZIP SHA-256: `828b67def8ca859fe15f727b7db9d71735e4b19ae5a95b94e5760dcd89edcff6`; respaldo v4.0.32: `53308e51d1a259d4e52a791d6a780526568d751dfaa23156244dc8d52e037843`.
 
 Pruebas por terminal: identidad, parseo de 26 scripts clásicos, 5/5 unidades de carpeta, SHA-256 y contenido de ZIP. No se incluyen proyectos personales.
 
