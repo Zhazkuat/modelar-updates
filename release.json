@@ -2,19 +2,19 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.34",
-  "sha256HTML": "67857279d28b3e541b0bf54aab278db03996c31abe34f6266919892667e4a85a",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_34.html",
+  "version": "4.0.35",
+  "sha256HTML": "8ed43d63fb513ddcea078631222d14f163860014ff612b198db9f5ae059f7113",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_35.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.34 — Terreno limpio gris, iluminado y aislado, con máscaras de materiales y pintura regional.",
-    "Biblioteca ImagineWorlds conserva procedencia, paquetes, variantes y animaciones reales cuando existen.",
-    "El visor 3D de Biblioteca es de consulta; el movimiento y la rotación no modifican la fuente.",
-    "La actualización y la apertura de la nueva build siguen siendo manuales; no hay instalación automática.",
-    "La validación visual, WebGL, Three.js/Rapier, runtime Windows, CMake/MSVC y rollback físico siguen pendientes."
+    "MODELAR v4.0.35 — corrección del recibo de actualización y la celebración del actualizador.",
+    "Avisos compara la versión real del HTML y deja de anunciar una build ya escrita y verificada.",
+    "Los puntos de la carta muestran estados verdes por candidato, notas, integridad y escritura.",
+    "La celebración dura más tiempo; el nuevo arranque solo se confirma al abrir manualmente el HTML.",
+    "No se incluyen proyectos personales; validación visual, WebGL, Three.js/Rapier y Windows físico pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_34_ACTUALIZACION_EVALUACION.zip",
-  "sha256ZIP": "4d4c8c25ac8cfc1fc784dfc18588e7ca44d1f6236a59adfb70df89f214c1951d",
-  "sourceVersion": "4.0.31"
+  "packageUrl": "paquetes/Modelar_v4_0_35_ACTUALIZACION_EVALUACION.zip",
+  "sha256ZIP": "e414fddf0c3fd1421cb855ae60b770fc96a34a2490d8a60a5670f450708d05f5",
+  "sourceVersion": "4.0.34"
 }
