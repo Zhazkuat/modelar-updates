@@ -4,7 +4,7 @@ La v4.0.30 corrige tres defectos de continuidad: una verificación de release qu
 
 ## Evidencia
 
-- HTML: d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3; ZIP: f466ebb2caf494822a6ca1e71544548e39ec0f2d6e9e99d594ad5543e19fc46b; reversión: 43bcc98b7910265390bd4bd188f84b61456b18fc038736adc4c42e477cf98ddd.
+- HTML: d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3; ZIP: 664bf66e4b6b6b9a23501c05deb083573242e6bade059404464f62ef8609ac37; reversión: 43bcc98b7910265390bd4bd188f84b61456b18fc038736adc4c42e477cf98ddd.
 - Pruebas por terminal: identidad/contrato, ausencia de consulta automática, 5/5 núcleo de carpeta, 8/8 filesystem y 7/7 instalador.
 - Sin datos personales: no se incluyeron proyectos, Biblioteca ni respaldos del usuario.
 
