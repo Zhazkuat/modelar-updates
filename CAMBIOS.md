@@ -1,3 +1,14 @@
+# CAMBIOS — MODELAR v4.0.31
+
+## Actualizador integrado como superficie única
+
+- Se corrigió la regresión por la que el flujo nuevo abría `updateExperienceModal`, la pantalla histórica de la captura.
+- El panel nuevo **El mecánico de Modelar** concentra paquete verificado, notas, confirmación, progreso, resultado y apertura de la nueva build.
+- Se conserva la protección de proyecto, respaldo temporal, verificación del archivo, rollback y confirmación del nuevo arranque.
+- No hay búsqueda ni instalación automática.
+
+---
+
 # Cambios — MODELAR v4.0.30
 
 - Se corrigió la identidad interna de release para que metadato, constante, etiquetas, historial y README integrado terminen en v4.0.30.

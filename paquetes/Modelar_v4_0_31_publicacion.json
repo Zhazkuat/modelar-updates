@@ -1,0 +1,16 @@
+{
+  "schema": "modelar-publication-v1",
+  "app": "Modelar",
+  "version": "4.0.31",
+  "status": "evaluacion",
+  "sourceVersion": "4.0.30",
+  "html": "Modelar.html",
+  "sha256HTML": "0a6b4f48f21ed9684f64af9ef6893b6b186ae5a12b8b1cdba9e1ccdd8bf8ba58",
+  "package": "paquetes/Modelar_v4_0_31_ACTUALIZADOR_INTEGRADO_EVALUACION.zip",
+  "sha256ZIP": "6da312f8ce436e916c23ec51bb20745c57c9cc44092e509c2b58589025b0aa59",
+  "previous": "versiones/Modelar_v4_0_30.html",
+  "sha256PreviousHTML": "d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3",
+  "automaticInstall": false,
+  "visualValidationRequired": true,
+  "noUserData": true
+}

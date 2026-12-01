@@ -1,3 +1,19 @@
+# MODELAR v4.0.31 — Actualizador integrado · Evaluación
+
+**CANAL OFICIAL DE EVALUACIÓN. NO CERTIFICADA COMO ESTABLE.** Publicación de evaluación desde v4.0.30.
+
+- La búsqueda, confirmación, progreso y resultado usan el panel nuevo **El mecánico de Modelar**.
+- La ventana histórica de notas y progreso ya no se abre durante el flujo normal.
+- La instalación continúa requiriendo confirmación explícita, escritura verificada y apertura separada del HTML nuevo.
+- No se modifican proyectos personales ni se instala automáticamente.
+
+HTML SHA-256: `0a6b4f48f21ed9684f64af9ef6893b6b186ae5a12b8b1cdba9e1ccdd8bf8ba58`.
+ZIP SHA-256: `6da312f8ce436e916c23ec51bb20745c57c9cc44092e509c2b58589025b0aa59`.
+Respaldo v4.0.30: `versiones/Modelar_v4_0_30.html`, SHA-256 `d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3`.
+Pruebas no visuales: parseo de scripts y suites heredadas F3-UPD-01…07, F3-U01…U05 y F3-FS-01…08. Validación visual, WebGL, Three.js/Rapier y Windows físico pendientes.
+
+---
+
 # MODELAR v4.0.30 — Canal manual y reconexión segura · Evaluación
 
 **CANAL OFICIAL DE EVALUACIÓN. NO CERTIFICADA COMO ESTABLE.** Publicación de evaluación desde v4.0.29.

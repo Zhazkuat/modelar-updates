@@ -1,3 +1,21 @@
+# Expediente de publicación — MODELAR v4.0.31
+
+La v4.0.31 corrige la superficie de actualización sin alterar el formato de proyecto ni los datos del usuario. La build .30 mostraba el panel nuevo en reposo, pero después de verificar una versión abría la ventana histórica. La .31 mantiene todo el flujo normal dentro del panel nuevo.
+
+## Evidencia
+
+- HTML SHA-256: `0a6b4f48f21ed9684f64af9ef6893b6b186ae5a12b8b1cdba9e1ccdd8bf8ba58`.
+- ZIP SHA-256: `6da312f8ce436e916c23ec51bb20745c57c9cc44092e509c2b58589025b0aa59`.
+- Respaldo: `versiones/Modelar_v4_0_30.html`, SHA-256 `d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3`.
+- Pruebas por terminal: 26 scripts clásicos parseados, 1 módulo identificado, 7/7 instalador, 5/5 núcleo y 8/8 filesystem.
+- Sin proyectos personales ni Biblioteca dentro del paquete.
+
+## Limitaciones
+
+No se ejecutaron herramientas visuales, GUI, navegador, Playwright, Puppeteer, WebGL, Three.js, Rapier ni permisos físicos de Windows. Estado: evaluación, no estable.
+
+---
+
 # Expediente de publicación — MODELAR v4.0.30
 
 La v4.0.30 corrige tres defectos de continuidad: una verificación de release que no reconocía como última la build vigente, una consulta automática del canal al abrir Actualizaciones y un estado inicial que presentaba una carpeta no elegida como desconectada. También evita reutilizar una carpeta madre recordada de otra instalación y separa el estado local por carpeta de instalación.

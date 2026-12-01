@@ -2,20 +2,19 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.30",
-  "sha256HTML": "d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3",
+  "version": "4.0.31",
+  "sha256HTML": "0a6b4f48f21ed9684f64af9ef6893b6b186ae5a12b8b1cdba9e1ccdd8bf8ba58",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.30 — corrección del canal manual y reconexión segura. No certificada como estable.",
-    "Abrir Herramientas ya no consulta el canal por sí solo; la búsqueda requiere el botón Buscar nueva versión y la instalación requiere confirmación explícita.",
-    "El indicador distingue Sin conectar de Desconectada y no reutiliza automáticamente la carpeta madre de otra instalación.",
-    "El estado local del proyecto se separa por instalación para evitar recuperar por error un proyecto anterior en una carpeta nueva.",
-    "Pruebas reales no visuales: 5/5 núcleo de carpeta, 8/8 filesystem, 7/7 instalador; navegador/WebGL/Windows físico pendientes.",
-    "No se incluyen proyectos personales ni se modifica la carpeta ImagineWorlds v4.0.29 local."
+    "MODELAR v4.0.31 — el flujo de actualización usa una sola superficie: El mecánico de Modelar.",
+    "La ventana histórica de notas y progreso ya no se abre después de verificar una build.",
+    "La confirmación, la escritura y la apertura del HTML nuevo siguen siendo manuales y verificadas.",
+    "No se incluyen proyectos personales ni se modifica automáticamente ImagineWorlds.",
+    "Pruebas no visuales: parseo de scripts y suites F3 heredadas; validación visual, WebGL, Three.js/Rapier y Windows físico pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_30_CANAL_MANUAL_EVALUACION.zip",
-  "sha256ZIP": "664bf66e4b6b6b9a23501c05deb083573242e6bade059404464f62ef8609ac37",
-  "sourceVersion": "4.0.29"
+  "packageUrl": "paquetes/Modelar_v4_0_31_ACTUALIZADOR_INTEGRADO_EVALUACION.zip",
+  "sha256ZIP": "6da312f8ce436e916c23ec51bb20745c57c9cc44092e509c2b58589025b0aa59",
+  "sourceVersion": "4.0.30"
 }
