@@ -1,0 +1,27 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.30",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3",
+  "sha256Readme": "e87decac46ae96d2d76dcaec44f7b31676be94103d6eab7739b669763b88797b",
+  "sourceVersion": "4.0.29",
+  "compatibleFrom": [
+    "4.0.29"
+  ],
+  "destination": "ImagineWorlds/Modelar.html",
+  "phase": "Canal manual y reconexión segura",
+  "status": "evaluacion",
+  "noUserData": true,
+  "published": true,
+  "contents": [
+    "Modelar.html",
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ]
+}

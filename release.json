@@ -2,21 +2,20 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.29",
-  "sha256HTML": "43bcc98b7910265390bd4bd188f84b61456b18fc038736adc4c42e477cf98ddd",
+  "version": "4.0.30",
+  "sha256HTML": "d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3",
   "htmlUrl": "Modelar.html",
   "status": "evaluacion",
   "notes": [
-    "MODELAR v4.0.29 — publicación de evaluación para recepción interna de modelos. No certificada como estable.",
-    "La lógica interna admite GLB, GLTF, OBJ, STL y PLY en Modelado, constructor de mundos, transferencia, ZIP, actualización y preparador offline.",
-    "La interfaz no anuncia todavía los formatos ni incorpora una bienvenida o ubicación visual; esa decisión queda pendiente.",
-    "Evidencia no visual: 26 scripts clásicos y 1 módulo ES con sintaxis válida; regresión F3 heredada 5/5, 8/8, 7/7 y 4/4.",
-    "Edge/Windows, WebGL, motor 3D, mallas reales, permisos, reinicio y rollback físico pendientes.",
-    "ZIP y manifiesto: paquetes/Modelar_v4_0_29_FORMATOS_EVALUACION.zip y paquetes/Modelar_v4_0_29_publicacion.json.",
-    "Respaldo v4.0.28: versiones/Modelar_v4_0_28.html. No contiene proyectos personales."
+    "MODELAR v4.0.30 — corrección del canal manual y reconexión segura. No certificada como estable.",
+    "Abrir Herramientas ya no consulta el canal por sí solo; la búsqueda requiere el botón Buscar nueva versión y la instalación requiere confirmación explícita.",
+    "El indicador distingue Sin conectar de Desconectada y no reutiliza automáticamente la carpeta madre de otra instalación.",
+    "El estado local del proyecto se separa por instalación para evitar recuperar por error un proyecto anterior en una carpeta nueva.",
+    "Pruebas reales no visuales: 5/5 núcleo de carpeta, 8/8 filesystem, 7/7 instalador; navegador/WebGL/Windows físico pendientes.",
+    "No se incluyen proyectos personales ni se modifica la carpeta ImagineWorlds v4.0.29 local."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_29_FORMATOS_EVALUACION.zip",
-  "sha256ZIP": "989fce54e66fe028eb9c44eea0932378394b4e8831ad2d1e950fa005ac59c963",
-  "sourceVersion": "4.0.28"
+  "packageUrl": "paquetes/Modelar_v4_0_30_CANAL_MANUAL_EVALUACION.zip",
+  "sha256ZIP": "f466ebb2caf494822a6ca1e71544548e39ec0f2d6e9e99d594ad5543e19fc46b",
+  "sourceVersion": "4.0.29"
 }

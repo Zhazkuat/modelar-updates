@@ -1,3 +1,19 @@
+# Expediente de publicación — MODELAR v4.0.30
+
+La v4.0.30 corrige tres defectos de continuidad: una verificación de release que no reconocía como última la build vigente, una consulta automática del canal al abrir Actualizaciones y un estado inicial que presentaba una carpeta no elegida como desconectada. También evita reutilizar una carpeta madre recordada de otra instalación y separa el estado local por carpeta de instalación.
+
+## Evidencia
+
+- HTML: d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3; ZIP: f466ebb2caf494822a6ca1e71544548e39ec0f2d6e9e99d594ad5543e19fc46b; reversión: 43bcc98b7910265390bd4bd188f84b61456b18fc038736adc4c42e477cf98ddd.
+- Pruebas por terminal: identidad/contrato, ausencia de consulta automática, 5/5 núcleo de carpeta, 8/8 filesystem y 7/7 instalador.
+- Sin datos personales: no se incluyeron proyectos, Biblioteca ni respaldos del usuario.
+
+## Limitaciones
+
+No se ejecutaron herramientas visuales, GUI, navegador, Playwright, Puppeteer, WebGL, Three.js, Rapier ni el diálogo nativo de carpetas. La reconexión, guardado físico, cierre/reapertura y rollback en Windows quedan pendientes. Estado: EVALUACION, no estable.
+
+## Historial v4.0.29 conservado
+
 # Expediente de entrega — MODELAR v4.0.29 (evaluación)
 
 La build v4.0.29 se publica desde v4.0.28 para dejar preparadas funciones internas de recepción de modelos GLB, GLTF, OBJ, STL y PLY. No se añadieron rótulos, bienvenida ni ubicación visual para los formatos; esa decisión queda pendiente.

@@ -1,3 +1,14 @@
+# Cambios — MODELAR v4.0.30
+
+- Se corrigió la identidad interna de release para que metadato, constante, etiquetas, historial y README integrado terminen en v4.0.30.
+- Se eliminó la consulta automática al abrir Actualizaciones; la búsqueda y la instalación quedan bajo acción explícita del usuario.
+- Se distingue `Sin conectar` de `Desconectada` y se informa mejor cuando el navegador no permite seleccionar carpetas.
+- Se ignora una carpeta madre de otra instalación y se aísla el estado local del proyecto por carpeta de instalación.
+- Se conservan la protección de datos, la verificación SHA-256, la confirmación humana, el rollback pendiente y el ejecutable único `Modelar.html`.
+- No se modifican proyectos personales, Biblioteca compartida ni construcciones del usuario.
+
+## Historial anterior conservado
+
 # MODELAR v4.0.29 — Publicación de evaluación
 
 - Nueva build desde v4.0.28 con recepción interna de GLB, GLTF, OBJ, STL y PLY.

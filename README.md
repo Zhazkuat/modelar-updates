@@ -1,3 +1,25 @@
+# MODELAR v4.0.30 — Canal manual y reconexión segura · Evaluación
+
+**CANAL OFICIAL DE EVALUACIÓN. NO CERTIFICADA COMO ESTABLE.** Publicación de evaluación desde v4.0.29.
+
+## Correcciones de esta build
+
+- Abrir Herramientas ya no consulta el canal automáticamente; el usuario pulsa `Buscar nueva versión` cuando decide comprobarlo.
+- La instalación conserva la confirmación explícita, los permisos y la verificación posterior al reinicio. No hay actualización silenciosa.
+- El estado inicial de carpeta madre es `Sin conectar`; `Desconectada` se reserva para permisos o revisiones previamente enlazados que dejaron de estar confirmados.
+- Una carpeta madre recordada de otra instalación se ignora hasta que el usuario elige explícitamente la correcta.
+- El estado local del proyecto queda separado por instalación para evitar que una carpeta nueva recupere datos de otra instalación del navegador.
+
+## Integridad y límites
+
+- HTML SHA-256: `d04737eac5fbcb82c0f6c0f027813353a6a494c96fd64c250c2dcb727e229be3`.
+- ZIP: `paquetes/Modelar_v4_0_30_CANAL_MANUAL_EVALUACION.zip`, SHA-256 `f466ebb2caf494822a6ca1e71544548e39ec0f2d6e9e99d594ad5543e19fc46b`.
+- Respaldo para reversión: `versiones/Modelar_v4_0_29.html`, SHA-256 `43bcc98b7910265390bd4bd188f84b61456b18fc038736adc4c42e477cf98ddd`.
+- Pruebas no visuales: 5/5 núcleo de carpeta, 8/8 filesystem y 7/7 instalador.
+- Edge/Windows, GUI, WebGL, Three.js, Rapier, mallas reales, permisos físicos, reinicio y rollback físico permanecen pendientes.
+
+## Historial anterior conservado
+
 # MODELAR v4.0.29 — Recepción interna de modelos · Evaluación
 
 **CANAL OFICIAL DE EVALUACIÓN. NO CERTIFICADA COMO ESTABLE.** Publicación de evaluación desde v4.0.28.
