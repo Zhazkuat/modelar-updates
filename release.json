@@ -2,23 +2,24 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.48",
-  "sha256HTML": "b79415ca200fa9d8dbf02a4e827033de79a3a6c12848af4d0e5103856933ccf0",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_48.html",
+  "version": "4.0.49",
+  "sha256HTML": "73fc2ba91ca8780aafa318d43b3f5c49dfe884dfa888ca6c2a87f3862c607247",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_49.html",
   "status": "estable",
   "notes": [
-    "MODELAR v4.0.48 — corrección del desvío al actualizador histórico.",
-    "Actualizaciones conserva la superficie integrada nueva y ya no abre automáticamente el iframe Carben legado.",
-    "La tarjeta, las notas de origen, la confirmación, el progreso y el resultado permanecen en el panel oficial.",
+    "MODELAR v4.0.49 — salida segura de Modelar y Modificar mapa.",
+    "Menú, Inicio, cambio de módulo y Escape guardan antes de salir y limpian el contexto sin dejar al usuario atrapado.",
+    "Modificar mapa ya no usa un prompt GUARDAR/DESCARTAR/CANCELAR: guarda automáticamente antes de cerrar.",
+    "Si el guardado físico no puede confirmarse, el mapa permanece abierto y conserva la recuperación del navegador.",
     "La instalación sigue siendo manual, con permiso explícito, SHA-256, rollback y apertura separada del HTML nuevo.",
     "No se modifican proyectos personales, Biblioteca ni mundos existentes.",
     "La actualización es manual; no se instala automáticamente ni incluye proyectos personales.",
     "Validación humana de Chrome/Edge Windows pendiente."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_48_ACTUALIZACION_ESTABLE.zip",
-  "sha256ZIP": "c2e967fb13e0eac1f576911ab5ede2f587dd06761f14ca3b12cff4b97ff17b6b",
-  "sourceVersion": "4.0.47"
+  "packageUrl": "paquetes/Modelar_v4_0_49_ACTUALIZACION_ESTABLE.zip",
+  "sha256ZIP": "3afd62622f8bca05cc842da6cfa51dbdb4db864ed2763c1e36ae388a05599f46",
+  "sourceVersion": "4.0.48"
 }
 
 

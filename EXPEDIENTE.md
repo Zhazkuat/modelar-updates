@@ -24,6 +24,18 @@ Limitaciones: no se ejecutaron herramientas visuales, GUI, navegador, Playwright
 
 # Expediente de publicación — MODELAR v4.0.31
 
+# Expediente de publicación — MODELAR v4.0.49
+
+La v4.0.49 corrige dos bloqueos de navegación. En Modelar, algunas entradas llamaban directamente a Inicio o al cambio de módulo sin ejecutar F3. En Modificar mapa, la salida dependía de un prompt de texto que podía dejar al usuario atrapado.
+
+La nueva autoridad `requestSafeNavigation` detiene primero Jugar/Modificar, guarda el mapa cuando hay cambios o sincronización pendiente, limpia el contexto y abre el destino. Escape utiliza la misma ruta. Si el guardado físico no puede confirmarse, no se cierra el mapa y se informa el motivo.
+
+Evidencia: HTML SHA-256 `73fc2ba91ca8780aafa318d43b3f5c49dfe884dfa888ca6c2a87f3862c607247`; ZIP SHA-256 `3afd62622f8bca05cc842da6cfa51dbdb4db864ed2763c1e36ae388a05599f46`. No se incluyen proyectos personales.
+
+Pruebas por terminal: parseo de 27 scripts, ausencia del prompt histórico, rutas de navegación segura, manifiesto, ZIP y SHA-256. Navegador, WebGL, Three.js, Rapier y permisos físicos Windows: pendientes de validación humana.
+
+---
+
 # Expediente de publicación — MODELAR v4.0.48
 
 La v4.0.48 corrige el defecto reproducido en la .47: `setToolsView('updates')` ejecutaba `ModelarCarbenHost.enter()`, activaba la clase `is-carben` y ocultaba el panel integrado nuevo. La corrección fuerza la salida del iframe histórico y deja la confirmación integrada como superficie oficial.

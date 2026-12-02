@@ -1,3 +1,14 @@
+# MODELAR v4.0.49 — Salida segura · Publicación estable
+
+La v4.0.49 corrige las salidas bloqueadas de Modelar y Modificar mapa. Menú, Inicio, cambio de módulo y Escape pasan por una salida segura: guardan primero, limpian el contexto y permiten continuar sin quedar atrapado. Modificar mapa ya no solicita comandos escritos para decidir si guardar o descartar.
+
+HTML SHA-256: `73fc2ba91ca8780aafa318d43b3f5c49dfe884dfa888ca6c2a87f3862c607247`.
+ZIP SHA-256: `3afd62622f8bca05cc842da6cfa51dbdb4db864ed2763c1e36ae388a05599f46`.
+Origen: v4.0.48. Instalación manual; no se incluyen proyectos personales ni cambios de Biblioteca.
+Pruebas de terminal aprobadas: 27 scripts, ausencia del prompt histórico, rutas de salida, SHA-256 y ZIP. Validación humana Windows/WebGL pendiente.
+
+---
+
 # MODELAR v4.0.48 — Actualizador integrado · Publicación estable
 
 La v4.0.48 corrige el desvío que abría automáticamente el formato histórico de Carben al entrar en Actualizaciones. El panel integrado nuevo conserva la búsqueda, las notas reales, la confirmación, el progreso y el resultado. La instalación sigue siendo manual y requiere abrir el nuevo HTML.

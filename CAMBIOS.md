@@ -21,6 +21,18 @@ Respaldo v4.0.32: `versiones/Modelar_v4_0_32.html`, SHA-256 `53308e51d1a259d4e52
 
 ---
 
+# CAMBIOS — MODELAR v4.0.49
+
+## Salida segura de Modelar y Modificar mapa
+
+- Menú, Inicio y cambio de módulo guardan antes de abandonar Modelar o Jugar.
+- Modificar mapa guarda automáticamente antes de cerrar; se elimina el prompt GUARDAR/DESCARTAR/CANCELAR.
+- Escape en Modificar mapa usa la misma salida segura y regresa a Inicio.
+- Si el disco no confirma el guardado, el mapa permanece abierto y la copia del navegador se conserva.
+- No se modifican Biblioteca, escenas personales ni el formato del proyecto.
+
+---
+
 # CAMBIOS — MODELAR v4.0.48
 
 ## Actualizador integrado como superficie única
