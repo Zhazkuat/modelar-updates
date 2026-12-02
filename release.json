@@ -2,24 +2,23 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.49",
-  "sha256HTML": "73fc2ba91ca8780aafa318d43b3f5c49dfe884dfa888ca6c2a87f3862c607247",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_49.html",
+  "version": "4.0.50",
+  "sha256HTML": "f48412d422639694bb0d14008811aee6a02d85c6f39cc97e6f4c83f8cc25b088",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_50.html",
   "status": "estable",
   "notes": [
-    "MODELAR v4.0.49 — salida segura de Modelar y Modificar mapa.",
-    "Menú, Inicio, cambio de módulo y Escape guardan antes de salir y limpian el contexto sin dejar al usuario atrapado.",
-    "Modificar mapa ya no usa un prompt GUARDAR/DESCARTAR/CANCELAR: guarda automáticamente antes de cerrar.",
-    "Si el guardado físico no puede confirmarse, el mapa permanece abierto y conserva la recuperación del navegador.",
-    "La instalación sigue siendo manual, con permiso explícito, SHA-256, rollback y apertura separada del HTML nuevo.",
-    "No se modifican proyectos personales, Biblioteca ni mundos existentes.",
-    "La actualización es manual; no se instala automáticamente ni incluye proyectos personales.",
+    "MODELAR v4.0.50 — buzón fijo, cartas suaves, mochila del personaje y clima gradual.",
+    "Carben avanza hasta el buzón; no aparece de golpe al iniciar la actualización.",
+    "Las notas proceden de release.json y la carta desplaza su contenido suavemente con brillo verde.",
+    "El botón pasa de Buscar actualización a Actualizar y luego a Actualizado.",
+    "El sobre se conserva en una mochila persistente que se abre seleccionando al personaje.",
+    "La celebración solo se inicia con escritura y arranque verificados.",
+    "La instalación es manual y no modifica proyectos personales ni Biblioteca.",
     "Validación humana de Chrome/Edge Windows pendiente."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_49_ACTUALIZACION_ESTABLE.zip",
-  "sha256ZIP": "3afd62622f8bca05cc842da6cfa51dbdb4db864ed2763c1e36ae388a05599f46",
-  "sourceVersion": "4.0.48"
+  "packageUrl": "paquetes/Modelar_v4_0_50_ACTUALIZACION_ESTABLE.zip",
+  "sha256ZIP": "2292bf4abc8258a31e43607f1fd51f0702190ac11ab19cce594c187f83a2b595",
+  "sourceVersion": "4.0.49"
 }
-
 

@@ -97,4 +97,16 @@ Origen commit `79ece7d9f85bfadf9f99cc9bb113134513d83415`, HTML original SHA256 `
 Integridad: parser de scripts clásicos, comprobación de IDs, ZIP compatible con `modelar-update-v1` y huellas SHA-256. Se preservan `versiones/Modelar_v4_0_27.html` y el paquete oficial v4.0.27; CARBEN verifica el HTML remoto antes de instalar.
 
 **Pendiente:** pruebas físicas Edge/Windows, File System Access, recuperación/reinicio, reversión real y carrera de escritura no atómica. No utilizar con proyectos personales sin pruebas en carpeta desechable.
+# Expediente de publicación — MODELAR v4.0.50
+
+La v4.0.50 corrige el flujo de Carben reportado por el usuario: el buzón ya no aparece al iniciar; la llegada conserva la aproximación física; el texto de la carta se desplaza suavemente; el feed usa sus notas reales; la mochila se abre al seleccionar al personaje y guarda los sobres; la celebración se reserva para el recibo de instalación y arranque verificados. También se añadieron transiciones graduales de humedad, niebla, viento, lluvia, tormenta e iluminación.
+
+HTML SHA-256: `f48412d422639694bb0d14008811aee6a02d85c6f39cc97e6f4c83f8cc25b088`; ZIP SHA-256: `2292bf4abc8258a31e43607f1fd51f0702190ac11ab19cce594c187f83a2b595`.
+
+Pruebas de terminal: 27 scripts parseados, contrato de payload, feed, manifest, ZIP y protección del proyecto. No se incluyen proyectos personales.
+
+Limitaciones: no se ejecutaron navegador, GUI, WebGL, Three.js, audio, permisos físicos de Windows ni validación visual humana. Estado: estable para publicación manual; comprobación visual pendiente.
+
+---
+
 

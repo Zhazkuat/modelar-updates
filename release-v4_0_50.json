@@ -1,0 +1,26 @@
+{
+  "schema": "modelar-release-manifest-v1",
+  "app": "Modelar",
+  "version": "4.0.50",
+  "channel": "stable-local",
+  "kind": "ACTUALIZACION",
+  "entry": "Modelar.html",
+  "htmlSha256": "F48412D422639694BB0D14008811AEE6A02D85C6F39CC97E6F4C83F8CC25B088",
+  "offline": true,
+  "localDependencies": true,
+  "localDependenciesManifest": "Motor_Offline/MANIFEST.json",
+  "embeddedModules": 12,
+  "dependencyBytes": 5967431,
+  "sourceLibrary": "ImagineWorlds/Biblioteca/CATALOGO_BIBLIOTECA_v1.json",
+  "libraryCards": 194,
+  "cataloged3dFiles": 195,
+  "unsupported3dFiles": 1,
+  "packageName": "Modelar_v4_0_50_ACTUALIZACION_ESTABLE.zip",
+  "packageSha256": "2292BF4ABC8258A31E43607F1FD51F0702190AC11AB19CCE594C187F83A2B595",
+  "packageBytes": 6048728,
+  "visualValidation": "PENDIENTE_VALIDACION_HUMANA",
+  "runtimeWindows": "NO_EJECUTADA",
+  "notes": "Buzón fijo en el escenario, lectura con desplazamiento suave, mochila interactiva desde el personaje, notas reales del feed, celebración posterior a arranque verificado y clima gradual.",
+  "download": "Modelar_v4_0_50_ACTUALIZACION_ESTABLE.zip"
+}
+

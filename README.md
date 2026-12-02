@@ -138,4 +138,14 @@ Pruebas no visuales: parseo de scripts y suites heredadas F3-UPD-01…07, F3-U01
 ## Alcance reservado
 
 La anterior v4.0.27 corrigió Ayuda/Comunidad, iconos y retorno a Inicio. Esos ajustes se conservan. Las fases 02 (Ojo), 03 (CARBEN como ventana única), 04 (QA integral) y 05 (cierre estable) no forman parte de esta actualización parcial.
+# MODELAR v4.0.50 — Carben, cartas y clima · Publicación estable
+
+La v4.0.50 corrige la aparición del buzón, la lectura sin desplazamiento, el estado del botón de actualización y la mochila permanente. El buzón permanece fijo, Carben se acerca, la carta usa notas reales del feed y se desplaza suavemente. El sobre se guarda en un inventario que se abre al seleccionar al personaje; la celebración depende del recibo verificado y el clima tiene transiciones graduales.
+
+HTML SHA-256: `f48412d422639694bb0d14008811aee6a02d85c6f39cc97e6f4c83f8cc25b088`.
+ZIP SHA-256: `2292bf4abc8258a31e43607f1fd51f0702190ac11ab19cce594c187f83a2b595` · 6,048,728 bytes.
+Origen: v4.0.49. Instalación manual; no se incluyen proyectos personales ni cambios de Biblioteca. Validación humana Windows/WebGL pendiente.
+
+---
+
 

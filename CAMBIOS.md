@@ -83,4 +83,19 @@ Respaldo v4.0.32: `versiones/Modelar_v4_0_32.html`, SHA-256 `53308e51d1a259d4e52
 - ZIP instalable y manifiesto v1, huellas HTML/README, documentación y punto de reversión v4.0.27.
 - No se incluyen proyectos personales, cambios de Biblioteca ni tareas de fases 02-05.
 - Tests nativos Edge/Windows pendientes; no se certifica estabilidad.
+# CAMBIOS — MODELAR v4.0.50
+
+- El buzón queda fijo en el escenario y Carben avanza hacia él.
+- La carta desplaza el contenido suavemente y enciende cada nota real en verde.
+- Avisos usa `notes` del feed y cambia Buscar actualización → Actualizar → Actualizado.
+- La celebración depende de instalación y arranque verificados.
+- El sobre se conserva en una mochila persistente que se abre desde el personaje, sin botón permanente.
+- Clima, niebla, viento, lluvia, tormenta e iluminación se suavizan gradualmente.
+- No se modifican proyectos personales, Biblioteca ni el formato del proyecto.
+
+HTML SHA-256: `f48412d422639694bb0d14008811aee6a02d85c6f39cc97e6f4c83f8cc25b088`.
+ZIP SHA-256: `2292bf4abc8258a31e43607f1fd51f0702190ac11ab19cce594c187f83a2b595`.
+
+---
+
 
