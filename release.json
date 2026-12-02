@@ -2,21 +2,23 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.47",
-  "sha256HTML": "d8cf4b80867f04dac5db1bcf5986ac4592309c47890e1a8be4d144f36c030f12",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_47.html",
+  "version": "4.0.48",
+  "sha256HTML": "b79415ca200fa9d8dbf02a4e827033de79a3a6c12848af4d0e5103856933ccf0",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_48.html",
   "status": "estable",
   "notes": [
-    "MODELAR v4.0.47 — corrección de persistencia de carpeta madre.",
-    "Cuando el navegador pierde el handle, la revisión física existente se adopta sin crear una revisión falsa en IndexedDB.",
-    "El estado pendiente se limpia solo cuando el contenido local y físico son compatibles; los conflictos reales siguen protegidos.",
-    "El guardado manual solicita permiso readwrite antes de escribir y verifica la lectura posterior.",
+    "MODELAR v4.0.48 — corrección del desvío al actualizador histórico.",
+    "Actualizaciones conserva la superficie integrada nueva y ya no abre automáticamente el iframe Carben legado.",
+    "La tarjeta, las notas de origen, la confirmación, el progreso y el resultado permanecen en el panel oficial.",
+    "La instalación sigue siendo manual, con permiso explícito, SHA-256, rollback y apertura separada del HTML nuevo.",
+    "No se modifican proyectos personales, Biblioteca ni mundos existentes.",
     "La actualización es manual; no se instala automáticamente ni incluye proyectos personales.",
     "Validación humana de Chrome/Edge Windows pendiente."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_47_ACTUALIZACION_ESTABLE.zip",
-  "sha256ZIP": "90ee9c8ccd2a64fb34644fe8167872312109dd945f76421ea29082f69defcccb",
-  "sourceVersion": "4.0.45"
+  "packageUrl": "paquetes/Modelar_v4_0_48_ACTUALIZACION_ESTABLE.zip",
+  "sha256ZIP": "c2e967fb13e0eac1f576911ab5ede2f587dd06761f14ca3b12cff4b97ff17b6b",
+  "sourceVersion": "4.0.47"
 }
+
 

@@ -1,3 +1,14 @@
+# MODELAR v4.0.48 — Actualizador integrado · Publicación estable
+
+La v4.0.48 corrige el desvío que abría automáticamente el formato histórico de Carben al entrar en Actualizaciones. El panel integrado nuevo conserva la búsqueda, las notas reales, la confirmación, el progreso y el resultado. La instalación sigue siendo manual y requiere abrir el nuevo HTML.
+
+HTML SHA-256: `b79415ca200fa9d8dbf02a4e827033de79a3a6c12848af4d0e5103856933ccf0`.
+ZIP SHA-256: `c2e967fb13e0eac1f576911ab5ede2f587dd06761f14ca3b12cff4b97ff17b6b`.
+Origen: v4.0.47. No se incluyen proyectos personales ni se modifica la Biblioteca.
+Pruebas de terminal: identidad, estructura, ausencia de entrada automática al legado, SHA-256 y ZIP. Validación humana Windows/WebGL pendiente.
+
+---
+
 # MODELAR v4.0.33 — Registro real del actualizador · Evaluación
 
 **CANAL OFICIAL DE EVALUACIÓN. NO CERTIFICADA COMO ESTABLE.** Publicación desde v4.0.32.
@@ -116,3 +127,4 @@ Pruebas no visuales: parseo de scripts y suites heredadas F3-UPD-01…07, F3-U01
 ## Alcance reservado
 
 La anterior v4.0.27 corrigió Ayuda/Comunidad, iconos y retorno a Inicio. Esos ajustes se conservan. Las fases 02 (Ojo), 03 (CARBEN como ventana única), 04 (QA integral) y 05 (cierre estable) no forman parte de esta actualización parcial.
+

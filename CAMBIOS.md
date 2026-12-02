@@ -21,6 +21,17 @@ Respaldo v4.0.32: `versiones/Modelar_v4_0_32.html`, SHA-256 `53308e51d1a259d4e52
 
 ---
 
+# CAMBIOS — MODELAR v4.0.48
+
+## Actualizador integrado como superficie única
+
+- Se corrigió el desvío automático al formato histórico de Carben al abrir Actualizaciones.
+- La interfaz integrada nueva permanece visible para buscar, revisar, confirmar e instalar manualmente.
+- La escritura, la verificación SHA-256, el rollback y la apertura separada del HTML nuevo se conservan.
+- No se modifican Biblioteca, escenas, mundos ni `Modelar_proyecto.modelar.json`.
+
+---
+
 # CAMBIOS — MODELAR v4.0.31
 
 ## Actualizador integrado como superficie única
@@ -60,3 +71,4 @@ Respaldo v4.0.32: `versiones/Modelar_v4_0_32.html`, SHA-256 `53308e51d1a259d4e52
 - ZIP instalable y manifiesto v1, huellas HTML/README, documentación y punto de reversión v4.0.27.
 - No se incluyen proyectos personales, cambios de Biblioteca ni tareas de fases 02-05.
 - Tests nativos Edge/Windows pendientes; no se certifica estabilidad.
+

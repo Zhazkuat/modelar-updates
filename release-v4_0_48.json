@@ -1,0 +1,16 @@
+{
+  "schema": "modelar-release-manifest-v1",
+  "app": "Modelar",
+  "version": "4.0.48",
+  "channel": "stable-local",
+  "kind": "ACTUALIZACION",
+  "entry": "Modelar.html",
+  "htmlSha256": "B79415CA200FA9D8DBF02A4E827033DE79A3A6C12848AF4D0E5103856933CCF0",
+  "packageName": "Modelar_v4_0_48_ACTUALIZACION_ESTABLE.zip",
+  "packageSha256": "C2E967FB13E0EAC1F576911AB5EDE2F587DD06761F14CA3B12CFF4B97FF17B6B",
+  "packageBytes": 6045909,
+  "visualValidation": "PENDIENTE_VALIDACION_HUMANA",
+  "runtimeWindows": "NO_EJECUTADA",
+  "notes": "El actualizador integrado es la superficie oficial; el iframe Carben histórico no se abre automáticamente ni oculta la confirmación."
+}
+

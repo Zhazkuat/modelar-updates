@@ -24,6 +24,18 @@ Limitaciones: no se ejecutaron herramientas visuales, GUI, navegador, Playwright
 
 # Expediente de publicación — MODELAR v4.0.31
 
+# Expediente de publicación — MODELAR v4.0.48
+
+La v4.0.48 corrige el defecto reproducido en la .47: `setToolsView('updates')` ejecutaba `ModelarCarbenHost.enter()`, activaba la clase `is-carben` y ocultaba el panel integrado nuevo. La corrección fuerza la salida del iframe histórico y deja la confirmación integrada como superficie oficial.
+
+Evidencia: HTML SHA-256 `b79415ca200fa9d8dbf02a4e827033de79a3a6c12848af4d0e5103856933ccf0`; ZIP SHA-256 `c2e967fb13e0eac1f576911ab5ede2f587dd06761f14ca3b12cff4b97ff17b6b`; reversión técnica v4.0.47 conservada en el historial de publicación.
+
+Pruebas por terminal: parseo de scripts, identidad v4.0.48, ausencia de llamada automática al legado, estructura de ZIP y huellas SHA-256. No se ejecutaron navegador, GUI, WebGL, Three.js, Rapier ni permisos físicos Windows por la restricción de herramientas visuales. La validación humana permanece pendiente.
+
+No se incluyen proyectos personales ni datos de Biblioteca.
+
+---
+
 La v4.0.31 corrige la superficie de actualización sin alterar el formato de proyecto ni los datos del usuario. La build .30 mostraba el panel nuevo en reposo, pero después de verificar una versión abría la ventana histórica. La .31 mantiene todo el flujo normal dentro del panel nuevo.
 
 ## Evidencia
@@ -73,3 +85,4 @@ Origen commit `79ece7d9f85bfadf9f99cc9bb113134513d83415`, HTML original SHA256 `
 Integridad: parser de scripts clásicos, comprobación de IDs, ZIP compatible con `modelar-update-v1` y huellas SHA-256. Se preservan `versiones/Modelar_v4_0_27.html` y el paquete oficial v4.0.27; CARBEN verifica el HTML remoto antes de instalar.
 
 **Pendiente:** pruebas físicas Edge/Windows, File System Access, recuperación/reinicio, reversión real y carrera de escritura no atómica. No utilizar con proyectos personales sin pruebas en carpeta desechable.
+
