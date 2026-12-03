@@ -2,20 +2,20 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.53",
-  "sha256HTML": "07dbd3b3cef287e1e5ca758c28f104e3c51d26328a91fa2568bd89188c6dc810",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_53.html",
-  "status": "correccion-manual",
+  "version": "4.0.54",
+  "sha256HTML": "11525b05254cbcb9cb3d12b28670ffef83e21dac792b5414bce8d921e946c961",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_54.html",
+  "status": "correccion-bootstrap",
   "notes": [
-    "MODELAR v4.0.53 — corrección del botón Actualizar en la superficie CARBEN.",
-    "Buscar actualización conserva la consulta; Actualizar delega en la instalación real y ya no repite solo la animación.",
-    "La escritura conserva verificación SHA-256, permiso de carpeta madre, respaldo temporal y rollback.",
-    "La nueva build no se abre ni se ejecuta automáticamente: el usuario debe confirmar, abrir Modelar.html y comprobar el arranque.",
-    "No se incluyen proyectos personales ni se modifica la instalación activa durante la preparación.",
-    "Validación visual, WebGL y permisos físicos de Windows quedan pendientes de ejecución humana."
+    "MODELAR v4.0.54 — bootstrap compatible con la instalación v4.0.51.",
+    "El botón visible Actualizar distingue la consulta y delega en la instalación real.",
+    "El ZIP usa el manifiesto modelar-update-v1 que valida la v4.0.51.",
+    "Se eliminó la identidad operativa histórica 4.0.26 del payload de Carben.",
+    "La confirmación de carpeta, escritura, respaldo, rollback y apertura de la nueva build sigue siendo manual.",
+    "No se incluyen proyectos personales; validación visual, WebGL y permisos físicos de Windows quedan pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_53_ACTUALIZACION_CORRECTIVA.zip",
-  "sha256ZIP": "ac13492964faf089acac5f9f55b93ea6f1362f1c983936982e3858aa14bc8b4b",
-  "sourceVersion": "4.0.52"
+  "packageUrl": "paquetes/Modelar_v4_0_54_BOOTSTRAP.zip",
+  "sha256ZIP": "774a7df09e4ff62f30fbf94884105e29e45a3a9740ab0f62d0a18288930dfbd6",
+  "sourceVersion": "4.0.51"
 }
