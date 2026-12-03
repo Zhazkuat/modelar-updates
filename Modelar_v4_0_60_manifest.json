@@ -1,0 +1,25 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.60",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "1383A0C7057143782FC1611D6931C1E7AB76E9A992863355945D50770E1344F4",
+  "htmlBytes": 11120668,
+  "sourceVersion": "4.0.59",
+  "rollbackVersion": "4.0.59",
+  "status": "evaluacion-parcial",
+  "offline": true,
+  "localDependencies": true,
+  "localDependenciesManifest": "Motor_Offline/MANIFEST.json",
+  "packageName": "Modelar_v4_0_60_CANAL_RESILIENTE.zip",
+  "notes": "Canal resiliente contra caché histórica. Corrección instalada manualmente con rollback.",
+  "requiredTrackingFiles": [
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ]
+}
