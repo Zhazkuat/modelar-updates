@@ -1,0 +1,25 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.59",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "5FC069DC91F026ADBAE8AC551AC4DBCF8FA726E227F3856AE994EF2984726392",
+  "htmlBytes": 11119975,
+  "sourceVersion": "4.0.58",
+  "rollbackVersion": "4.0.58",
+  "status": "evaluacion-parcial",
+  "offline": true,
+  "localDependencies": true,
+  "localDependenciesManifest": "Motor_Offline/MANIFEST.json",
+  "packageName": "Modelar_v4_0_59_CANAL_AUTOCORRECTIVO.zip",
+  "notes": "Canal oficial autocorrectivo. Corrección instalada manualmente con rollback.",
+  "requiredTrackingFiles": [
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ]
+}
