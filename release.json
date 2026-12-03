@@ -2,20 +2,20 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.54",
-  "sha256HTML": "11525b05254cbcb9cb3d12b28670ffef83e21dac792b5414bce8d921e946c961",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_54.html",
-  "status": "correccion-bootstrap",
+  "version": "4.0.55",
+  "sha256HTML": "55f615c458cb38ff9756b5c3b39c1ab1f12da9554d7e905a54920242da04ab4d",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_55.html",
+  "status": "correccion-auditoria-parcial",
   "notes": [
-    "MODELAR v4.0.54 — bootstrap compatible con la instalación v4.0.51.",
-    "El botón visible Actualizar distingue la consulta y delega en la instalación real.",
-    "El ZIP usa el manifiesto modelar-update-v1 que valida la v4.0.51.",
-    "Se eliminó la identidad operativa histórica 4.0.26 del payload de Carben.",
-    "La confirmación de carpeta, escritura, respaldo, rollback y apertura de la nueva build sigue siendo manual.",
-    "No se incluyen proyectos personales; validación visual, WebGL y permisos físicos de Windows quedan pendientes."
+    "MODELAR v4.0.55 — auditoría extendida y gobernanza de seguimiento recuperada.",
+    "Desarrollo, SSOT y Expediente vuelven a registrar las builds reales hasta v4.0.55.",
+    "El buzón queda oculto durante el paseo y fijo solo durante una notificación verificada.",
+    "La publicación conserva instalación manual, rollback y protección de proyectos.",
+    "Validación visual, WebGL, permisos físicos y persistencia de Windows quedan pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_54_BOOTSTRAP.zip",
-  "sha256ZIP": "774a7df09e4ff62f30fbf94884105e29e45a3a9740ab0f62d0a18288930dfbd6",
-  "sourceVersion": "4.0.51"
+  "packageUrl": "paquetes/Modelar_v4_0_55_GOBERNANZA.zip",
+  "sha256ZIP": "fadfecea3bce44d414473d7b48cbd05ae433a9380d5bcbaf51a33e94ac539cf9",
+  "sourceVersion": "4.0.54",
+  "zipBytes": 6010182
 }
