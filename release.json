@@ -15,6 +15,8 @@
   ],
   "channel": "oficial",
   "packageUrl": "paquetes/Modelar_v4_0_55_GOBERNANZA.zip",
+  "manifestUrl": "Modelar_v4_0_55_manifest.json",
+  "sha256SumsUrl": "SHA256Sums_v4_0_55.txt",
   "sha256ZIP": "fadfecea3bce44d414473d7b48cbd05ae433a9380d5bcbaf51a33e94ac539cf9",
   "sourceVersion": "4.0.54",
   "zipBytes": 6010182

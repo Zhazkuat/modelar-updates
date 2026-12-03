@@ -1,0 +1,30 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.55",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "55F615C458CB38FF9756B5C3B39C1AB1F12DA9554D7E905A54920242DA04AB4D",
+  "htmlBytes": 11114642,
+  "sourceVersion": "4.0.54",
+  "rollbackVersion": "4.0.54",
+  "status": "evaluacion-parcial",
+  "offline": true,
+  "localDependencies": true,
+  "localDependenciesManifest": "Motor_Offline/MANIFEST.json",
+  "packageName": "Modelar_v4_0_55_GOBERNANZA.zip",
+  "notes": "Corrección de gobernanza de seguimiento y buzón fijo. Publicación manual; no instala automáticamente.",
+  "requiredTrackingFiles": [
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ],
+  "sha256ZIP": "FADFECEA3BCE44D414473D7B48CBD05AE433A9380D5BCBAF51A33E94AC539CF9",
+  "zipBytes": 6010182,
+  "packageManifestInZip": "manifest.json carries the HTML hash; sha256ZIP is recorded in the external release manifest to avoid a self-referential checksum.",
+  "projectSha256Before": "4BBEB0DB8480E50ADDF717E7C6CDF1F4EFAD01E3749791FB37429C0BE2588A45",
+  "motorTreeSha256Before": "5159C38718778B01915ADDD8B5F77BE7DD230F36D8F7B9E07C6C178EB96505BB"
+}
