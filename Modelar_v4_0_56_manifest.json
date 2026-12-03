@@ -1,0 +1,25 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.56",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "726078313B7BBB0CC84A73ECF05B3B4C2A95421801DE898B854EF26E6F15CB8C",
+  "htmlBytes": 11116079,
+  "sourceVersion": "4.0.55",
+  "rollbackVersion": "4.0.55",
+  "status": "evaluacion-parcial",
+  "offline": true,
+  "localDependencies": true,
+  "localDependenciesManifest": "Motor_Offline/MANIFEST.json",
+  "packageName": "Modelar_v4_0_56_MOCHILA.zip",
+  "notes": "Corrección de interacción directa de mochila. Publicación manual; no instala automáticamente.",
+  "requiredTrackingFiles": [
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ]
+}

@@ -2,22 +2,21 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.55",
-  "sha256HTML": "55f615c458cb38ff9756b5c3b39c1ab1f12da9554d7e905a54920242da04ab4d",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_55.html",
-  "status": "correccion-auditoria-parcial",
+  "version": "4.0.56",
+  "sha256HTML": "726078313b7bbb0cc84a73ecf05b3b4c2a95421801de898b854ef26e6f15cb8c",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_56.html",
+  "status": "correccion-mochila-evaluacion",
   "notes": [
-    "MODELAR v4.0.55 — auditoría extendida y gobernanza de seguimiento recuperada.",
-    "Desarrollo, SSOT y Expediente vuelven a registrar las builds reales hasta v4.0.55.",
-    "El buzón queda oculto durante el paseo y fijo solo durante una notificación verificada.",
-    "La publicación conserva instalación manual, rollback y protección de proyectos.",
-    "Validación visual, WebGL, permisos físicos y persistencia de Windows quedan pendientes."
+    "MODELAR v4.0.56 — la mochila acepta el estado backpack después de bajar al suelo.",
+    "El clic sobre la mochila usa raycast y una zona proyectada tolerante; no depende solo del cuerpo de Carben.",
+    "Se conserva lectura, cierre, guardado del sobre y continuación de la marcha.",
+    "Publicación manual con rollback v4.0.55; validación visual/WebGL y persistencia real quedan pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_55_GOBERNANZA.zip",
-  "manifestUrl": "Modelar_v4_0_55_manifest.json",
-  "sha256SumsUrl": "SHA256Sums_v4_0_55.txt",
-  "sha256ZIP": "fadfecea3bce44d414473d7b48cbd05ae433a9380d5bcbaf51a33e94ac539cf9",
-  "sourceVersion": "4.0.54",
-  "zipBytes": 6010182
+  "packageUrl": "paquetes/Modelar_v4_0_56_MOCHILA.zip",
+  "manifestUrl": "Modelar_v4_0_56_manifest.json",
+  "sha256SumsUrl": "SHA256Sums_v4_0_56.txt",
+  "sha256ZIP": "b9d82b520ea736dc670734ad86988491b5e3bf74679f0de840d4e92196328317",
+  "sourceVersion": "4.0.55",
+  "zipBytes": 6009759
 }
