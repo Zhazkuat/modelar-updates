@@ -2,21 +2,21 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.58",
-  "sha256HTML": "1deabe8bda2959b968c5282ae9ae51692edfc9beb1ee999c3fc06ae81bbaf3d1",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_58.html",
-  "status": "correccion-watchdog-evaluacion",
+  "version": "4.0.59",
+  "sha256HTML": "5fc069dc91f026adbae8ac551ac4dbcf8fa726e227f3856ae994ef2984726392",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_59.html",
+  "status": "correccion-canal-autocorrectivo",
   "notes": [
-    "MODELAR v4.0.58 — watchdog de 45 segundos para evitar animación bloqueada.",
-    "La recarga solo ocurre con confirmación pending=true y versión correcta.",
-    "Rollback y publicación manual conservados; no se instala automáticamente.",
-    "Validación física Windows y WebGL pendientes."
+    "MODELAR v4.0.59 — corrige URLs históricas persistidas del canal oficial.",
+    "La app migra automáticamente a release.json y conserva canales HTTPS personalizados válidos.",
+    "Incluye watchdog, rollback y protección del proyecto; instalación manual verificada.",
+    "Validación de navegador y localStorage real pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_58_WATCHDOG_ACTUALIZADOR.zip",
-  "manifestUrl": "Modelar_v4_0_58_manifest.json",
-  "sha256SumsUrl": "SHA256Sums_v4_0_58.txt",
-  "sha256ZIP": "716d1c69c9e23cbceb2dabe8eab36fda102bb8be19aeed06ec4770fc04cac4a8",
-  "sourceVersion": "4.0.57",
-  "zipBytes": 6009960
+  "packageUrl": "paquetes/Modelar_v4_0_59_CANAL_AUTOCORRECTIVO.zip",
+  "manifestUrl": "Modelar_v4_0_59_manifest.json",
+  "sha256SumsUrl": "SHA256Sums_v4_0_59.txt",
+  "sha256ZIP": "26a072f1591757c86418e5685382f8232e9e96441b7b57565163a4473b81ed28",
+  "sourceVersion": "4.0.58",
+  "zipBytes": 6010266
 }
