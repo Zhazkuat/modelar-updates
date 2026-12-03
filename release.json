@@ -2,22 +2,20 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.52",
-  "sha256HTML": "99c4082e20f39d9d6a4802a44e40ac2b8ba814d8a0e96c18d270247dbaf23861",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_52.html",
-  "status": "estable",
+  "version": "4.0.53",
+  "sha256HTML": "07dbd3b3cef287e1e5ca758c28f104e3c51d26328a91fa2568bd89188c6dc810",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_53.html",
+  "status": "correccion-manual",
   "notes": [
-    "MODELAR v4.0.52 — Actualizaciones adopta el tema F4 de Inicio mediante un puente controlado.",
-    "El buzón queda fijo y visible; solo Carben avanza hacia él y el camino evita cortes entre segmentos.",
-    "Árboles y lagos usan variación geométrica; la carta permanece en la mano durante lectura y festejo.",
-    "El sobre se guarda después de la celebración; mochila y selector muestran únicamente clips reales.",
-    "Las notas se leen desde el feed real y la instalación sigue requiriendo confirmación manual.",
-    "La superficie histórica del mecánico no forma parte de la ruta de esta build.",
-    "No se incluyen proyectos personales; la actualización es manual y la instalación activa no se modificó automáticamente."
+    "MODELAR v4.0.53 — corrección del botón Actualizar en la superficie CARBEN.",
+    "Buscar actualización conserva la consulta; Actualizar delega en la instalación real y ya no repite solo la animación.",
+    "La escritura conserva verificación SHA-256, permiso de carpeta madre, respaldo temporal y rollback.",
+    "La nueva build no se abre ni se ejecuta automáticamente: el usuario debe confirmar, abrir Modelar.html y comprobar el arranque.",
+    "No se incluyen proyectos personales ni se modifica la instalación activa durante la preparación.",
+    "Validación visual, WebGL y permisos físicos de Windows quedan pendientes de ejecución humana."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_52_ACTUALIZACION_ESTABLE.zip",
-  "sha256ZIP": "73be1503b1a9a95cb180b307ec756ef1564291f557d29be19e1d90f92fcbd5d5",
-  "sourceVersion": "4.0.51"
+  "packageUrl": "paquetes/Modelar_v4_0_53_ACTUALIZACION_CORRECTIVA.zip",
+  "sha256ZIP": "ac13492964faf089acac5f9f55b93ea6f1362f1c983936982e3858aa14bc8b4b",
+  "sourceVersion": "4.0.52"
 }
-
