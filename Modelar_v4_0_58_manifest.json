@@ -1,0 +1,25 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.58",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "1DEABE8BDA2959B968C5282AE9AE51692EDFC9BEB1EE999C3FC06AE81BBAF3D1",
+  "htmlBytes": 11118946,
+  "sourceVersion": "4.0.57",
+  "rollbackVersion": "4.0.57",
+  "status": "evaluacion-parcial",
+  "offline": true,
+  "localDependencies": true,
+  "localDependenciesManifest": "Motor_Offline/MANIFEST.json",
+  "packageName": "Modelar_v4_0_58_WATCHDOG_ACTUALIZADOR.zip",
+  "notes": "Watchdog y comprobación de escritura antes de recarga. Publicación manual.",
+  "requiredTrackingFiles": [
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ]
+}

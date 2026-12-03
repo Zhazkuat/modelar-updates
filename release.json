@@ -2,21 +2,21 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.57",
-  "sha256HTML": "8da7907f0ef65c6f4fbfc5be3a565ba38664985284a4c816234752ac5f1cfb09",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_57.html",
-  "status": "correccion-cierre-inmersivo-evaluacion",
+  "version": "4.0.58",
+  "sha256HTML": "1deabe8bda2959b968c5282ae9ae51692edfc9beb1ee999c3fc06ae81bbaf3d1",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_58.html",
+  "status": "correccion-watchdog-evaluacion",
   "notes": [
-    "MODELAR v4.0.57 — recarga automática tras escritura y retorno a Actualizaciones.",
-    "La mochila se abre sin depender de que exista una carta y recibe clic directo del canvas.",
-    "El bosque modera su densidad por bioma y el encuadre acerca 15% a Carben.",
-    "Validación WebGL, visual y persistencia real pendientes; instalación manual."
+    "MODELAR v4.0.58 — watchdog de 45 segundos para evitar animación bloqueada.",
+    "La recarga solo ocurre con confirmación pending=true y versión correcta.",
+    "Rollback y publicación manual conservados; no se instala automáticamente.",
+    "Validación física Windows y WebGL pendientes."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_57_CIERRE_INMERSIVO.zip",
-  "manifestUrl": "Modelar_v4_0_57_manifest.json",
-  "sha256SumsUrl": "SHA256Sums_v4_0_57.txt",
-  "sha256ZIP": "f5e8eaf0bfc544280a434cde4e0c16bde42337a79055a4823ddbca5630e95774",
-  "sourceVersion": "4.0.56",
-  "zipBytes": 6010176
+  "packageUrl": "paquetes/Modelar_v4_0_58_WATCHDOG_ACTUALIZADOR.zip",
+  "manifestUrl": "Modelar_v4_0_58_manifest.json",
+  "sha256SumsUrl": "SHA256Sums_v4_0_58.txt",
+  "sha256ZIP": "716d1c69c9e23cbceb2dabe8eab36fda102bb8be19aeed06ec4770fc04cac4a8",
+  "sourceVersion": "4.0.57",
+  "zipBytes": 6009960
 }
