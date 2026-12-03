@@ -2,21 +2,21 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.56",
-  "sha256HTML": "726078313b7bbb0cc84a73ecf05b3b4c2a95421801de898b854ef26e6f15cb8c",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_56.html",
-  "status": "correccion-mochila-evaluacion",
+  "version": "4.0.57",
+  "sha256HTML": "8da7907f0ef65c6f4fbfc5be3a565ba38664985284a4c816234752ac5f1cfb09",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_57.html",
+  "status": "correccion-cierre-inmersivo-evaluacion",
   "notes": [
-    "MODELAR v4.0.56 — la mochila acepta el estado backpack después de bajar al suelo.",
-    "El clic sobre la mochila usa raycast y una zona proyectada tolerante; no depende solo del cuerpo de Carben.",
-    "Se conserva lectura, cierre, guardado del sobre y continuación de la marcha.",
-    "Publicación manual con rollback v4.0.55; validación visual/WebGL y persistencia real quedan pendientes."
+    "MODELAR v4.0.57 — recarga automática tras escritura y retorno a Actualizaciones.",
+    "La mochila se abre sin depender de que exista una carta y recibe clic directo del canvas.",
+    "El bosque modera su densidad por bioma y el encuadre acerca 15% a Carben.",
+    "Validación WebGL, visual y persistencia real pendientes; instalación manual."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_56_MOCHILA.zip",
-  "manifestUrl": "Modelar_v4_0_56_manifest.json",
-  "sha256SumsUrl": "SHA256Sums_v4_0_56.txt",
-  "sha256ZIP": "b9d82b520ea736dc670734ad86988491b5e3bf74679f0de840d4e92196328317",
-  "sourceVersion": "4.0.55",
-  "zipBytes": 6009759
+  "packageUrl": "paquetes/Modelar_v4_0_57_CIERRE_INMERSIVO.zip",
+  "manifestUrl": "Modelar_v4_0_57_manifest.json",
+  "sha256SumsUrl": "SHA256Sums_v4_0_57.txt",
+  "sha256ZIP": "f5e8eaf0bfc544280a434cde4e0c16bde42337a79055a4823ddbca5630e95774",
+  "sourceVersion": "4.0.56",
+  "zipBytes": 6010176
 }

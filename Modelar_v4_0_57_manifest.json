@@ -1,0 +1,25 @@
+{
+  "schema": "modelar-update-v1",
+  "app": "Modelar",
+  "type": "actualizacion",
+  "version": "4.0.57",
+  "entrypoint": "Modelar.html",
+  "sha256HTML": "8DA7907F0EF65C6F4FBFC5BE3A565BA38664985284A4C816234752AC5F1CFB09",
+  "htmlBytes": 11117932,
+  "sourceVersion": "4.0.56",
+  "rollbackVersion": "4.0.56",
+  "status": "evaluacion-parcial",
+  "offline": true,
+  "localDependencies": true,
+  "localDependenciesManifest": "Motor_Offline/MANIFEST.json",
+  "packageName": "Modelar_v4_0_57_CIERRE_INMERSIVO.zip",
+  "notes": "Cierre inmersivo, mochila accesible y densidad/encuadre corregidos. Publicación manual.",
+  "requiredTrackingFiles": [
+    "README.md",
+    "CAMBIOS.md",
+    "EXPEDIENTE.md",
+    "PRUEBAS.md",
+    "manifest.json",
+    "SHA256SUMS.txt"
+  ]
+}
