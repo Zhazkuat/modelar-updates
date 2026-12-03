@@ -17,13 +17,13 @@ Actualizaciones se renderiza dentro de un `iframe srcdoc`. El documento hijo no 
 - Árboles con variación determinista de copa, altura, material, inclinación y distribución.
 - Lagos con forma irregular, agua translúcida y orillas.
 - Carta vinculada a la posición mundial de la mano durante toma, lectura y festejo.
-- Sobre guardado al pasar a `depart`, después de finalizar la celebración.
+- Sobre guardado al pasar a `depart`, después de finalizar la celebración y solo con recibo verificado.
 - Selección de Carben con raycast y tolerancia por caja proyectada.
 - Selector alimentado únicamente por los clips reales publicados por el modelo.
 
 ## Evidencia estática real
 
-- HTML generado: `Modelar.html`, SHA-256 `4915E9FC82E68CB249BDEC7985A9E46AF63A2F78FA9EB9CFE97E1D4833FF7562`.
+- HTML generado: `Modelar.html`, SHA-256 `99C4082E20F39D9D6A4802A44E40AC2B8BA814D8A0E96C18D270247DBAF23861`.
 - Identidad encontrada: `4.0.52`; no quedaron referencias `4.0.51` en el HTML final.
 - Scripts comprobados por sintaxis: 27 scripts de la página principal y 4 scripts del payload Carben.
 - Marcadores confirmados: `themeSnapshot`, `postTheme`, `dataset.parentTheme`, `animation-tools`, `__carbenAnimationControl`, `placeLetterInHand`, geometría `ShapeGeometry`, ancho `11.34` y hit-test con tolerancia `28`.
@@ -36,5 +36,5 @@ Actualizaciones se renderiza dentro de un `iframe srcdoc`. El documento hijo no 
 - No se modificó `ImagineWorlds/Modelar_proyecto.modelar.json`.
 - No se modificaron Biblioteca ni proyectos personales.
 - La build no se instaló automáticamente.
-- La validación WebGL/Windows y la apariencia humana de tema, camino, árboles, lagos, carta y clips quedan pendientes; no se declaran aprobadas sin revisión humana.
+- La validación WebGL/Windows y la apariencia humana de tema, camino, árboles, lagos, carta, festejo y clips quedan pendientes; no se declaran aprobadas sin revisión humana.
 

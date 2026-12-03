@@ -3,7 +3,7 @@
   "app": "Modelar",
   "type": "actualizacion",
   "version": "4.0.52",
-  "sha256HTML": "4915e9fc82e68cb249bdec7985a9e46af63a2f78fa9eb9cfe97e1d4833ff7562",
+  "sha256HTML": "99c4082e20f39d9d6a4802a44e40ac2b8ba814d8a0e96c18d270247dbaf23861",
   "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_52.html",
   "status": "estable",
   "notes": [
@@ -17,7 +17,7 @@
   ],
   "channel": "oficial",
   "packageUrl": "paquetes/Modelar_v4_0_52_ACTUALIZACION_ESTABLE.zip",
-  "sha256ZIP": "f17c2ca05666e62ed802f83d1a438c91dc12e9af822f582056c951c630751f28",
+  "sha256ZIP": "73be1503b1a9a95cb180b307ec756ef1564291f557d29be19e1d90f92fcbd5d5",
   "sourceVersion": "4.0.51"
 }
 

@@ -2,8 +2,8 @@
 
 La v4.0.52 sincroniza Actualizaciones con el tema F4 de Inicio mediante un puente controlado entre el documento principal y el iframe. El buzón permanece fijo desde el inicio, solo Carben avanza, el camino solapa sus segmentos, los árboles y lagos tienen variación geométrica, y la carta se mantiene vinculada a la mano durante lectura y festejo. El sobre se guarda después de la celebración; la mochila expone sus cartas y los clips reales disponibles.
 
-HTML SHA-256: `4915E9FC82E68CB249BDEC7985A9E46AF63A2F78FA9EB9CFE97E1D4833FF7562`.
-ZIP SHA-256: `F17C2CA05666E62ED802F83D1A438C91DC12E9AF822F582056C951C630751F28` · 6,053,010 bytes.
+HTML SHA-256: `99C4082E20F39D9D6A4802A44E40AC2B8BA814D8A0E96C18D270247DBAF23861`.
+ZIP SHA-256: `73BE1503B1A9A95CB180B307EC756EF1564291F557D29BE19E1D90F92FCBD5D5` · 6,053,071 bytes.
 Origen: v4.0.51. Instalación manual; no se modifican proyectos personales, Biblioteca ni la instalación activa. Validación visual humana Windows/WebGL pendiente.
 
 ---
