@@ -1,3 +1,13 @@
+# MODELAR v4.0.52 — Parche maestro Carben · Publicación manual oficial
+
+La v4.0.52 sincroniza Actualizaciones con el tema F4 de Inicio mediante un puente controlado entre el documento principal y el iframe. El buzón permanece fijo desde el inicio, solo Carben avanza, el camino solapa sus segmentos, los árboles y lagos tienen variación geométrica, y la carta se mantiene vinculada a la mano durante lectura y festejo. El sobre se guarda después de la celebración; la mochila expone sus cartas y los clips reales disponibles.
+
+HTML SHA-256: `4915E9FC82E68CB249BDEC7985A9E46AF63A2F78FA9EB9CFE97E1D4833FF7562`.
+ZIP SHA-256: `F17C2CA05666E62ED802F83D1A438C91DC12E9AF822F582056C951C630751F28` · 6,053,010 bytes.
+Origen: v4.0.51. Instalación manual; no se modifican proyectos personales, Biblioteca ni la instalación activa. Validación visual humana Windows/WebGL pendiente.
+
+---
+
 # MODELAR v4.0.49 — Salida segura · Publicación estable
 
 La v4.0.49 corrige las salidas bloqueadas de Modelar y Modificar mapa. Menú, Inicio, cambio de módulo y Escape pasan por una salida segura: guardan primero, limpian el contexto y permiten continuar sin quedar atrapado. Modificar mapa ya no solicita comandos escritos para decidir si guardar o descartar.

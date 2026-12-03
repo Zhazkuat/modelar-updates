@@ -2,21 +2,22 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.51",
-  "sha256HTML": "babe69a5a9e2845bdbf8d44697e0270c79328db2d99ca9f54f28e99ecb6ba290",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_51.html",
+  "version": "4.0.52",
+  "sha256HTML": "4915e9fc82e68cb249bdec7985a9e46af63a2f78fa9eb9cfe97e1d4833ff7562",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_52.html",
   "status": "estable",
   "notes": [
-    "MODELAR v4.0.51 — Actualizaciones usa únicamente la nueva experiencia Carben en el bosque.",
-    "Avisos, Inicio → Herramientas y la pestaña Actualizaciones convergen en la misma ruta.",
-    "El buzón, la carta, la mochila, el festejo y el clima permanecen en la ruta Carben.",
+    "MODELAR v4.0.52 — Actualizaciones adopta el tema F4 de Inicio mediante un puente controlado.",
+    "El buzón queda fijo y visible; solo Carben avanza hacia él y el camino evita cortes entre segmentos.",
+    "Árboles y lagos usan variación geométrica; la carta permanece en la mano durante lectura y festejo.",
+    "El sobre se guarda después de la celebración; mochila y selector muestran únicamente clips reales.",
     "Las notas se leen desde el feed real y la instalación sigue requiriendo confirmación manual.",
-    "La superficie histórica del mecánico ya no se muestra como fallback visible.",
+    "La superficie histórica del mecánico no forma parte de la ruta de esta build.",
     "No se incluyen proyectos personales; la actualización es manual y la instalación activa no se modificó automáticamente."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_51_ACTUALIZACION_ESTABLE.zip",
-  "sha256ZIP": "724a1084a44c5c21a448a046ca99b33148cf3f649a01a86f2c3c551e74187628",
-  "sourceVersion": "4.0.50"
+  "packageUrl": "paquetes/Modelar_v4_0_52_ACTUALIZACION_ESTABLE.zip",
+  "sha256ZIP": "f17c2ca05666e62ed802f83d1a438c91dc12e9af822f582056c951c630751f28",
+  "sourceVersion": "4.0.51"
 }
 

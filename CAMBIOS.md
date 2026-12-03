@@ -1,3 +1,18 @@
+# CAMBIOS — MODELAR v4.0.52
+
+- Actualizaciones recibe y aplica los tokens reales del tema F4 activo en Inicio.
+- El buzón es fijo y visible desde el comienzo; el movimiento queda en Carben.
+- Los segmentos del camino se solapan; árboles y lagos incorporan variación determinista.
+- La carta sigue la mano real durante toma, lectura y festejo; el sobre se guarda al salir de la celebración.
+- La selección directa usa raycast y tolerancia por caja proyectada.
+- La mochila incluye un selector alimentado por clips reales del modelo.
+- No se modifican Biblioteca, proyectos personales ni el HTML activo.
+
+HTML SHA-256: `4915E9FC82E68CB249BDEC7985A9E46AF63A2F78FA9EB9CFE97E1D4833FF7562`.
+ZIP SHA-256: `F17C2CA05666E62ED802F83D1A438C91DC12E9AF822F582056C951C630751F28`.
+
+---
+
 # CAMBIOS — MODELAR v4.0.33
 
 - La tarjeta del actualizador muestra únicamente versión, origen y notas reales aportadas por el manifiesto o `CAMBIOS.md`.

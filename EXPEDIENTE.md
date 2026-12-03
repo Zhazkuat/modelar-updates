@@ -1,3 +1,13 @@
+# Expediente de publicación — MODELAR v4.0.52
+
+La v4.0.52 corrige la divergencia de tema entre Inicio y Actualizaciones y los defectos confirmados en la escena Carben de v4.0.51. La etapa es PARCIAL para validación humana: las pruebas estáticas y de integridad pasaron, pero no se certifican desde terminal la apariencia, WebGL, Windows x64 ni las animaciones visibles.
+
+Evidencia: HTML SHA-256 `4915E9FC82E68CB249BDEC7985A9E46AF63A2F78FA9EB9CFE97E1D4833FF7562`; ZIP SHA-256 `F17C2CA05666E62ED802F83D1A438C91DC12E9AF822F582056C951C630751F28`; base remota `9cd4497b5864c87d6c480b98dfd1b56354dcd93d`.
+
+Pruebas: 27 scripts de la página principal y 4 del payload con sintaxis válida; tema, buzón, camino, árboles, lagos, carta, guardado, selección, clips, manifiesto, SHA256SUMS y ZIP verificados por terminal. No contiene proyectos personales.
+
+---
+
 # Expediente de publicación — MODELAR v4.0.33
 
 La v4.0.33 corrige la tarjeta que parecía detenida: el progreso conserva su barra, pero ahora la evidencia avanza por cinco puntos reales. La tarjeta lee notas únicamente desde la fuente seleccionada; si no hay notas, lo indica. El festejo queda ligado a la escritura y lectura exactas confirmadas por el instalador.
