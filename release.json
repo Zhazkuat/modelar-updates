@@ -2,23 +2,21 @@
   "schema": "modelar-release-feed-v1",
   "app": "Modelar",
   "type": "actualizacion",
-  "version": "4.0.50",
-  "sha256HTML": "f48412d422639694bb0d14008811aee6a02d85c6f39cc97e6f4c83f8cc25b088",
-  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_50.html",
+  "version": "4.0.51",
+  "sha256HTML": "babe69a5a9e2845bdbf8d44697e0270c79328db2d99ca9f54f28e99ecb6ba290",
+  "htmlUrl": "https://raw.githubusercontent.com/Zhazkuat/modelar-updates/main/Modelar_v4_0_51.html",
   "status": "estable",
   "notes": [
-    "MODELAR v4.0.50 — buzón fijo, cartas suaves, mochila del personaje y clima gradual.",
-    "Carben avanza hasta el buzón; no aparece de golpe al iniciar la actualización.",
-    "Las notas proceden de release.json y la carta desplaza su contenido suavemente con brillo verde.",
-    "El botón pasa de Buscar actualización a Actualizar y luego a Actualizado.",
-    "El sobre se conserva en una mochila persistente que se abre seleccionando al personaje.",
-    "La celebración solo se inicia con escritura y arranque verificados.",
-    "La instalación es manual y no modifica proyectos personales ni Biblioteca.",
-    "Validación humana de Chrome/Edge Windows pendiente."
+    "MODELAR v4.0.51 — Actualizaciones usa únicamente la nueva experiencia Carben en el bosque.",
+    "Avisos, Inicio → Herramientas y la pestaña Actualizaciones convergen en la misma ruta.",
+    "El buzón, la carta, la mochila, el festejo y el clima permanecen en la ruta Carben.",
+    "Las notas se leen desde el feed real y la instalación sigue requiriendo confirmación manual.",
+    "La superficie histórica del mecánico ya no se muestra como fallback visible.",
+    "No se incluyen proyectos personales; la actualización es manual y la instalación activa no se modificó automáticamente."
   ],
   "channel": "oficial",
-  "packageUrl": "paquetes/Modelar_v4_0_50_ACTUALIZACION_ESTABLE.zip",
-  "sha256ZIP": "2292bf4abc8258a31e43607f1fd51f0702190ac11ab19cce594c187f83a2b595",
-  "sourceVersion": "4.0.49"
+  "packageUrl": "paquetes/Modelar_v4_0_51_ACTUALIZACION_ESTABLE.zip",
+  "sha256ZIP": "724a1084a44c5c21a448a046ca99b33148cf3f649a01a86f2c3c551e74187628",
+  "sourceVersion": "4.0.50"
 }
 

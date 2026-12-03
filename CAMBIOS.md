@@ -99,3 +99,16 @@ ZIP SHA-256: `2292bf4abc8258a31e43607f1fd51f0702190ac11ab19cce594c187f83a2b595`.
 ---
 
 
+# CAMBIOS — MODELAR v4.0.51
+
+- Se corrige el enrutamiento que mostraba otra vez el actualizador mecánico histórico.
+- Actualizaciones monta únicamente el escenario nuevo de Carben; al salir se desmonta de forma segura.
+- Avisos y la pestaña Actualizaciones convergen en la misma ruta.
+- Se conserva el avance hacia el buzón, la carta con desplazamiento suave y brillo verde, la mochila desde el personaje, el festejo posterior al arranque verificado y el clima gradual.
+- No se modifican Biblioteca, escenas personales ni el formato del proyecto.
+
+HTML SHA-256: `BABE69A5A9E2845BDBF8D44697E0270C79328DB2D99CA9F54F28E99ECB6BA290`.
+ZIP SHA-256: `724A1084A44C5C21A448A046CA99B33148CF3F649A01A86F2C3C551E74187628`.
+
+---
+

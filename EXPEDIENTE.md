@@ -110,3 +110,12 @@ Limitaciones: no se ejecutaron navegador, GUI, WebGL, Three.js, audio, permisos 
 ---
 
 
+# Expediente de publicación — MODELAR v4.0.51
+
+Hallazgo: `setToolsView('updates')` desmontaba siempre el puente Carben mediante `ModelarCarbenHost.leave()`; por eso el taller histórico quedaba visible. Avisos heredaba el defecto al delegar en la pestaña.
+
+Corrección: Actualizaciones llama `ModelarCarbenHost.enter()`; el resto de las vistas desmonta Carben. El host nuevo es el único contenido visible de `toolsUpdates` mientras está activo. No se instala automáticamente.
+
+Pruebas de terminal: 26 scripts clásicos parseados sin errores, módulo ES validado con `node --input-type=module --check`, hashes del HTML/ZIP, SHA256SUMS y ausencia de archivos personales en el ZIP.
+
+Limitaciones: navegador, GUI, WebGL, animación visible, permisos físicos y validación humana quedan pendientes. Estado: estable para actualización manual, no certificación visual.

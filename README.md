@@ -149,3 +149,13 @@ Origen: v4.0.49. Instalación manual; no se incluyen proyectos personales ni cam
 ---
 
 
+# MODELAR v4.0.51 — Carben como única ruta del actualizador · Publicación estable
+
+La v4.0.51 corrige la regresión que hacía reaparecer el mecánico histórico. Avisos, Inicio → Herramientas y Actualizaciones abren únicamente la escena nueva de Carben caminando por el bosque. La instalación sigue siendo manual; no se reemplaza el HTML abierto automáticamente.
+
+HTML SHA-256: `BABE69A5A9E2845BDBF8D44697E0270C79328DB2D99CA9F54F28E99ECB6BA290`.
+ZIP SHA-256: `724A1084A44C5C21A448A046CA99B33148CF3F649A01A86F2C3C551E74187628` · 6,049,270 bytes.
+Origen: v4.0.50. La escena de buzón, carta, mochila, festejo y clima queda en la ruta Carben. Validación visual humana de Windows/WebGL pendiente.
+
+---
+
