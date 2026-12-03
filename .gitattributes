@@ -1,6 +1,7 @@
 # MODELAR: preservar hashes exactos al extraer en Windows, Linux y macOS
 # El HTML principal se verifica byte a byte para descargar, instalar y recuperar.
 Modelar.html -text
+Modelar_v4_0_*.html -text
 versiones/*.html -text
 paquetes/*.zip binary
 *.json text eol=lf
